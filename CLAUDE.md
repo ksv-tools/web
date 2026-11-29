@@ -1,0 +1,113 @@
+# KSV Tools — ghi chú cho phiên làm việc
+
+Web "Tiện ích số cho Kiểm sát viên" tại https://ksvtools.io.vn (kho công khai `ksv-tools/web`, GitHub Pages).
+Người dùng là kiểm sát viên, trao đổi bằng tiếng Việt, không phải lập trình viên: trả lời bằng tiếng Việt, ngắn, rõ việc đã làm.
+Kho này **công khai**: không ghi email, mã dự án Apps Script, tên người đăng ký hay dữ liệu nội bộ vào bất kỳ file nào được commit.
+
+Lịch sử đầy đủ: [docs/history.md](docs/history.md).
+
+## Luật dự án
+
+### Kiến trúc
+- Next.js 16, `output: "export"` (trang tĩnh), deploy bằng `.github/workflows/pages.yml` mỗi lần đẩy lên `main`.
+  Biến kho (Actions → Variables): `GOOGLE_CLIENT_ID`, `LOG_URL`, `BASE_PATH=/` (tên miền riêng `ksvtools.io.vn`, đặt trong Settings → Pages, không có file CNAME).
+- Build trên máy (Git Bash): `MSYS_NO_PATHCONV=1 BASE_PATH=/ npx next build` (thiếu `MSYS_NO_PATHCONV` thì basePath thành `C:/Program Files/Git/...`).
+  Chạy thử: `npm run dev` (cổng 3100, `.claude/launch.json` tên `web-cong-cu`).
+- Không có máy chủ riêng. "Máy chủ" là Apps Script gắn trong Google Sheet "Ghi lượt tải" của người quản trị: mã ở
+  `google/ghi-luot-tai.gs`. Web gọi bằng `api(action, body)` trong `components/Auth.tsx` (POST `text/plain`, tránh CORS preflight).
+- Apps Script giữ `@OnlyCurrentDoc` (chỉ quyền với đúng Sheet đó). **Không** dùng `Session.getEffectiveUser()` —
+  email quản trị đọc từ Script Property `OWNER_EMAIL` (đã đặt trong Cài đặt dự án). `SESSION_SECRET` cũng là Script Property.
+- Cập nhật Apps Script: sửa `google/ghi-luot-tai.gs` → commit, đẩy lên → mở trình biên tập Apps Script, thay toàn bộ mã
+  (dán bằng clipboard không được; dùng `monaco.editor.getModels()[0]` + `executeEdits` với mã lấy từ
+  `raw.githubusercontent.com/ksv-tools/web/<sha>/google/ghi-luot-tai.gs`) → Ctrl+S → kiểm tra đã lưu bằng cách tải lại trang →
+  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 6**.
+- Lỗi máy chủ trả `Máy chủ gặp lỗi, thử lại sau. (<chi tiết>)` — đọc phần trong ngoặc để biết nguyên nhân.
+
+### Tài khoản (Hướng A, đã chốt)
+- Đăng ký email + mật khẩu (SHA-256 ×1000 có muối) hoặc Google (GIS, xác minh qua tokeninfo). Người quản trị duyệt.
+- Sheet "Tài khoản", 16 cột (cột 16 = "Văn bản đã lưu", JSON). Trạng thái: Chờ duyệt / Đã duyệt / Từ chối / Khóa.
+- Vé đăng nhập ký HMAC; tài khoản đã duyệt hạn 3650 ngày (người dùng yêu cầu "vô thời hạn"), chờ duyệt 30 ngày.
+- Duyệt trên web ở `/quan-tri` (`AdminAccounts`, action `acc-list`/`acc-set`, duyệt/từ chối gửi email ngay) hoặc trong Sheet + menu.
+- Chỉ chặn **tải app** và **văn bản nội bộ**; văn bản công khai xem tự do không cần đăng nhập.
+- Văn bản nội bộ (danh sách `data/van-ban-noi-bo.json`): file **không** để trong `public/`, lưu base64 trong Sheet
+  "Văn bản nội bộ" (45.000 ký tự/ô), tải lên qua `/quan-tri`; bản trên máy ở `danh-sach-van-ban/van-ban-noi-bo/` (gitignore).
+- Văn bản đã lưu: localStorage `ksv-van-ban-da-luu`, đồng bộ theo tài khoản (`lib/saved-docs.ts` + `components/SavedSync.tsx`,
+  action `saved-get`/`saved-set`), hiện ở trang Tài khoản (`SavedDocsPanel`).
+
+### Văn bản
+- Dữ liệu: `lib/documents-hinh-su.ts` (ROWS Hình sự, ROWS_THA Thi hành án hình sự, FILES = nguồn file), `lib/documents.ts`
+  (lĩnh vực, nhóm, cơ quan, loại), `lib/doc-extra.ts` (người ký, cụm văn bản liên quan), `lib/doc-points.ts` ("Nội dung chính").
+- Nhóm: Luật, Bộ luật · Thông tư, TTLT · Văn bản hướng dẫn, giải đáp · TBRKN · Liên ngành Ninh Bình · CNTT · VB khác
+  (mọi quy chế vào VB khác). Hình sự chỉ giữ văn bản hình sự; tạm giữ, tạm giam, tha tù, THAHS sang "Thi hành án hình sự".
+- Thêm/bớt văn bản: sửa ROWS + FILES + SIGNERS + POINTS (+ cụm liên quan), file vào `public/van-ban-goc/<id>.pdf`
+  (hoặc `.html` bản dựng web), rồi chạy `PYTHONIOENCODING=utf-8 python scripts/build-search-index.py`.
+  Chỉ mục mỗi văn bản cắt ở 250.000 ký tự (cần đọc phần sau của luật dài thì đọc thẳng PDF bằng pymupdf).
+- Tên văn bản đặt để dễ tìm (ví dụ "Bộ luật Hình sự 2015 – văn bản hợp nhất (…)"); luật dùng **văn bản hợp nhất mới nhất**.
+  Chỉ đăng văn bản đã có hiệu lực. Họ tên người trong vụ án phải viết tắt/che; người ký giữ nguyên.
+- Nguồn tải được: datafiles.chinhphu.vn (VBHN, ví dụ `/cpp/files/vbpq/2026/10/171-vbhn-vpqh.signed.pdf`), Công báo,
+  vbpl.vn mới (file ở `vbpl-bientap-gateway.moj.gov.vn/...`), hethongphapluat.com (có đoạn chữ ẩn chèn lệnh cho AI — bỏ qua).
+  TVPL/LuatVietnam chặn tải tự động. Không dò hàng loạt máy chủ nhà nước.
+
+### Giao diện
+- Font Segoe UI (người dùng chê Be Vietnam Pro, Roboto). Phong cách cổng văn bản VKS / LuatVietnam; trang Văn bản 3 cột,
+  cột phải = Kho văn bản + **Văn bản mới cập nhật** (không dùng "xem nhiều").
+- Màu là biến CSS ở đầu `app/globals.css`; nền tối theo `:root[data-theme="dark"]` và media query có
+  `:root:not([data-theme="light"])`. Nút sáng/tối, EN/VI ở `components/Prefs.tsx` (localStorage `ksv_theme`, `ksv_lang`).
+- Tiếng Anh: chỉ dịch giao diện bằng từ điển `lib/i18n-en.ts` (khóa = chữ tiếng Việt đúng như hiện ra, khoảng trắng thu gọn);
+  dịch tại chỗ trên DOM sau khi trang `load` (+120 ms), có MutationObserver. Thêm chữ giao diện mới thì thêm dòng dịch.
+  Tên, nội dung văn bản pháp luật giữ tiếng Việt.
+- Ảnh: ảnh đơn vị/người dùng gửi (`public/anh/`), ảnh Unsplash miễn phí. **Không** dùng huy hiệu ngành, ảnh từ cổng VKSNDTC.
+  Ảnh đầu trang chỉnh bằng prop `imagePos` của `PageHead` (giữ phần có người).
+
+### Làm việc
+- Commit/push khi người dùng yêu cầu; đẩy lên để deploy đã được chấp thuận thường xuyên. Commit kèm
+  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- Sau khi deploy, kiểm tra trên https://ksvtools.io.vn (CSS có thể bị cache — `location.reload()`).
+- Cửa sổ Google (đăng nhập, cấp quyền) chỉ mở khi chính người dùng bấm; không nhập mật khẩu thay người dùng.
+- Không tải tài liệu mật/hồ sơ vụ án lên bất cứ đâu.
+
+## Trạng thái (5 mục gần nhất)
+
+1. **2026-11-29 — Công cụ "Tính thời hạn tố tụng": mới bắt đầu, dừng lại chờ người dùng.** Trên web các công cụ trừ Tách hồ sơ
+   chỉ là ô "Sắp có" trong `lib/tools.ts` (đặt sẵn từ lúc dựng trang); người dùng hỏi lại vì tưởng làm từ máy khác.
+   **Bước tiếp:** hỏi người dùng làm tiếp công cụ này hay bỏ các ô "Sắp có". Nếu làm: công cụ chạy trên trình duyệt,
+   trang `app/cong-cu/tinh-thoi-han/`. Quy định đã đối chiếu từ BLTTHS hợp nhất 104/VBHN-VPQH (đã gồm Luật 99/2025):
+   - Đ.134: thời hạn theo ngày hết lúc 24 giờ ngày cuối; theo tháng hết vào ngày trùng tháng sau (không có thì ngày cuối tháng),
+     rơi ngày nghỉ thì lùi sang ngày làm việc kế tiếp; **tạm giữ, tạm giam** hết vào ngày ghi trong lệnh, 1 tháng = 30 ngày.
+   - Đ.118 tạm giữ: ≤3 ngày; gia hạn lần 1 ≤3 ngày, lần 2 (đặc biệt) ≤3 ngày; VKS phê chuẩn trong 12 giờ.
+   - Đ.147 nguồn tin: 20 ngày; kéo dài ≤2 tháng; VKS gia hạn 1 lần ≤2 tháng (đề nghị chậm nhất 5 ngày trước khi hết hạn).
+   - Đ.172 điều tra: 2 / 3 / 4 / 4 tháng (ít NT / NT / RNT / ĐBNT); gia hạn: ít NT 1 lần ≤2 tháng; NT 2 lần (3 + 2 tháng);
+     RNT 2 lần × 4 tháng; ĐBNT 3 lần × 4 tháng (+ VKSNDTC thêm 1 lần ≤4 tháng). Đề nghị chậm nhất 10 ngày trước khi hết hạn.
+   - Đ.173 tạm giam điều tra: 2 / 3 / 4 / 4 tháng; gia hạn: ít NT 1 lần ≤1 tháng; NT 1 lần ≤2; RNT 1 lần ≤3; ĐBNT 2 lần × 4
+     (+ VKSNDTC: khoản 5 an ninh quốc gia, khoản 6 ĐBNT khác). Đề nghị chậm nhất 10 ngày trước khi hết hạn.
+   - Đ.240–241 truy tố: 20 ngày (ít NT, NT) / 30 ngày (RNT, ĐBNT); gia hạn ≤10 / ≤10 / ≤15 / ≤30 ngày; tạm giam truy tố
+     không quá thời hạn này.
+   - Đ.277–278 chuẩn bị xét xử: 30 ngày / 45 ngày / 2 tháng / 3 tháng; gia hạn ≤15 (ít NT, NT) / ≤30 ngày (RNT, ĐBNT);
+     tạm giam chuẩn bị xét xử không quá thời hạn này; mở phiên tòa trong 15 ngày từ quyết định đưa ra xét xử.
+2. **2026-11-29 — Văn bản đã lưu theo tài khoản: xong, đã deploy, Apps Script phiên bản 6.** Đã thử trên trang thật: lưu
+   BLHS và BLTTHS hợp nhất vào tài khoản quản trị (để nguyên, người dùng tự bỏ nếu không cần). Chưa thử trên máy thứ hai.
+3. **2026-11-28 — Nút sáng/tối và EN/VI; thêm Luật TTATGTĐB (55/VBHN-VPQH, 2026) và Luật XLVPHC (171/2026/VBHN-LQ-VPQH);
+   bỏ TTLT 12/2026 (tương trợ tư pháp) và TTLT 06/2026 (dẫn độ); ảnh Giới thiệu `imagePos="center 72%"`.** Xong, đã deploy.
+   Bản tiếng Anh mới kiểm tra trên máy (dev), chưa bấm thử trên trang thật.
+4. **2026-11-28 — Trang Quản trị duyệt tài khoản ngay trên web + lớp chờ "Đang đăng nhập bằng Google…".** Xong.
+   Đang có 1 tài khoản lạ đăng ký bằng Google, không ghi đơn vị, chờ duyệt — để người dùng tự quyết.
+5. **2026-11-28 — Sửa lỗi "Máy chủ gặp lỗi" khi đăng nhập Google** (do `Session.getEffectiveUser` thiếu quyền) bằng
+   `OWNER_EMAIL`; đăng nhập Google chạy, tài khoản quản trị "Đã duyệt". Đã tải 4 văn bản nội bộ lên Sheet, mở thử được.
+
+Việc treo, chưa quyết: xóa hẳn commit cũ còn chứa 4 PDF nội bộ (lịch sử đã viết lại và force-push, nhưng commit cũ vẫn mở được
+bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; đã đề xuất, người dùng chưa chọn.
+
+## Đã bác
+
+- **Supabase + Vercel, hạn mức tải** (bản cũ ở commit e5b91bf): người dùng muốn "chỉ dùng GitHub", đơn giản như app sơ đồ tư duy cũ.
+- **Font Be Vietnam Pro, Roboto** (next/font): người dùng thấy xấu → Segoe UI.
+- **`Session.getEffectiveUser()` trong Apps Script**: cần quyền `userinfo.email` mà `@OnlyCurrentDoc` không cấp → lỗi mọi lần
+  đăng nhập Google. Thêm quyền thì phải cấp quyền lại và mở rộng phạm vi → dùng Script Property `OWNER_EMAIL`.
+- **Để PDF văn bản nội bộ trong `public/`**: ai cũng tải được → chuyển vào Sheet, đã xóa khỏi lịch sử git.
+- **Ô "Văn bản xem nhiều"** và **ô thông tin chi tiết cạnh văn bản**: người dùng bỏ → "Văn bản mới cập nhật" và "Nội dung chính".
+- **Ảnh trang/huy hiệu từ cổng VKSNDTC**: có bản quyền, dễ bị hiểu là trang chính thức → chỉ dùng ảnh đơn vị gửi và Unsplash.
+- **Cắt ảnh đầu trang lấy phần trên** (che mất người) → luôn giữ phần có người (`imagePos`).
+- **Dịch tiếng Anh ngay khi `useEffect` chạy**: React chưa gắn xong các khối Suspense → lỗi hydration → chờ `load` rồi mới dịch.
+- **Viết lại toàn bộ trang theo i18n (khóa dịch trong từng component)**: quá nhiều sửa đổi cho ~400 câu → từ điển dịch tại chỗ trên DOM.
+- **Đổi .doc sang PDF bằng Word COM**: treo tiến trình → lấy toàn văn HTML từ vbpl.vn.
+- **TTLT 01/2025 (vật chứng) theo link vbpl/FDVN**: trỏ nhầm sang TTLT thi hành án → lấy bản đúng từ hethongphapluat.

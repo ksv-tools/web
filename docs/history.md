@@ -1,0 +1,39 @@
+# Lịch sử dự án KSV Tools
+
+Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất ở trên). Chi tiết từng thay đổi: `git log`.
+
+## 2026-11-28
+
+- **Tài khoản Hướng A** (commit "Tài khoản: đăng ký email/mật khẩu hoặc Google…"): đăng ký bằng email/mật khẩu hoặc Google,
+  người quản trị duyệt; chỉ chặn tải app và văn bản nội bộ liên ngành Ninh Bình, TBRKN (4 văn bản trong
+  `data/van-ban-noi-bo.json`); văn bản công khai xem tự do. Trang `/quan-tri` để tải văn bản nội bộ lên Sheet.
+- **Xóa 4 PDF nội bộ khỏi lịch sử git**: `git filter-branch` trên mọi commit của `main`, force-push. Bản sao lưu kho trước khi
+  xóa (bundle) để ở thư mục tạm của phiên làm việc cũ — có thể đã mất. Commit cũ vẫn truy cập được bằng SHA trên GitHub
+  đến khi GitHub Support dọn hoặc tạo lại kho (chưa quyết).
+- **Font Segoe UI** thay Be Vietnam Pro/Roboto; tiêu đề trang chủ "Tiện ích số cho Kiểm sát viên"; cỡ chữ chỉnh nhỏ rồi trang
+  Văn bản to lên một nấc; ảnh trang Văn bản căn giữa cho thấy người phát biểu.
+- **Trang Văn bản kiểu cổng tra cứu** (học theo cổng văn bản VKSND khu vực 4 người dùng gửi ảnh): ô tìm toàn văn (gõ không dấu,
+  tìm theo trọn tiếng, ưu tiên cụm chính xác), 3 cột, người ký, văn bản liên quan, lưu văn bản (☆), cột phải "Kho văn bản" +
+  "Văn bản mới cập nhật"; ô "Nội dung chính" (`lib/doc-points.ts`) thay ô thông tin chi tiết.
+- **Sắp xếp nhóm**: "Liên ngành Ninh Bình", "Thông tư, TTLT", "Luật, Bộ luật", thêm "TBRKN" (ban đầu "Quy chế, TBRKN"), "CNTT",
+  "VB khác"; mọi quy chế (QĐ 06, QĐ 69…) sang VB khác; NQ 08/2021/NQ-UBTVQH15 sang nhóm hướng dẫn, giải đáp.
+- **Làm lại giao diện**: ảnh đơn vị tràn màn hình, ảnh chạy đầu trang chủ (bỏ ảnh biển tên và ảnh ghép phòng họp), ảnh minh họa
+  công cụ và lĩnh vực, bớt chữ; ảnh chân dung người thực hiện ở trang Giới thiệu.
+- **Văn bản**: mở lĩnh vực Thi hành án hình sự (chuyển tạm giữ, tạm giam, tha tù, THAHS sang); dựng bản web (HTML) cho 9 văn bản
+  không có trên cổng chính thức; đăng văn bản liên ngành Ninh Bình từ thư mục "Công văn Hướng dẫn nghiên cứu mới 2026" (bỏ văn bản
+  đã có như BLHS, TTLT 01); tổng 85+ văn bản có toàn văn. Che tên riêng người trong tình huống (che cả tên gọi như "Lan", "Hùng").
+
+## 2026-11-27
+
+- Thêm mục Văn bản: 6 lĩnh vực, Hình sự chia nhóm; đăng 77 văn bản Hình sự với tên dễ tìm (duyệt qua file Excel
+  `danh-sach-van-ban/Van-ban-Hinh-su-de-duyet-v3.xlsx` trước khi đăng); bỏ bản lẻ khi đã có văn bản hợp nhất; trang đề xuất tài liệu
+  (gửi kèm file, Apps Script gửi email cho người quản trị).
+- Dùng ảnh thực tế của đơn vị thay ảnh VKS Huế; thêm hướng dẫn tạo khóa API (Gemini, OpenAI).
+
+## 2026-11-26
+
+- Dựng web "KSV Tools"; chuyển sang trang tĩnh GitHub Pages + đăng nhập Google phía trình duyệt + Apps Script ghi lượt tải
+  (bỏ Supabase/Vercel). Apps Script chỉ xin quyền với đúng bảng tính chứa nó (`@OnlyCurrentDoc`).
+- Tổ chức GitHub `ksv-tools`: `web` (công khai, mã web), mỗi app một cặp `<app>` (riêng tư) + `<app>-ban-cai` (công khai, file cài).
+  Công cụ đầu tiên: app Tách hồ sơ scan (mã ở máy người dùng `E:\Tách file PDF\hoso-splitter`), web chỉ trỏ tới bản cài.
+- Sau đó web chuyển sang tên miền riêng `ksvtools.io.vn` (biến `BASE_PATH=/`).
