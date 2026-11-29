@@ -10,6 +10,7 @@ const ITEMS: NavItem[] = [
   { href: "/van-ban", label: "Văn bản" },
   { href: "/huong-dan", label: "Hướng dẫn" },
   { href: "/gioi-thieu", label: "Giới thiệu" },
+  { href: "/ung-ho", label: "Ủng hộ" },
 ];
 
 export function Header() {

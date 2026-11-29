@@ -21,3 +21,16 @@ export const demoMode = !GOOGLE_CLIENT_ID && process.env.NODE_ENV !== "productio
 export function withBase(path: string): string {
   return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 }
+
+/**
+ * Trang Ủng hộ tác giả (/ung-ho). Thông tin này hiện công khai trên web.
+ * Ảnh mã QR (VietQR tải từ app ngân hàng) đặt ở public/anh/ung-ho-qr.png. Để trống số tài khoản thì trang báo "đang cập nhật".
+ */
+export const DONATE = {
+  bankShort: "Vietcombank",
+  bankName: "Ngân hàng TMCP Ngoại thương Việt Nam (VCB)",
+  account: "1058838846",
+  holder: "Trần Hồng Minh",
+  note: "Ung ho KSV Tools",
+  qr: "/anh/ung-ho-qr.png",
+};

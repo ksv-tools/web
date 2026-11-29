@@ -4,6 +4,9 @@ Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất 
 
 ## 2026-11-28
 
+- **Nút sáng/tối và EN/VI; thêm Luật TTATGTĐB (55/VBHN-VPQH, 2026) và Luật XLVPHC (171/2026/VBHN-LQ-VPQH);
+  bỏ TTLT 12/2026 (tương trợ tư pháp) và TTLT 06/2026 (dẫn độ); ảnh Giới thiệu `imagePos="center 72%"`.** Xong, đã deploy.
+  Bản tiếng Anh mới kiểm tra trên máy (dev), chưa bấm thử trên trang thật.
 - **2026-11-28 — Trang Quản trị duyệt tài khoản ngay trên web + lớp chờ "Đang đăng nhập bằng Google…".** Xong.
   Đang có 1 tài khoản lạ đăng ký bằng Google, không ghi đơn vị, chờ duyệt — để người dùng tự quyết.
 - **Sửa lỗi "Máy chủ gặp lỗi" khi đăng nhập Google** (do `Session.getEffectiveUser` thiếu quyền) bằng
