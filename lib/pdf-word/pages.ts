@@ -7,7 +7,9 @@ import { withBase } from "@/lib/config";
 
 const A3_RATIO: [number, number] = [1.3, 1.55];
 const BLANK_INK = 0.0025; // ít mực hơn tỉ lệ này thì coi là trắng
-const DARK = 150;
+const DARK = 160;
+// Đo mực trên ảnh 1000 điểm ảnh: ở 400 điểm, chữ in nhỏ trên bản scan độ phân giải cao nhòe thành xám, trang đầy chữ bị coi là trắng.
+const INK_SIDE = 1000;
 const MARGIN = 0.05;
 
 export type Side = "full" | "left" | "right";
@@ -130,7 +132,7 @@ export async function openFiles(files: File[], onProgress?: (done: number, total
     const ratio = src.width / src.height;
     const sides: Side[] = ratio >= A3_RATIO[0] && ratio <= A3_RATIO[1] ? ["left", "right"] : ["full"];
     for (const side of sides) {
-      const small = await renderSide(src, side, 400);
+      const small = await renderSide(src, side, INK_SIDE);
       const n = i + 1;
       parts.push({
         id: `${n}-${side}`,
