@@ -10,7 +10,7 @@ export function ToolCard({ tool }: { tool: Tool }) {
       <div className="tool-thumb">
         <img src={withBase(toolImage(tool))} alt="" loading="lazy" width={800} height={500} />
         <span className={`tool-badge ${ready ? "is-ready" : ""}`}>
-          {ready ? (tool.kind === "desktop" ? "Tải về máy" : "Dùng ngay") : "Sắp có"}
+          {ready ? { desktop: "Tải về máy", web: "Dùng ngay", both: "Tải về · Dùng ngay" }[tool.kind] : "Sắp có"}
         </span>
       </div>
       <div className="tool-body">

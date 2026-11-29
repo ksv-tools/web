@@ -14,8 +14,8 @@ export const AREAS: { id: AreaId; name: string; note: string }[] = [
 ];
 
 export type ToolStatus = "ready" | "soon";
-/** "desktop": app tải về chạy trên máy (tính lượt tải). "web": dùng ngay trên trang. */
-export type ToolKind = "desktop" | "web";
+/** "desktop": app tải về chạy trên máy (tính lượt tải). "web": dùng ngay trên trang. "both": có cả hai. */
+export type ToolKind = "desktop" | "web" | "both";
 
 export type Tool = {
   slug: string;
@@ -47,6 +47,15 @@ export const TOOLS: Tool[] = [
     status: "ready",
     kind: "desktop",
     icon: "mindmap",
+  },
+  {
+    slug: "chuyen-pdf-sang-word",
+    name: "Chuyển PDF sang Word",
+    short: "Đọc hồ sơ scan (kể cả chữ viết tay) thành chữ, sửa và xuất ra Word. Tải app hoặc chuyển ngay trên web.",
+    areas: ["chung", "hinh-su", "dan-su", "hanh-chinh"],
+    status: "ready",
+    kind: "both",
+    icon: "file",
   },
   {
     slug: "thoi-han-to-tung",

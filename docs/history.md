@@ -4,6 +4,8 @@ Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất 
 
 ## 2026-11-28
 
+- **2026-11-28 — Trang Quản trị duyệt tài khoản ngay trên web + lớp chờ "Đang đăng nhập bằng Google…".** Xong.
+  Đang có 1 tài khoản lạ đăng ký bằng Google, không ghi đơn vị, chờ duyệt — để người dùng tự quyết.
 - **Sửa lỗi "Máy chủ gặp lỗi" khi đăng nhập Google** (do `Session.getEffectiveUser` thiếu quyền) bằng
   `OWNER_EMAIL`; đăng nhập Google chạy, tài khoản quản trị "Đã duyệt". Đã tải 4 văn bản nội bộ lên Sheet, mở thử được.
 - **Tài khoản Hướng A** (commit "Tài khoản: đăng ký email/mật khẩu hoặc Google…"): đăng ký bằng email/mật khẩu hoặc Google,
