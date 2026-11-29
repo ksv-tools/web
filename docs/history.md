@@ -35,5 +35,5 @@ Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất 
 - Dựng web "KSV Tools"; chuyển sang trang tĩnh GitHub Pages + đăng nhập Google phía trình duyệt + Apps Script ghi lượt tải
   (bỏ Supabase/Vercel). Apps Script chỉ xin quyền với đúng bảng tính chứa nó (`@OnlyCurrentDoc`).
 - Tổ chức GitHub `ksv-tools`: `web` (công khai, mã web), mỗi app một cặp `<app>` (riêng tư) + `<app>-ban-cai` (công khai, file cài).
-  Công cụ đầu tiên: app Tách hồ sơ scan (mã ở máy người dùng `E:\Tách file PDF\hoso-splitter`), web chỉ trỏ tới bản cài.
+  Công cụ đầu tiên: app Tách hồ sơ scan (mã nguồn ở kho riêng tư, không trong kho này), web chỉ trỏ tới bản cài.
 - Sau đó web chuyển sang tên miền riêng `ksvtools.io.vn` (biến `BASE_PATH=/`).
