@@ -27,7 +27,7 @@ export type Tool = {
   icon: IconName;
 };
 
-export type IconName = "scissors" | "clock" | "scale" | "coins" | "file" | "book" | "list";
+export type IconName = "scissors" | "clock" | "scale" | "coins" | "file" | "book" | "list" | "mindmap";
 
 export const TOOLS: Tool[] = [
   {
@@ -38,6 +38,15 @@ export const TOOLS: Tool[] = [
     status: "ready",
     kind: "desktop",
     icon: "scissors",
+  },
+  {
+    slug: "so-do-ho-so",
+    name: "Sơ đồ tư duy hồ sơ hình sự",
+    short: "Chuyển Cáo trạng, Kết luận điều tra thành sơ đồ XMind: nội dung, diễn biến, chứng cứ.",
+    areas: ["hinh-su"],
+    status: "ready",
+    kind: "desktop",
+    icon: "mindmap",
   },
   {
     slug: "thoi-han-to-tung",

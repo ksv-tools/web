@@ -65,6 +65,15 @@ const PATHS: Record<Name, React.ReactNode> = {
       <circle cx="4.5" cy="18" r="1" />
     </>
   ),
+  mindmap: (
+    <>
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="19" cy="5" r="2" />
+      <circle cx="19" cy="12" r="2" />
+      <circle cx="19" cy="19" r="2" />
+      <path d="M9 12h8M8.4 10.2 12 5h5M8.4 13.8 12 19h5" />
+    </>
+  ),
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   down: <path d="M12 5v14M6 13l6 6 6-6" />,
   shield: (

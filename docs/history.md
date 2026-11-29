@@ -4,6 +4,8 @@ Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất 
 
 ## 2026-11-28
 
+- **Sửa lỗi "Máy chủ gặp lỗi" khi đăng nhập Google** (do `Session.getEffectiveUser` thiếu quyền) bằng
+  `OWNER_EMAIL`; đăng nhập Google chạy, tài khoản quản trị "Đã duyệt". Đã tải 4 văn bản nội bộ lên Sheet, mở thử được.
 - **Tài khoản Hướng A** (commit "Tài khoản: đăng ký email/mật khẩu hoặc Google…"): đăng ký bằng email/mật khẩu hoặc Google,
   người quản trị duyệt; chỉ chặn tải app và văn bản nội bộ liên ngành Ninh Bình, TBRKN (4 văn bản trong
   `data/van-ban-noi-bo.json`); văn bản công khai xem tự do. Trang `/quan-tri` để tải văn bản nội bộ lên Sheet.

@@ -84,6 +84,74 @@ export const EN: Record<string, string> = {
   "Chưa có công cụ cho lĩnh vực này.": "No tools for this field yet.",
   "Công cụ đang dùng và sắp có.": "Tools available now and coming soon.",
 
+  // ---- Trang công cụ Sơ đồ tư duy hồ sơ hình sự ----
+  "Sơ đồ tư duy hồ sơ hình sự":
+    "Criminal case mind maps",
+  "Chuyển Cáo trạng, Kết luận điều tra thành sơ đồ XMind: nội dung, diễn biến, chứng cứ.":
+    "Turns indictments and investigation conclusions into XMind maps: facts, sequence of events, evidence.",
+  "Chuyển Cáo trạng, Kết luận điều tra thành sơ đồ XMind: nội dung, tố tụng, diễn biến hành vi, chứng cứ, nhận xét, đề xuất.":
+    "Turns indictments and investigation conclusions into XMind maps: facts, procedure, sequence of events, evidence, assessment and proposals.",
+  "Chọn Cáo trạng hoặc Kết luận điều tra, app cấu trúc hóa nội dung để bạn kiểm tra rồi dựng sơ đồ XMind trên máy.":
+    "Choose an indictment or investigation conclusion; the app structures its content for you to review, then builds the XMind map on your computer.",
+  "Mẫu chuẩn 3 sheet":
+    "Standard 3-sheet map",
+  "Tổng quát (nội dung, tố tụng, tài liệu chứng cứ, nhận xét đề xuất), Diễn biến hành vi theo thời gian → địa điểm → người → hành vi, Tổng hợp chứng cứ. Các sheet có liên kết qua lại.":
+    "Overview (facts, procedure, evidence, assessment and proposals), Sequence of events by time → place → person → act, and Evidence summary. The sheets link to each other.",
+  "Chọn sơ đồ theo từng vụ án":
+    "Pick maps for each case",
+  "Thêm sơ đồ từ thư viện 11 mẫu: hành vi phạm tội, đánh giá chứng cứ, nhóm tội danh, nhóm chủ thể, trích cứu lời khai, mâu thuẫn lời khai, so sánh chỉ ra vi phạm… hoặc dùng file mẫu XMind của bạn.":
+    "Add maps from a library of 11 templates: criminal acts, evidence assessment, offence groups, actor groups, statement extracts, conflicting statements, comparison of violations… or use your own XMind template.",
+  "Nhận xét, đề xuất đúng nguồn":
+    "Assessment taken from the source",
+  "Với Cáo trạng lấy quan điểm truy tố trong Cáo trạng; với Kết luận điều tra lấy đề nghị truy tố của cơ quan điều tra. Thiếu căn cứ thì đánh dấu cần kiểm tra, không tự lấp chỗ trống.":
+    "For an indictment it uses the indictment's own charging decision; for an investigation conclusion, the investigators' recommendation. Missing grounds are flagged for checking, never filled in.",
+  "Kiểm tra trước khi xuất":
+    "Review before export",
+  "Xem bản tóm tắt và sửa dữ liệu (CASE JSON) trước khi tạo file. Nhánh không có trong tài liệu để trống.":
+    "Read the summary and edit the data (CASE JSON) before creating files. Branches not found in the document stay empty.",
+  "Xuất XMind, Markdown, JSON":
+    "Export to XMind, Markdown, JSON",
+  "Gộp tất cả sơ đồ vào một file nhiều sheet, hoặc mỗi sơ đồ một file.":
+    "All maps in one multi-sheet file, or one file per map.",
+  "Chọn hoặc kéo tài liệu vào cửa sổ app: DOCX, PDF có lớp chữ, TXT, MD. PDF scan cần nhận dạng chữ trước.":
+    "Choose or drag a document into the app: DOCX, PDF with a text layer, TXT, MD. Scanned PDFs need OCR first.",
+  "Chọn Gemini hoặc OpenAI, dán khóa API của bạn, bấm":
+    "Choose Gemini or OpenAI, paste your API key, press",
+  "Test API & tải model":
+    "Test API & load models",
+  "rồi chọn model.":
+    "and pick a model.",
+  "Ở mục":
+    "Under",
+  "Sơ đồ cần tạo":
+    "Maps to create",
+  ", giữ mẫu chuẩn và/hoặc bấm":
+    ", keep the standard map and/or press",
+  "Chọn sơ đồ từ thư viện mẫu":
+    "Choose maps from the template library",
+  "để tick các sơ đồ cần dùng.":
+    "to tick the maps you need.",
+  "Phân tích hồ sơ":
+    "Analyse file",
+  ", xem kết quả tóm tắt, sửa nếu cần, rồi bấm":
+    ", review the summary, edit if needed, then press",
+  "Xuất":
+    "Export",
+  "App tự kiểm tra bản mới khi mở; bấm":
+    "The app checks for new versions when it opens; press",
+  "Kiểm tra cập nhật":
+    "Check for updates",
+  "để cài. Khóa API và thư mục kết quả được giữ nguyên.":
+    "to install. Your API key and output folder are kept.",
+  "Phần chữ của tài liệu được gửi tới nhà cung cấp AI bạn chọn (Google hoặc OpenAI) bằng khóa của bạn; trang web này không nhận hay lưu hồ sơ. Hãy":
+    "The document's text is sent to the AI provider you choose (Google or OpenAI) with your own key; this website never receives or stores case files.",
+  "ẩn danh tài liệu":
+    "Anonymise the document",
+  "trước khi phân tích và tuân thủ quy định bảo mật của đơn vị. Sơ đồ chỉ hỗ trợ hệ thống hóa; Kiểm sát viên cần đối chiếu lại với hồ sơ.":
+    "before analysing it and follow your unit's security rules. The maps only help organise the file; the prosecutor must check them against the case file.",
+  "Windows 10 hoặc 11, có Internet khi phân tích. Mở file kết quả cần phần mềm XMind.":
+    "Windows 10 or 11, with Internet access while analysing. Opening the results requires XMind.",
+
   // ---- Trang công cụ Tách hồ sơ ----
   "Chia file PDF scan nhiều tài liệu thành từng văn bản, đặt tên theo tiêu đề, xếp theo ngày, lập mục lục.":
     "Splits a scanned multi-document PDF into individual documents, names them by title, sorts by date and builds a table of contents.",

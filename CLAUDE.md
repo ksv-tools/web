@@ -68,7 +68,12 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-1. **2026-11-29 — Công cụ "Tính thời hạn tố tụng": mới bắt đầu, dừng lại chờ người dùng.** Trên web các công cụ trừ Tách hồ sơ
+1. **2026-11-29 — Thêm công cụ "Sơ đồ tư duy hồ sơ hình sự" (app XMindHoSo v3.1.0): xong, đã deploy.** Trang
+   `app/cong-cu/so-do-ho-so/`, slug `so-do-ho-so` trong `lib/tools.ts` (icon `mindmap`), bản cài ở kho công khai
+   `ksv-tools/so-do-ho-so-ban-cai` (asset `XMindHoSo.exe`). Mã nguồn app chỉ để trên máy người dùng (có dữ liệu vụ án thật
+   trong thư mục kiểm thử), không đưa lên GitHub. Ảnh thẻ `public/anh/cong-cu/so-do-ho-so.jpg` tạm chép từ ảnh lĩnh vực
+   Hình sự — thay bằng ảnh Unsplash khác nếu người dùng muốn.
+2. **2026-11-29 — Công cụ "Tính thời hạn tố tụng": mới bắt đầu, dừng lại chờ người dùng.** Trên web các công cụ trừ Tách hồ sơ
    chỉ là ô "Sắp có" trong `lib/tools.ts` (đặt sẵn từ lúc dựng trang); người dùng hỏi lại vì tưởng làm từ máy khác.
    **Bước tiếp:** hỏi người dùng làm tiếp công cụ này hay bỏ các ô "Sắp có". Nếu làm: công cụ chạy trên trình duyệt,
    trang `app/cong-cu/tinh-thoi-han/`. Quy định đã đối chiếu từ BLTTHS hợp nhất 104/VBHN-VPQH (đã gồm Luật 99/2025):
@@ -84,15 +89,13 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
      không quá thời hạn này.
    - Đ.277–278 chuẩn bị xét xử: 30 ngày / 45 ngày / 2 tháng / 3 tháng; gia hạn ≤15 (ít NT, NT) / ≤30 ngày (RNT, ĐBNT);
      tạm giam chuẩn bị xét xử không quá thời hạn này; mở phiên tòa trong 15 ngày từ quyết định đưa ra xét xử.
-2. **2026-11-29 — Văn bản đã lưu theo tài khoản: xong, đã deploy, Apps Script phiên bản 6.** Đã thử trên trang thật: lưu
+3. **2026-11-29 — Văn bản đã lưu theo tài khoản: xong, đã deploy, Apps Script phiên bản 6.** Đã thử trên trang thật: lưu
    BLHS và BLTTHS hợp nhất vào tài khoản quản trị (để nguyên, người dùng tự bỏ nếu không cần). Chưa thử trên máy thứ hai.
-3. **2026-11-28 — Nút sáng/tối và EN/VI; thêm Luật TTATGTĐB (55/VBHN-VPQH, 2026) và Luật XLVPHC (171/2026/VBHN-LQ-VPQH);
+4. **2026-11-28 — Nút sáng/tối và EN/VI; thêm Luật TTATGTĐB (55/VBHN-VPQH, 2026) và Luật XLVPHC (171/2026/VBHN-LQ-VPQH);
    bỏ TTLT 12/2026 (tương trợ tư pháp) và TTLT 06/2026 (dẫn độ); ảnh Giới thiệu `imagePos="center 72%"`.** Xong, đã deploy.
    Bản tiếng Anh mới kiểm tra trên máy (dev), chưa bấm thử trên trang thật.
-4. **2026-11-28 — Trang Quản trị duyệt tài khoản ngay trên web + lớp chờ "Đang đăng nhập bằng Google…".** Xong.
+5. **2026-11-28 — Trang Quản trị duyệt tài khoản ngay trên web + lớp chờ "Đang đăng nhập bằng Google…".** Xong.
    Đang có 1 tài khoản lạ đăng ký bằng Google, không ghi đơn vị, chờ duyệt — để người dùng tự quyết.
-5. **2026-11-28 — Sửa lỗi "Máy chủ gặp lỗi" khi đăng nhập Google** (do `Session.getEffectiveUser` thiếu quyền) bằng
-   `OWNER_EMAIL`; đăng nhập Google chạy, tài khoản quản trị "Đã duyệt". Đã tải 4 văn bản nội bộ lên Sheet, mở thử được.
 
 Việc treo, chưa quyết: xóa hẳn commit cũ còn chứa 4 PDF nội bộ (lịch sử đã viết lại và force-push, nhưng commit cũ vẫn mở được
 bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; đã đề xuất, người dùng chưa chọn.
