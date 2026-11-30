@@ -86,6 +86,7 @@ export const EN: Record<string, string> = {
   "Câu ghi vào lệnh": "Order wording",
   "Thêm vào theo dõi": "Add to tracking",
   "Theo dõi bị can": "Detainee tracking",
+  "Riêng tư theo từng tài khoản · cần đăng nhập": "Private to each account · sign-in required",
   "Xóa dòng chọn": "Delete selected row",
   "Xuất file sao lưu": "Export backup file",
   "Nhập file": "Import file",

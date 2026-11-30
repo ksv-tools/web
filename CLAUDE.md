@@ -93,6 +93,9 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    để chuyển máy; nút "Thêm vào theo dõi" ở phần kết quả. Đã bỏ phương án đồng bộ mã hóa qua Apps Script (cột 17, `track-get/set`):
    người dùng sửa Apps Script nhầm tài khoản Google nhiều lần, rồi chọn làm giống app exe. **Lưu ý:** Sheet "Ghi lượt tải" không
    thuộc tài khoản ngu…@gmail.com; lúc thử có ghi 3–4 dòng trống vào trang "Lượt tải" (người dùng tự xóa).
+   **Giao diện (30/11, theo yêu cầu):** "Theo dõi bị can" gọn thành một nút gập/mở (`.tg-toggle`, có số bị can ở huy hiệu, tự mở khi bấm
+   "Thêm vào theo dõi"); chữ trang này dùng `--ink` (đậm), không dùng `--ink-2/--ink-3` vì mờ trên nền trắng; thêm ảnh bìa
+   (`PageHead image`, ảnh `thoi-han-tam-giam.jpg` 800×500 tạm, nên thay ảnh lớn hơn nếu người dùng muốn).
 2. **2026-11-30 — Nhóm "Án lệ" (GroupId/DocType `an-le`) trong Văn bản → Hình sự: 21 án lệ hình sự, xong, đã deploy.**
    Danh sách theo anle.toaan.gov.vn (lọc lĩnh vực Hình sự): 01, 17–19, 28–30, 45–48, 57–59, 64–66, 73–76; đều còn hiệu lực.
    File tải từ `anle.toaan.gov.vn/webcenter/ShowProperty?nodeId=/UCMServer/<mã TAND...>`; 01, 17–19 chỉ có .docx → dựng `.html`.

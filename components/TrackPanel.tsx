@@ -50,6 +50,8 @@ export function TrackPanel({ prefill }: { prefill: TrackPrefill | null }) {
   const [note, setNote] = useState("");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  /** Mặc định gọn thành một nút; bấm để bung ra. */
+  const [open, setOpen] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -85,7 +87,9 @@ export function TrackPanel({ prefill }: { prefill: TrackPrefill | null }) {
     setFrom(fmt(prefill.from));
     setTo(fmt(prefill.to));
     setNote(prefill.note);
-    nameRef.current?.focus();
+    setOpen(true);
+    const t = setTimeout(() => nameRef.current?.focus(), 80);
+    return () => clearTimeout(t);
   }, [prefill]);
 
   const add = (e: React.FormEvent) => {
@@ -142,32 +146,45 @@ export function TrackPanel({ prefill }: { prefill: TrackPrefill | null }) {
   const rows = [...items].sort((x, y) => (x.to < y.to ? -1 : x.to > y.to ? 1 : 0));
 
   if (!ready) return null;
+
+  const toggle = (
+    <button type="button" className={`tg-toggle${open ? " is-open" : ""}`} aria-expanded={open} aria-controls="tg-track-body"
+      onClick={() => setOpen(!open)}>
+      <span className="tg-toggle-main">
+        <span className="tg-toggle-name">Theo dõi bị can</span>
+        <span className="tg-toggle-sub">{user ? `Riêng tư · tài khoản ${user.email}` : "Riêng tư theo từng tài khoản · cần đăng nhập"}</span>
+      </span>
+      {user && items.length > 0 && <span className="tg-badge" aria-label={`${items.length} bị can`}>{items.length}</span>}
+      <span className="tg-chev" aria-hidden="true" />
+    </button>
+  );
+
   if (!user) {
     return (
-      <section className="panel tg-track" id="theo-doi" aria-labelledby="tg-track-h">
-        <div className="tg-track-head">
-          <h2 id="tg-track-h">Theo dõi bị can</h2>
-        </div>
-        <div className="tg-track-msg">
-          <p>
-            Danh sách theo dõi là <b>riêng tư cho từng tài khoản</b>: đăng nhập để xem và thêm bị can của bạn. Người khác
-            đăng nhập tài khoản của họ trên cùng máy sẽ không thấy danh sách này.
-          </p>
-          <Link href="/dang-nhap" className="btn btn-primary">
-            Đăng nhập để dùng
-          </Link>
-        </div>
+      <section className="tg-track" id="theo-doi">
+        {toggle}
+        {open && (
+          <div id="tg-track-body" className="panel tg-track-panel">
+            <div className="tg-track-msg">
+              <p>
+                Danh sách theo dõi là <b>riêng tư cho từng tài khoản</b>: đăng nhập để xem và thêm bị can của bạn. Người
+                khác đăng nhập tài khoản của họ trên cùng máy sẽ không thấy danh sách này.
+              </p>
+              <Link href="/dang-nhap" className="btn btn-primary">
+                Đăng nhập để dùng
+              </Link>
+            </div>
+          </div>
+        )}
       </section>
     );
   }
 
   return (
-    <section className="panel tg-track" id="theo-doi" aria-labelledby="tg-track-h">
-      <div className="tg-track-head">
-        <h2 id="tg-track-h">Theo dõi bị can</h2>
-        <span className="tg-sub">Riêng tư · tài khoản {user.email}</span>
-      </div>
-
+    <section className="tg-track" id="theo-doi">
+      {toggle}
+      {open && (
+    <div id="tg-track-body" className="panel tg-track-panel">
       <form className="tg-add" onSubmit={add}>
         <input ref={nameRef} className="tg-input tg-add-name" placeholder="Họ tên / mã hồ sơ" value={name}
           onChange={(e) => setName(e.target.value)} aria-label="Họ tên / mã hồ sơ" />
@@ -253,6 +270,8 @@ export function TrackPanel({ prefill }: { prefill: TrackPrefill | null }) {
         không gửi lên máy chủ. Sang máy khác: bấm <b>Xuất file sao lưu</b>, rồi ở máy kia đăng nhập và bấm <b>Nhập file</b>.
         Xóa dữ liệu trình duyệt sẽ mất danh sách, nên xuất file sao lưu định kỳ. Máy dùng chung: nhớ đăng xuất khi xong.
       </p>
+    </div>
+      )}
     </section>
   );
 }

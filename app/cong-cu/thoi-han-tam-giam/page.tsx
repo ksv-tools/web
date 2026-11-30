@@ -13,7 +13,8 @@ export default function ThoiHanTamGiamPage() {
     <>
       <PageHead
         title="Tính thời hạn tạm giam"
-        compact
+        image="/anh/cong-cu/thoi-han-tam-giam.jpg"
+        imagePos="center 45%"
         lead="Tính ngày kết thúc hoặc số ngày tạm giam, trừ ngày tạm giữ, ra sẵn câu ghi vào lệnh. Tính ngay trên trình duyệt, không gửi dữ liệu đi đâu."
         crumbs={[
           { href: "/cong-cu", label: "Công cụ" },
