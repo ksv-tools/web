@@ -58,6 +58,15 @@ export const TOOLS: Tool[] = [
     icon: "file",
   },
   {
+    slug: "canh-sat-chinh-ta",
+    name: "Cảnh sát chính tả",
+    short: "Soát chính tả, chuẩn hóa và kiểm tra thể thức văn bản Word theo Nghị định 30/2020.",
+    areas: ["chung", "hinh-su", "dan-su", "hanh-chinh", "thi-hanh-an"],
+    status: "ready",
+    kind: "desktop",
+    icon: "book",
+  },
+  {
     slug: "thoi-han-tam-giam",
     name: "Tính thời hạn tố tụng",
     short: "Tính ngày kết thúc, số ngày tạm giam, trừ ngày tạm giữ; ra sẵn câu ghi vào lệnh.",

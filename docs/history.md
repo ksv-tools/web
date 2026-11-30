@@ -72,3 +72,16 @@ Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất 
    `ksv-tools/so-do-ho-so-ban-cai` (asset `XMindHoSo.exe`). Mã nguồn app chỉ để trên máy người dùng (có dữ liệu vụ án thật
    trong thư mục kiểm thử), không đưa lên GitHub. Ảnh thẻ `public/anh/cong-cu/so-do-ho-so.jpg` tạm chép từ ảnh lĩnh vực
    Hình sự — thay bằng ảnh Unsplash khác nếu người dùng muốn.
+
+## Chuyển từ CLAUDE.md (2026-11-30)
+
+- **2026-11-29 — Thêm công cụ "Chuyển PDF sang Word" (app v1.0.0 + bản chuyển trực tuyến): xong, đã deploy.**
+   Trang `app/cong-cu/chuyen-pdf-sang-word/` có **hai mục** theo yêu cầu người dùng: *Tải app về máy* (`DownloadPanel`,
+   cần đăng nhập) và *Chuyển ngay trên web* → `app/cong-cu/chuyen-pdf-sang-word/truc-tuyen/` (`components/PdfToWordOnline.tsx`,
+   không cần đăng nhập). Bản web chạy hoàn toàn trong trình duyệt: pdf.js (`pdfjs-dist` 5.4.296, worker chép ở
+   `public/pdfjs/pdf.worker.min.mjs` — nâng pdfjs thì chép lại file này), ảnh trang gửi thẳng Google Gemini bằng khóa của người
+   dùng (`lib/pdf-word/gemini.ts`, cùng lệnh AI với app), Word tạo ngay trong trình duyệt (`lib/pdf-word/docx.ts`).
+   Có cảnh báo đỏ "không phải tài liệu mật" và ô xác nhận. Bản web chỉ đọc bằng AI (đọc bằng máy Screen AI chỉ có trong app).
+   Bản cài: kho công khai `ksv-tools/chuyen-pdf-sang-word-ban-cai`, asset `ChuyenPDFSangWord.zip` (giải nén rồi chạy exe;
+   có thư mục `screen_ai` — thư viện Screen AI của Google, người dùng quyết định đóng gói kèm). `ToolKind` thêm `"both"`.
+   Ảnh thẻ `public/anh/cong-cu/chuyen-pdf-sang-word.jpg` tạm chép từ ảnh Mẫu văn bản. Mã nguồn app chỉ ở máy người dùng.
