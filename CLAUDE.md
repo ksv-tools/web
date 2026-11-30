@@ -72,7 +72,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Máy phụ lần đầu: cài Git, Node.js LTS, ứng dụng Claude (Python nếu thêm văn bản) → `git clone https://github.com/ksv-tools/web.git`
   → `npm install` → tạo nhánh `tool/<slug>`.
 - Đầu buổi (mọi máy): `git pull` / gộp `main` mới nhất vào nhánh đang làm. Cuối buổi: ghi việc dở vào mục Trạng thái
-  bên dưới (ghi rõ máy nào, nhánh nào), commit, push. Lịch sử chat và bộ nhớ Claude **không** sang máy khác — chỉ có file này.
+  bên dưới (máy phụ ghi vào mục 6 của `BAN-GIAO-MAY-PHU.md`), commit, push. Lịch sử chat và bộ nhớ Claude **không** sang máy khác — chỉ có file này.
 - Gộp ở máy chính: lấy nhánh `tool/<slug>` về, build thử, gộp vào `main`, push, xóa nhánh trên GitHub.
 - Công cụ mới đặt ở `app/cong-cu/<slug>/` + khai báo trong `lib/tools.ts`; tránh hai máy cùng sửa một file (hay đụng:
   `lib/tools.ts`, `lib/i18n-en.ts`, `lib/documents-hinh-su.ts`) — nếu xung đột thì giữ cả hai phần.

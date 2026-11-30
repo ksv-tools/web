@@ -105,10 +105,10 @@ try {
 
   # Câu mở đầu cho Claude
   $cau = @"
-Đây là MÁY PHỤ của dự án KSV Tools. Đọc kỹ CLAUDE.md (nhất là mục "Làm việc nhiều máy" và "Trạng thái").
+Đây là MÁY PHỤ của dự án KSV Tools. Đọc kỹ BAN-GIAO-MAY-PHU.md rồi CLAUDE.md, làm đúng theo đó.
 Tôi làm trên nhánh $nhanh — tuyệt đối không đẩy lên main.
 Việc hôm nay: làm công cụ "$slug" ở app/cong-cu/$slug/ (khai báo trong lib/tools.ts), chạy thử bằng npm run dev.
-Cuối buổi: ghi việc dở vào mục Trạng thái trong CLAUDE.md (ghi rõ máy phụ, nhánh $nhanh), commit và đẩy nhánh này lên.
+Cuối buổi: ghi việc dở vào mục 6 (Nhật ký máy phụ) trong BAN-GIAO-MAY-PHU.md, commit và đẩy nhánh này lên.
 "@
   Set-Clipboard -Value $cau
 
