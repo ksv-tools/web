@@ -27,8 +27,6 @@ const SUGGEST_SHEET = 'Đề xuất';
 const ACCOUNT_SHEET = 'Tài khoản';
 const DOC_SHEET = 'Văn bản nội bộ';
 const SITE_NAME = 'KSV Tools';
-/** Đổi mỗi lần sửa mã: mở URL Web app (doGet) để biết bản triển khai đang chạy mã nào. */
-const SERVER_REV = '2026-11-30 theo-doi-tam-giam';
 const SESSION_DAYS = 30; // tài khoản chờ duyệt; tài khoản đã duyệt đăng nhập không hết hạn (khóa trong Sheet là mất quyền ngay)
 
 const ST_PENDING = 'Chờ duyệt';
@@ -38,10 +36,9 @@ const ST_LOCK = 'Khóa';
 
 // Cột của trang "Tài khoản" (đếm từ 1).
 const ACC_HEAD = ['Email', 'Họ tên', 'Đơn vị', 'Chức vụ', 'Điện thoại', 'Cách đăng nhập', 'Trạng thái', 'Ngày đăng ký',
-  'Ngày duyệt', 'Ghi chú', 'Đã báo kết quả', 'Muối', 'Mã băm', 'Mã khôi phục', 'Hạn mã', 'Văn bản đã lưu',
-  'Theo dõi tạm giam (mã hóa)'];
+  'Ngày duyệt', 'Ghi chú', 'Đã báo kết quả', 'Muối', 'Mã băm', 'Mã khôi phục', 'Hạn mã', 'Văn bản đã lưu'];
 const C = { email: 1, name: 2, unit: 3, role: 4, phone: 5, via: 6, status: 7, created: 8, approved: 9, note: 10,
-  notified: 11, salt: 12, hash: 13, code: 14, codeExp: 15, saved: 16, track: 17 };
+  notified: 11, salt: 12, hash: 13, code: 14, codeExp: 15, saved: 16 };
 
 /* ======================= Điểm vào ======================= */
 
@@ -67,8 +64,6 @@ function doPost(e) {
       case 'acc-set': return json_(setAccount_(body));
       case 'saved-get': return json_(getSaved_(body));
       case 'saved-set': return json_(setSaved_(body));
-      case 'track-get': return json_(getTrack_(body));
-      case 'track-set': return json_(setTrack_(body));
       default: break;
     }
     if (body.type === 'de-xuat') return json_(suggest_(body));
@@ -81,7 +76,7 @@ function doPost(e) {
 
 /** Mở URL Web app bằng trình duyệt để kiểm tra đã triển khai đúng chưa. */
 function doGet() {
-  return ContentService.createTextOutput(SITE_NAME + ': máy chủ đang chạy. Mã: ' + SERVER_REV);
+  return ContentService.createTextOutput(SITE_NAME + ': máy chủ đang chạy.');
 }
 
 /** Menu trong Google Sheet. */
@@ -314,41 +309,6 @@ function setSaved_(b) {
   if (!sh.getRange(1, C.saved).getValue()) sh.getRange(1, C.saved).setValue(ACC_HEAD[C.saved - 1]);
   saveAccount_(acc, { saved: JSON.stringify(ids) });
   return { ok: true, ids: ids };
-}
-
-/* ======================= Theo dõi tạm giam (theo tài khoản, mã hóa) ======================= */
-// Trình duyệt mã hóa danh sách bị can bằng mật khẩu riêng của người dùng (AES-GCM) rồi mới gửi lên.
-// Máy chủ chỉ cất chuỗi đã mã hóa vào cột "Theo dõi tạm giam (mã hóa)": người quản trị Sheet không đọc được nội dung.
-
-const TRACK_MAX = 45000;
-
-function getTrack_(b) {
-  const acc = accountFromToken_(b.token);
-  if (!acc) return { ok: false, error: 'Cần đăng nhập.', expired: true };
-  return { ok: true, data: String(acc.track || '') };
-}
-
-function setTrack_(b) {
-  const acc = accountFromToken_(b.token);
-  if (!acc) return { ok: false, error: 'Cần đăng nhập.', expired: true };
-  const data = String(b.data || '');
-  if (data.length > TRACK_MAX) return { ok: false, error: 'Danh sách quá dài, hãy xóa bớt bị can đã xong.' };
-  if (data) {
-    let o;
-    try {
-      o = JSON.parse(data);
-    } catch (err) {
-      return { ok: false, error: 'Dữ liệu theo dõi không hợp lệ.' };
-    }
-    const b64 = /^[A-Za-z0-9+/=]*$/;
-    if (!o || o.v !== 1 || !b64.test(o.s || '') || !b64.test(o.i || '') || !b64.test(o.c || '') || !o.c) {
-      return { ok: false, error: 'Dữ liệu theo dõi phải được mã hóa trước khi gửi.' };
-    }
-  }
-  const sh = accounts_();
-  if (!sh.getRange(1, C.track).getValue()) sh.getRange(1, C.track).setValue(ACC_HEAD[C.track - 1]);
-  saveAccount_(acc, { track: data });
-  return { ok: true };
 }
 
 /* ======================= Văn bản nội bộ ======================= */

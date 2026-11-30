@@ -87,6 +87,11 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    hạn −10 ngày (Đ.173); 1 tháng = 30 ngày, không lùi ngày nghỉ (Đ.134). Ảnh thẻ tạm chép từ `thoi-han-to-tung.jpg`.
    Ô "Sắp có" `thoi-han-to-tung` vẫn giữ; quy định BLTTHS đã đối chiếu cho ô đó chuyển sang `docs/history.md` (mục 2026-11-29).
    `next build` tự sinh `AGENTS.md` ở gốc kho (chưa commit) — xem có cần thêm vào `.gitignore`.
+   **Cùng ngày: thêm mục "Theo dõi bị can"** (`components/TrackPanel.tsx`) giống thẻ cùng tên của app `TinhTamGiam.exe`:
+   lưu localStorage `ksv-theo-doi-tam-giam:<email>` (chưa đăng nhập: `:may-nay`), không gửi lên máy chủ; Xuất/Nhập file JSON
+   để chuyển máy; nút "Thêm vào theo dõi" ở phần kết quả. Đã bỏ phương án đồng bộ mã hóa qua Apps Script (cột 17, `track-get/set`):
+   người dùng sửa Apps Script nhầm tài khoản Google nhiều lần, rồi chọn làm giống app exe. **Lưu ý:** Sheet "Ghi lượt tải" không
+   thuộc tài khoản ngu…@gmail.com; lúc thử có ghi 3–4 dòng trống vào trang "Lượt tải" (người dùng tự xóa).
 2. **2026-11-30 — Nhóm "Án lệ" (GroupId/DocType `an-le`) trong Văn bản → Hình sự: 21 án lệ hình sự, xong, đã deploy.**
    Danh sách theo anle.toaan.gov.vn (lọc lĩnh vực Hình sự): 01, 17–19, 28–30, 45–48, 57–59, 64–66, 73–76; đều còn hiệu lực.
    File tải từ `anle.toaan.gov.vn/webcenter/ShowProperty?nodeId=/UCMServer/<mã TAND...>`; 01, 17–19 chỉ có .docx → dựng `.html`.

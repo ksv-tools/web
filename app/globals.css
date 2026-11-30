@@ -3588,6 +3588,12 @@ a.tool-card:hover .tool-name {
 .tg-pill.is-err { background: var(--err-soft); color: var(--err); }
 .tg-del { background: none; border: 0; color: var(--ink-3); cursor: pointer; font-size: 16px; padding: 4px 8px; }
 .tg-del:hover { color: var(--err); }
+.tg-track-head { flex-wrap: wrap; margin-bottom: 14px; }
+.tg-track-tools { margin-top: 10px; }
+.tg-table tbody tr { cursor: pointer; }
+.tg-table tbody tr:hover td { background: var(--bg-2); }
+.tg-table tbody tr.is-selected td { background: var(--sky-soft); }
+.tg-track-note { margin: 12px 0 0; }
 @media (max-width: 900px) {
   .tg-add { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .tg-add-name, .tg-add-note { grid-column: 1 / -1; }

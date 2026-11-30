@@ -43,10 +43,9 @@ export default function ThoiHanTamGiamPage() {
             </ul>
             <h2>Mục theo dõi bị can</h2>
             <p>
-              Mỗi tài khoản một danh sách riêng. Danh sách được mã hóa ngay trên máy bằng <strong>mật khẩu theo dõi</strong>{" "}
-              của bạn (AES-GCM) rồi mới lưu vào tài khoản, nên đăng nhập ở máy khác vẫn thấy, còn người quản trị trang
-              không đọc được. Quên mật khẩu theo dõi thì không khôi phục được danh sách. Nên ghi họ tên viết tắt hoặc mã
-              hồ sơ thay cho họ tên đầy đủ.
+              Giống thẻ &quot;Theo dõi bị can&quot; của app tải về: danh sách lưu ngay trong trình duyệt của máy đang dùng,{" "}
+              <strong>không gửi lên máy chủ</strong>. Đã đăng nhập thì mỗi tài khoản một danh sách riêng. Sang máy khác thì
+              dùng <strong>Xuất file sao lưu</strong> và <strong>Nhập file</strong>. Nên ghi họ tên viết tắt hoặc mã hồ sơ.
             </p>
             <p>
               Ví dụ: lệnh tạm giam từ 03/07/2026, tội rất nghiêm trọng (04 tháng), đã tạm giữ 09 ngày → tạm giam 03
