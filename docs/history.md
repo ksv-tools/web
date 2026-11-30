@@ -4,6 +4,23 @@ Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất 
 
 ## 2026-11-29
 
+- **2026-11-29 — Công cụ "Tính thời hạn tố tụng": mới bắt đầu, dừng lại chờ người dùng.** Trên web các công cụ trừ Tách hồ sơ
+  chỉ là ô "Sắp có" trong `lib/tools.ts` (đặt sẵn từ lúc dựng trang); người dùng hỏi lại vì tưởng làm từ máy khác.
+  **Bước tiếp:** hỏi người dùng làm tiếp công cụ này hay bỏ các ô "Sắp có". Nếu làm: công cụ chạy trên trình duyệt,
+  trang `app/cong-cu/thoi-han-to-tung/` (slug đã có trong `lib/tools.ts`). Quy định đã đối chiếu từ BLTTHS hợp nhất 104/VBHN-VPQH (đã gồm Luật 99/2025):
+  - Đ.134: thời hạn theo ngày hết lúc 24 giờ ngày cuối; theo tháng hết vào ngày trùng tháng sau (không có thì ngày cuối tháng),
+    rơi ngày nghỉ thì lùi sang ngày làm việc kế tiếp; **tạm giữ, tạm giam** hết vào ngày ghi trong lệnh, 1 tháng = 30 ngày.
+  - Đ.118 tạm giữ: ≤3 ngày; gia hạn lần 1 ≤3 ngày, lần 2 (đặc biệt) ≤3 ngày; VKS phê chuẩn trong 12 giờ.
+  - Đ.147 nguồn tin: 20 ngày; kéo dài ≤2 tháng; VKS gia hạn 1 lần ≤2 tháng (đề nghị chậm nhất 5 ngày trước khi hết hạn).
+  - Đ.172 điều tra: 2 / 3 / 4 / 4 tháng (ít NT / NT / RNT / ĐBNT); gia hạn: ít NT 1 lần ≤2 tháng; NT 2 lần (3 + 2 tháng);
+    RNT 2 lần × 4 tháng; ĐBNT 3 lần × 4 tháng (+ VKSNDTC thêm 1 lần ≤4 tháng). Đề nghị chậm nhất 10 ngày trước khi hết hạn.
+  - Đ.173 tạm giam điều tra: 2 / 3 / 4 / 4 tháng; gia hạn: ít NT 1 lần ≤1 tháng; NT 1 lần ≤2; RNT 1 lần ≤3; ĐBNT 2 lần × 4
+    (+ VKSNDTC: khoản 5 an ninh quốc gia, khoản 6 ĐBNT khác). Đề nghị chậm nhất 10 ngày trước khi hết hạn.
+  - Đ.240–241 truy tố: 20 ngày (ít NT, NT) / 30 ngày (RNT, ĐBNT); gia hạn ≤10 / ≤10 / ≤15 / ≤30 ngày; tạm giam truy tố
+    không quá thời hạn này.
+  - Đ.277–278 chuẩn bị xét xử: 30 ngày / 45 ngày / 2 tháng / 3 tháng; gia hạn ≤15 (ít NT, NT) / ≤30 ngày (RNT, ĐBNT);
+    tạm giam chuẩn bị xét xử không quá thời hạn này; mở phiên tòa trong 15 ngày từ quyết định đưa ra xét xử.
+
 - **2026-11-29 — Văn bản đã lưu theo tài khoản: xong, đã deploy, Apps Script phiên bản 6.** Đã thử trên trang thật: lưu
   BLHS và BLTTHS hợp nhất vào tài khoản quản trị (để nguyên, người dùng tự bỏ nếu không cần). Chưa thử trên máy thứ hai.
 

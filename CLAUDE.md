@@ -79,17 +79,25 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-1. **2026-11-30 — Nhóm "Án lệ" (GroupId/DocType `an-le`) trong Văn bản → Hình sự: 21 án lệ hình sự, xong, đã deploy.**
+1. **2026-11-30 — Công cụ "Tính thời hạn tạm giam" (`/cong-cu/thoi-han-tam-giam`): xong, đã deploy.** Làm ở máy phụ
+   (nhánh `tool/thoi-han-tam-giam`), người dùng bảo gộp vào `main` và đẩy lên ngay từ máy phụ. Trang
+   `app/cong-cu/thoi-han-tam-giam/page.tsx`, giao diện `components/DetentionCalc.tsx`, phần tính `lib/thoi-han-tam-giam/calc.ts`,
+   CSS `.tg-*` cuối `app/globals.css`. Hai ô như trang tính cũ người dùng quen dùng: ngày bắt đầu + thời hạn (tháng, ngày) − ngày
+   tạm giữ → ngày kết thúc; ngày bắt đầu + ngày kết thúc → số ngày. Ra câu ghi vào lệnh đúng mẫu + nút Sao chép; hạn đề nghị gia
+   hạn −10 ngày (Đ.173); 1 tháng = 30 ngày, không lùi ngày nghỉ (Đ.134). Ảnh thẻ tạm chép từ `thoi-han-to-tung.jpg`.
+   Ô "Sắp có" `thoi-han-to-tung` vẫn giữ; quy định BLTTHS đã đối chiếu cho ô đó chuyển sang `docs/history.md` (mục 2026-11-29).
+   `next build` tự sinh `AGENTS.md` ở gốc kho (chưa commit) — xem có cần thêm vào `.gitignore`.
+2. **2026-11-30 — Nhóm "Án lệ" (GroupId/DocType `an-le`) trong Văn bản → Hình sự: 21 án lệ hình sự, xong, đã deploy.**
    Danh sách theo anle.toaan.gov.vn (lọc lĩnh vực Hình sự): 01, 17–19, 28–30, 45–48, 57–59, 64–66, 73–76; đều còn hiệu lực.
    File tải từ `anle.toaan.gov.vn/webcenter/ShowProperty?nodeId=/UCMServer/<mã TAND...>`; 01, 17–19 chỉ có .docx → dựng `.html`.
    Án lệ 01 bản gốc ghi đủ họ tên → đã viết tắt, bỏ tên cha mẹ, số nhà. 86/2026/AL là KDTM (không đưa vào).
    Chờ công bố: án lệ định tội xâm phạm quyền sở hữu công nghiệp (HĐTP thông qua 24/9/2026) — bổ sung khi có quyết định.
-2. **2026-11-29 — Trang "Ủng hộ tác giả" (`/ung-ho`), tab cạnh Giới thiệu + link chân trang: xong, đã deploy.**
+3. **2026-11-29 — Trang "Ủng hộ tác giả" (`/ung-ho`), tab cạnh Giới thiệu + link chân trang: xong, đã deploy.**
    Thông tin tài khoản ở `DONATE` trong `lib/config.ts`; ảnh QR `public/anh/ung-ho-qr.png` là mã VietQR tạo lại từ số tài khoản
    (EMVCo, BIN Vietcombank 970436, có sẵn nội dung "Ung ho KSV Tools"); người dùng đã quét thử được.
    Ý tưởng kế tiếp (chưa làm): **trợ lý ảo trên trang** kiểu moniter.io.vn — cần chọn gọi AI qua Apps Script (khóa API, có phí)
    hay chỉ trả lời từ chỉ mục văn bản.
-3. **2026-11-29 — Thêm công cụ "Chuyển PDF sang Word" (app v1.0.0 + bản chuyển trực tuyến): xong, đã deploy.**
+4. **2026-11-29 — Thêm công cụ "Chuyển PDF sang Word" (app v1.0.0 + bản chuyển trực tuyến): xong, đã deploy.**
    Trang `app/cong-cu/chuyen-pdf-sang-word/` có **hai mục** theo yêu cầu người dùng: *Tải app về máy* (`DownloadPanel`,
    cần đăng nhập) và *Chuyển ngay trên web* → `app/cong-cu/chuyen-pdf-sang-word/truc-tuyen/` (`components/PdfToWordOnline.tsx`,
    không cần đăng nhập). Bản web chạy hoàn toàn trong trình duyệt: pdf.js (`pdfjs-dist` 5.4.296, worker chép ở
@@ -99,27 +107,11 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    Bản cài: kho công khai `ksv-tools/chuyen-pdf-sang-word-ban-cai`, asset `ChuyenPDFSangWord.zip` (giải nén rồi chạy exe;
    có thư mục `screen_ai` — thư viện Screen AI của Google, người dùng quyết định đóng gói kèm). `ToolKind` thêm `"both"`.
    Ảnh thẻ `public/anh/cong-cu/chuyen-pdf-sang-word.jpg` tạm chép từ ảnh Mẫu văn bản. Mã nguồn app chỉ ở máy người dùng.
-4. **2026-11-29 — Thêm công cụ "Sơ đồ tư duy hồ sơ hình sự" (app XMindHoSo v3.1.0): xong, đã deploy.** Trang
+5. **2026-11-29 — Thêm công cụ "Sơ đồ tư duy hồ sơ hình sự" (app XMindHoSo v3.1.0): xong, đã deploy.** Trang
    `app/cong-cu/so-do-ho-so/`, slug `so-do-ho-so` trong `lib/tools.ts` (icon `mindmap`), bản cài ở kho công khai
    `ksv-tools/so-do-ho-so-ban-cai` (asset `XMindHoSo.exe`). Mã nguồn app chỉ để trên máy người dùng (có dữ liệu vụ án thật
    trong thư mục kiểm thử), không đưa lên GitHub. Ảnh thẻ `public/anh/cong-cu/so-do-ho-so.jpg` tạm chép từ ảnh lĩnh vực
    Hình sự — thay bằng ảnh Unsplash khác nếu người dùng muốn.
-5. **2026-11-29 — Công cụ "Tính thời hạn tố tụng": mới bắt đầu, dừng lại chờ người dùng.** Trên web các công cụ trừ Tách hồ sơ
-   chỉ là ô "Sắp có" trong `lib/tools.ts` (đặt sẵn từ lúc dựng trang); người dùng hỏi lại vì tưởng làm từ máy khác.
-   **Bước tiếp:** hỏi người dùng làm tiếp công cụ này hay bỏ các ô "Sắp có". Nếu làm: công cụ chạy trên trình duyệt,
-   trang `app/cong-cu/thoi-han-to-tung/` (slug đã có trong `lib/tools.ts`). Quy định đã đối chiếu từ BLTTHS hợp nhất 104/VBHN-VPQH (đã gồm Luật 99/2025):
-   - Đ.134: thời hạn theo ngày hết lúc 24 giờ ngày cuối; theo tháng hết vào ngày trùng tháng sau (không có thì ngày cuối tháng),
-     rơi ngày nghỉ thì lùi sang ngày làm việc kế tiếp; **tạm giữ, tạm giam** hết vào ngày ghi trong lệnh, 1 tháng = 30 ngày.
-   - Đ.118 tạm giữ: ≤3 ngày; gia hạn lần 1 ≤3 ngày, lần 2 (đặc biệt) ≤3 ngày; VKS phê chuẩn trong 12 giờ.
-   - Đ.147 nguồn tin: 20 ngày; kéo dài ≤2 tháng; VKS gia hạn 1 lần ≤2 tháng (đề nghị chậm nhất 5 ngày trước khi hết hạn).
-   - Đ.172 điều tra: 2 / 3 / 4 / 4 tháng (ít NT / NT / RNT / ĐBNT); gia hạn: ít NT 1 lần ≤2 tháng; NT 2 lần (3 + 2 tháng);
-     RNT 2 lần × 4 tháng; ĐBNT 3 lần × 4 tháng (+ VKSNDTC thêm 1 lần ≤4 tháng). Đề nghị chậm nhất 10 ngày trước khi hết hạn.
-   - Đ.173 tạm giam điều tra: 2 / 3 / 4 / 4 tháng; gia hạn: ít NT 1 lần ≤1 tháng; NT 1 lần ≤2; RNT 1 lần ≤3; ĐBNT 2 lần × 4
-     (+ VKSNDTC: khoản 5 an ninh quốc gia, khoản 6 ĐBNT khác). Đề nghị chậm nhất 10 ngày trước khi hết hạn.
-   - Đ.240–241 truy tố: 20 ngày (ít NT, NT) / 30 ngày (RNT, ĐBNT); gia hạn ≤10 / ≤10 / ≤15 / ≤30 ngày; tạm giam truy tố
-     không quá thời hạn này.
-   - Đ.277–278 chuẩn bị xét xử: 30 ngày / 45 ngày / 2 tháng / 3 tháng; gia hạn ≤15 (ít NT, NT) / ≤30 ngày (RNT, ĐBNT);
-     tạm giam chuẩn bị xét xử không quá thời hạn này; mở phiên tòa trong 15 ngày từ quyết định đưa ra xét xử.
 
 Việc treo, chưa quyết: xóa hẳn commit cũ còn chứa 4 PDF nội bộ (lịch sử đã viết lại và force-push, nhưng commit cũ vẫn mở được
 bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; đã đề xuất, người dùng chưa chọn.

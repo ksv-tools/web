@@ -69,7 +69,8 @@ thêm văn bản công khai.
 - Đã thử: lệnh mẫu 03/07/2026, 4 tháng, trừ 9 ngày tạm giữ → 03 tháng 21 ngày, đến 21/10/2026 (khớp lệnh thật);
   01/11/2020 → 06/12/2020 = 36 ngày. `tsc --noEmit` và `next build` (BASE_PATH=/) đều qua.
 - `next build` tự sinh file `AGENTS.md` ở gốc kho — không commit, máy chính xem có cần thêm vào `.gitignore` không.
-- **Bước tiếp:** người dùng sang máy chính: "Lấy nhánh tool/thoi-han-tam-giam về, kiểm tra, gộp vào main rồi đẩy lên."
+- Người dùng bảo gộp luôn từ máy phụ: đã gộp vào `main`, đẩy lên (deploy) và xóa nhánh trên GitHub, cùng ngày.
+  Đã chuyển mục này vào Trạng thái của CLAUDE.md.
 
 ### 2026-11-30 — Bàn giao lần đầu (viết từ máy chính)
 - Máy phụ mới cài, chưa làm gì.
