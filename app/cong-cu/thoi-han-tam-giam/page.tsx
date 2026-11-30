@@ -41,6 +41,12 @@ export default function ThoiHanTamGiamPage() {
                 Bộ luật Tố tụng hình sự).
               </li>
             </ul>
+            <h2>Mục theo dõi bị can</h2>
+            <p>
+              Giống thẻ &quot;Theo dõi bị can&quot; của app tải về: danh sách lưu ngay trong trình duyệt của máy đang dùng,{" "}
+              <strong>không gửi lên máy chủ</strong>. Đã đăng nhập thì mỗi tài khoản một danh sách riêng. Sang máy khác thì
+              dùng <strong>Xuất file sao lưu</strong> và <strong>Nhập file</strong>. Nên ghi họ tên viết tắt hoặc mã hồ sơ.
+            </p>
             <p>
               Ví dụ: lệnh tạm giam từ 03/07/2026, tội rất nghiêm trọng (04 tháng), đã tạm giữ 09 ngày → tạm giam 03
               tháng 21 ngày, đến hết ngày 21/10/2026.

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CopyButton } from "./CopyButton";
+import { TrackPanel, type TrackPrefill } from "./TrackPanel";
 import {
   addDays,
   cauLenh,
@@ -65,6 +66,12 @@ export function DetentionCalc() {
   const [bTg, setBTg] = useState("0");
 
   const [shown, setShown] = useState<Shown | null>(null);
+  const [prefill, setPrefill] = useState<TrackPrefill | null>(null);
+
+  const toTrack = (p: Omit<TrackPrefill, "nonce">) => {
+    setPrefill({ ...p, nonce: Date.now() });
+    document.getElementById("theo-doi")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const calcEnd = (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -128,12 +135,14 @@ export function DetentionCalc() {
         Ô ngày gõ liền 8 chữ số, ví dụ <b>03072026</b> sẽ thành 03/07/2026. Nhấn Enter để tính.
       </p>
 
-      {shown && <ResultPanel shown={shown} />}
+      {shown && <ResultPanel shown={shown} onTrack={toTrack} />}
+
+      <TrackPanel prefill={prefill} />
     </div>
   );
 }
 
-function ResultPanel({ shown }: { shown: Shown }) {
+function ResultPanel({ shown, onTrack }: { shown: Shown; onTrack: (p: Omit<TrackPrefill, "nonce">) => void }) {
   const { r, mode } = shown;
   if (!r.ok) {
     return (
@@ -218,7 +227,16 @@ function ResultPanel({ shown }: { shown: Shown }) {
       <div className="tg-sentence">
         <span className="tg-sentence-label">Câu ghi vào lệnh</span>
         <p>{sentence}</p>
-        <CopyButton text={sentence} />
+        <div className="tg-actions">
+          <CopyButton text={sentence} />
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            onClick={() => onTrack({ from: start, to: end, note: custody > 0 ? `Đã trừ ${custody} ngày tạm giữ` : "" })}
+          >
+            Thêm vào theo dõi
+          </button>
+        </div>
       </div>
     </div>
   );
