@@ -66,6 +66,17 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Cửa sổ Google (đăng nhập, cấp quyền) chỉ mở khi chính người dùng bấm; không nhập mật khẩu thay người dùng.
 - Không tải tài liệu mật/hồ sơ vụ án lên bất cứ đâu.
 
+### Làm việc nhiều máy
+- **Máy chính** (có `danh-sach-van-ban/van-ban-noi-bo/` và mã nguồn các app cài đặt) là máy duy nhất đẩy thẳng lên `main`
+  (= deploy). **Máy phụ** chỉ làm trên nhánh riêng `tool/<slug>`, không đẩy lên `main`.
+- Máy phụ lần đầu: cài Git, Node.js LTS, ứng dụng Claude (Python nếu thêm văn bản) → `git clone https://github.com/ksv-tools/web.git`
+  → `npm install` → tạo nhánh `tool/<slug>`.
+- Đầu buổi (mọi máy): `git pull` / gộp `main` mới nhất vào nhánh đang làm. Cuối buổi: ghi việc dở vào mục Trạng thái
+  bên dưới (ghi rõ máy nào, nhánh nào), commit, push. Lịch sử chat và bộ nhớ Claude **không** sang máy khác — chỉ có file này.
+- Gộp ở máy chính: lấy nhánh `tool/<slug>` về, build thử, gộp vào `main`, push, xóa nhánh trên GitHub.
+- Công cụ mới đặt ở `app/cong-cu/<slug>/` + khai báo trong `lib/tools.ts`; tránh hai máy cùng sửa một file (hay đụng:
+  `lib/tools.ts`, `lib/i18n-en.ts`, `lib/documents-hinh-su.ts`) — nếu xung đột thì giữ cả hai phần.
+
 ## Trạng thái (5 mục gần nhất)
 
 1. **2026-11-29 — Trang "Ủng hộ tác giả" (`/ung-ho`), tab cạnh Giới thiệu + link chân trang: xong, đã deploy.**
