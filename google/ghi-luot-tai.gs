@@ -27,6 +27,8 @@ const SUGGEST_SHEET = 'Đề xuất';
 const ACCOUNT_SHEET = 'Tài khoản';
 const DOC_SHEET = 'Văn bản nội bộ';
 const SITE_NAME = 'KSV Tools';
+/** Đổi mỗi lần sửa mã: mở URL Web app (doGet) để biết bản triển khai đang chạy mã nào. */
+const SERVER_REV = '2026-11-30 theo-doi-tam-giam';
 const SESSION_DAYS = 30; // tài khoản chờ duyệt; tài khoản đã duyệt đăng nhập không hết hạn (khóa trong Sheet là mất quyền ngay)
 
 const ST_PENDING = 'Chờ duyệt';
@@ -79,7 +81,7 @@ function doPost(e) {
 
 /** Mở URL Web app bằng trình duyệt để kiểm tra đã triển khai đúng chưa. */
 function doGet() {
-  return ContentService.createTextOutput(SITE_NAME + ': máy chủ đang chạy.');
+  return ContentService.createTextOutput(SITE_NAME + ': máy chủ đang chạy. Mã: ' + SERVER_REV);
 }
 
 /** Menu trong Google Sheet. */
