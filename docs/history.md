@@ -66,3 +66,9 @@ Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất 
 - Tổ chức GitHub `ksv-tools`: `web` (công khai, mã web), mỗi app một cặp `<app>` (riêng tư) + `<app>-ban-cai` (công khai, file cài).
   Công cụ đầu tiên: app Tách hồ sơ scan (mã nguồn ở kho riêng tư, không trong kho này), web chỉ trỏ tới bản cài.
 - Sau đó web chuyển sang tên miền riêng `ksvtools.io.vn` (biến `BASE_PATH=/`).
+
+- **2026-11-29 — Thêm công cụ "Sơ đồ tư duy hồ sơ hình sự" (app XMindHoSo v3.1.0): xong, đã deploy.** Trang
+   `app/cong-cu/so-do-ho-so/`, slug `so-do-ho-so` trong `lib/tools.ts` (icon `mindmap`), bản cài ở kho công khai
+   `ksv-tools/so-do-ho-so-ban-cai` (asset `XMindHoSo.exe`). Mã nguồn app chỉ để trên máy người dùng (có dữ liệu vụ án thật
+   trong thư mục kiểm thử), không đưa lên GitHub. Ảnh thẻ `public/anh/cong-cu/so-do-ho-so.jpg` tạm chép từ ảnh lĩnh vực
+   Hình sự — thay bằng ảnh Unsplash khác nếu người dùng muốn.

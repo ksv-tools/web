@@ -80,7 +80,18 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-1. **2026-11-30 — Công cụ "Tính thời hạn tạm giam" (`/cong-cu/thoi-han-tam-giam`): xong, đã deploy.** Làm ở máy phụ
+1. **2026-11-30 — Kích hoạt app theo tài khoản (chống chia sẻ file app): đã viết và thử xong trên máy, CHƯA triển khai.**
+   Đã chốt: mở app lần đầu đăng nhập (email + mật khẩu, hoặc mã 8 ký tự lấy ở `/tai-khoan` cho người dùng Google), tối đa
+   2 máy mỗi tài khoản (quản trị không giới hạn), mỗi lần mở kiểm tra lại, không mạng dùng tiếp 7 ngày, khóa tài khoản hoặc
+   "Gỡ máy" ở `/quan-tri` thì app ngừng. Máy chủ: trang Sheet "Thiết bị", action `app-code/app-activate/app-check/dev-mine/dev-remove`.
+   Web: `components/DevicesPanel.tsx`, `AdminAccounts`, ghi chú ở trang tải, hướng dẫn, chính sách. Apps (máy chính,
+   `E:\Bộ công cụ KS`): `ksv_license.py` giống nhau 3 app; EditPDF 1.3.0 (bỏ ô mã GitHub, tự kiểm bản mới mỗi ngày),
+   Chuyển PDF sang Word 1.2.0, Sơ đồ tư duy 3.2.0; test qua, exe đóng gói thử chạy đúng (chưa chép đè bản đang dùng).
+   **Thứ tự triển khai (làm khi người dùng bảo):** (a) cập nhật Apps Script lên phiên bản mới — BẮT BUỘC trước, máy chủ cũ
+   không kích hoạt được; (b) commit, đẩy web; (c) phát hành 3 app theo CLAUDE.md từng app; (d) hỏi người dùng xóa file ở
+   các bản phát hành cũ (còn tải được và chạy không cần kích hoạt; EditPDF và Word cũ cập nhật qua `releases/latest` nên
+   xóa bản cũ không ảnh hưởng).
+2. **2026-11-30 — Công cụ "Tính thời hạn tạm giam" (`/cong-cu/thoi-han-tam-giam`): xong, đã deploy.** Làm ở máy phụ
    (nhánh `tool/thoi-han-tam-giam`), người dùng bảo gộp vào `main` và đẩy lên ngay từ máy phụ. Trang
    `app/cong-cu/thoi-han-tam-giam/page.tsx`, giao diện `components/DetentionCalc.tsx`, phần tính `lib/thoi-han-tam-giam/calc.ts`,
    CSS `.tg-*` cuối `app/globals.css`. Hai ô như trang tính cũ người dùng quen dùng: ngày bắt đầu + thời hạn (tháng, ngày) − ngày
@@ -97,17 +108,17 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    **Giao diện (30/11, theo yêu cầu):** "Theo dõi bị can" gọn thành một nút gập/mở (`.tg-toggle`, có số bị can ở huy hiệu, tự mở khi bấm
    "Thêm vào theo dõi"); chữ trang này dùng `--ink` (đậm), không dùng `--ink-2/--ink-3` vì mờ trên nền trắng; thêm ảnh bìa
    (`PageHead image`, ảnh `thoi-han-tam-giam.jpg` 800×500 tạm, nên thay ảnh lớn hơn nếu người dùng muốn).
-2. **2026-11-30 — Nhóm "Án lệ" (GroupId/DocType `an-le`) trong Văn bản → Hình sự: 21 án lệ hình sự, xong, đã deploy.**
+3. **2026-11-30 — Nhóm "Án lệ" (GroupId/DocType `an-le`) trong Văn bản → Hình sự: 21 án lệ hình sự, xong, đã deploy.**
    Danh sách theo anle.toaan.gov.vn (lọc lĩnh vực Hình sự): 01, 17–19, 28–30, 45–48, 57–59, 64–66, 73–76; đều còn hiệu lực.
    File tải từ `anle.toaan.gov.vn/webcenter/ShowProperty?nodeId=/UCMServer/<mã TAND...>`; 01, 17–19 chỉ có .docx → dựng `.html`.
    Án lệ 01 bản gốc ghi đủ họ tên → đã viết tắt, bỏ tên cha mẹ, số nhà. 86/2026/AL là KDTM (không đưa vào).
    Chờ công bố: án lệ định tội xâm phạm quyền sở hữu công nghiệp (HĐTP thông qua 24/9/2026) — bổ sung khi có quyết định.
-3. **2026-11-29 — Trang "Ủng hộ tác giả" (`/ung-ho`), tab cạnh Giới thiệu + link chân trang: xong, đã deploy.**
+4. **2026-11-29 — Trang "Ủng hộ tác giả" (`/ung-ho`), tab cạnh Giới thiệu + link chân trang: xong, đã deploy.**
    Thông tin tài khoản ở `DONATE` trong `lib/config.ts`; ảnh QR `public/anh/ung-ho-qr.png` là mã VietQR tạo lại từ số tài khoản
    (EMVCo, BIN Vietcombank 970436, có sẵn nội dung "Ung ho KSV Tools"); người dùng đã quét thử được.
    Ý tưởng kế tiếp (chưa làm): **trợ lý ảo trên trang** kiểu moniter.io.vn — cần chọn gọi AI qua Apps Script (khóa API, có phí)
    hay chỉ trả lời từ chỉ mục văn bản.
-4. **2026-11-29 — Thêm công cụ "Chuyển PDF sang Word" (app v1.0.0 + bản chuyển trực tuyến): xong, đã deploy.**
+5. **2026-11-29 — Thêm công cụ "Chuyển PDF sang Word" (app v1.0.0 + bản chuyển trực tuyến): xong, đã deploy.**
    Trang `app/cong-cu/chuyen-pdf-sang-word/` có **hai mục** theo yêu cầu người dùng: *Tải app về máy* (`DownloadPanel`,
    cần đăng nhập) và *Chuyển ngay trên web* → `app/cong-cu/chuyen-pdf-sang-word/truc-tuyen/` (`components/PdfToWordOnline.tsx`,
    không cần đăng nhập). Bản web chạy hoàn toàn trong trình duyệt: pdf.js (`pdfjs-dist` 5.4.296, worker chép ở
@@ -117,11 +128,6 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    Bản cài: kho công khai `ksv-tools/chuyen-pdf-sang-word-ban-cai`, asset `ChuyenPDFSangWord.zip` (giải nén rồi chạy exe;
    có thư mục `screen_ai` — thư viện Screen AI của Google, người dùng quyết định đóng gói kèm). `ToolKind` thêm `"both"`.
    Ảnh thẻ `public/anh/cong-cu/chuyen-pdf-sang-word.jpg` tạm chép từ ảnh Mẫu văn bản. Mã nguồn app chỉ ở máy người dùng.
-5. **2026-11-29 — Thêm công cụ "Sơ đồ tư duy hồ sơ hình sự" (app XMindHoSo v3.1.0): xong, đã deploy.** Trang
-   `app/cong-cu/so-do-ho-so/`, slug `so-do-ho-so` trong `lib/tools.ts` (icon `mindmap`), bản cài ở kho công khai
-   `ksv-tools/so-do-ho-so-ban-cai` (asset `XMindHoSo.exe`). Mã nguồn app chỉ để trên máy người dùng (có dữ liệu vụ án thật
-   trong thư mục kiểm thử), không đưa lên GitHub. Ảnh thẻ `public/anh/cong-cu/so-do-ho-so.jpg` tạm chép từ ảnh lĩnh vực
-   Hình sự — thay bằng ảnh Unsplash khác nếu người dùng muốn.
 
 Việc treo, chưa quyết: xóa hẳn commit cũ còn chứa 4 PDF nội bộ (lịch sử đã viết lại và force-push, nhưng commit cũ vẫn mở được
 bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; đã đề xuất, người dùng chưa chọn.

@@ -21,7 +21,7 @@ export default function LoginPage() {
               <Icon name="check" size={20} /> Tạo tài khoản bằng email, hoặc dùng tài khoản Google sẵn có
             </li>
             <li>
-              <Icon name="check" size={20} /> Tài khoản được duyệt: tải công cụ, xem văn bản nội bộ
+              <Icon name="check" size={20} /> Tài khoản được duyệt: dùng app, xem văn bản nội bộ
             </li>
             <li>
               <Icon name="check" size={20} /> Văn bản công khai xem tự do, không cần đăng nhập
@@ -44,7 +44,7 @@ export default function LoginPage() {
 
           <p className="auth-foot">
             Khi đăng ký, đăng nhập, bạn đồng ý với <Link href="/chinh-sach">chính sách bảo vệ dữ liệu</Link>. Mật khẩu chỉ
-            lưu dạng mã băm, người quản trị cũng không xem được. Mỗi lượt tải công cụ được ghi lại kèm họ tên, email.
+            lưu dạng mã băm, người quản trị cũng không xem được. Lượt tải khi đang đăng nhập được ghi lại kèm họ tên, email.
           </p>
         </div>
       </section>

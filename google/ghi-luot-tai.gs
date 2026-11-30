@@ -6,6 +6,8 @@
  *  - Tài khoản: đăng ký (email + mật khẩu hoặc Google), người quản trị duyệt trong trang "Tài khoản", đăng nhập, quên mật khẩu.
  *  - Ghi lượt tải công cụ (trang "Lượt tải"), nhận đề xuất tài liệu (trang "Đề xuất").
  *  - Lưu và phát văn bản nội bộ (trang "Văn bản nội bộ") — chỉ cho tài khoản đã duyệt.
+ *  - Kích hoạt app cài trên máy (trang "Thiết bị"): chỉ tài khoản đã duyệt, tối đa MAX_DEVICES máy mỗi tài khoản.
+ *  - Nhật ký duyệt, khóa, kích hoạt, gỡ máy (trang "Nhật ký"), xem ở trang Quản trị trên web.
  *
  * Cách cài / cập nhật:
  *  1. Mở Google Sheet → Tiện ích mở rộng → Apps Script. Xóa mã cũ, dán toàn bộ file này, bấm Lưu.
@@ -26,7 +28,11 @@ const SHEET_NAME = 'Lượt tải';
 const SUGGEST_SHEET = 'Đề xuất';
 const ACCOUNT_SHEET = 'Tài khoản';
 const DOC_SHEET = 'Văn bản nội bộ';
+const DEVICE_SHEET = 'Thiết bị';
+const LOG_SHEET = 'Nhật ký';
 const SITE_NAME = 'KSV Tools';
+const MAX_DEVICES = 2; // số máy tối đa mỗi tài khoản được kích hoạt (tài khoản quản trị không giới hạn)
+const CODE_MINUTES = 10; // hạn của mã kích hoạt lấy trên web
 const SESSION_DAYS = 30; // tài khoản chờ duyệt; tài khoản đã duyệt đăng nhập không hết hạn (khóa trong Sheet là mất quyền ngay)
 
 const ST_PENDING = 'Chờ duyệt';
@@ -64,6 +70,11 @@ function doPost(e) {
       case 'acc-set': return json_(setAccount_(body));
       case 'saved-get': return json_(getSaved_(body));
       case 'saved-set': return json_(setSaved_(body));
+      case 'app-code': return json_(appCode_(body));
+      case 'app-activate': return json_(appActivate_(body));
+      case 'app-check': return json_(appCheck_(body));
+      case 'dev-mine': return json_(myDevices_(body));
+      case 'dev-remove': return json_(removeDevice_(body));
       default: break;
     }
     if (body.type === 'de-xuat') return json_(suggest_(body));
@@ -91,6 +102,8 @@ function onOpen() {
 function setupSheets() {
   accounts_();
   docsSheet_();
+  devices_();
+  journal_();
 }
 
 /* ======================= Tài khoản ======================= */
@@ -227,7 +240,7 @@ function notifyDecisions() {
 function mailDecision_(email, ok) {
   mail_(email, SITE_NAME + (ok ? ': tài khoản đã được duyệt' : ': yêu cầu đăng ký chưa được chấp nhận'),
     ok
-      ? 'Tài khoản ' + email + ' đã được duyệt. Bạn có thể đăng nhập ' + SITE_NAME + ' để tải công cụ và xem văn bản nội bộ.'
+      ? 'Tài khoản ' + email + ' đã được duyệt. Bạn có thể đăng nhập ' + SITE_NAME + ' để kích hoạt app trên máy tính và xem văn bản nội bộ.'
       : 'Yêu cầu đăng ký tài khoản ' + email + ' chưa được chấp nhận. Liên hệ người quản trị nếu cần.');
 }
 
@@ -240,6 +253,7 @@ function listAccounts_(b) {
     return v instanceof Date ? v.toISOString() : String(v || '');
   };
   const list = [];
+  const devices = allDevices_();
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
     if (!r[C.email - 1]) continue;
@@ -248,9 +262,10 @@ function listAccounts_(b) {
       phone: String(r[C.phone - 1]), via: String(r[C.via - 1]), status: String(r[C.status - 1] || ST_PENDING),
       created: iso(r[C.created - 1]), approved: iso(r[C.approved - 1]), note: String(r[C.note - 1]),
       notified: iso(r[C.notified - 1]), owner: isOwner_(r[C.email - 1]),
+      devices: devices.filter(function (d) { return d.email === normEmail_(r[C.email - 1]); }).map(deviceView_),
     });
   }
-  return { ok: true, accounts: list };
+  return { ok: true, accounts: list, maxDevices: MAX_DEVICES, log: recentLog_(200) };
 }
 
 /** Trang Quản trị: đổi trạng thái một tài khoản và gửi email báo kết quả ngay. */
@@ -275,6 +290,11 @@ function setAccount_(b) {
       patch.notified = new Date();
     }
     saveAccount_(acc, patch);
+    if (acc.status !== status) {
+      const what = status === ST_OK ? (acc.status === ST_LOCK ? 'Mở khóa' : 'Duyệt')
+        : status === ST_NO ? 'Từ chối' : status === ST_LOCK ? 'Khóa' : 'Chuyển về chờ duyệt';
+      log_(acc.email, what, mail ? 'đã gửi email báo' : '');
+    }
     return { ok: true, mailed: mail };
   } finally {
     lock.releaseLock();
@@ -361,6 +381,193 @@ function listDocs_(b) {
   return { ok: true, docs: list };
 }
 
+/* ======================= Kích hoạt app trên máy tính ======================= */
+
+// Cột của trang "Thiết bị" (đếm từ 1).
+const DEV_HEAD = ['Email', 'Mã máy', 'Tên máy', 'App đã dùng', 'Ngày kích hoạt', 'Lần mở gần nhất'];
+
+function devices_() {
+  return sheetOf_(DEVICE_SHEET, DEV_HEAD);
+}
+
+function allDevices_() {
+  const rows = devices_().getDataRange().getValues();
+  const list = [];
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r[0] || !r[1]) continue;
+    list.push({ row: i + 1, email: normEmail_(r[0]), id: String(r[1]), name: String(r[2]), apps: String(r[3]), created: r[4], seen: r[5] });
+  }
+  return list;
+}
+
+function deviceView_(d) {
+  const iso = function (v) {
+    return v instanceof Date ? v.toISOString() : String(v || '');
+  };
+  return { id: d.id, name: d.name, apps: d.apps, created: iso(d.created), seen: iso(d.seen) };
+}
+
+function deviceId_(v) {
+  return String(v || '').replace(/[^a-f0-9]/g, '').slice(0, 64);
+}
+
+/** Web: tài khoản đã duyệt lấy mã dùng một lần để kích hoạt app (cho người đăng nhập bằng Google). */
+function appCode_(b) {
+  const acc = accountFromToken_(b.token);
+  if (!acc) return { ok: false, error: 'Cần đăng nhập.', expired: true };
+  if (acc.status !== ST_OK) return { ok: false, error: 'Tài khoản chưa được duyệt.' };
+  if (!throttle_('app-code:' + acc.email, 10)) return { ok: false, error: 'Đã lấy mã nhiều lần, thử lại sau ít phút.' };
+  const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const bytes = Utilities.computeHmacSha256Signature(Utilities.getUuid(), secret_());
+  let code = '';
+  for (let i = 0; i < 8; i++) code += abc.charAt((bytes[i] & 255) % abc.length);
+  CacheService.getScriptCache().put('code:' + code, acc.email, CODE_MINUTES * 60);
+  return { ok: true, code: code, minutes: CODE_MINUTES };
+}
+
+/** App: kích hoạt máy này bằng email + mật khẩu, hoặc bằng mã lấy trên web. */
+function appActivate_(b) {
+  const device = deviceId_(b.device);
+  if (device.length < 32) return { ok: false, error: 'Không nhận được mã máy.' };
+  const code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const cache = CacheService.getScriptCache();
+  let acc = null;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    if (code) {
+      if (!throttle_('app-code-try:' + device, 10)) return { ok: false, error: 'Nhập sai quá nhiều lần, thử lại sau ít phút.' };
+      const email = cache.get('code:' + code);
+      acc = email ? findAccount_(email) : null;
+      if (!acc) return { ok: false, error: 'Mã kích hoạt không đúng hoặc đã hết hạn.' };
+    } else {
+      const email = normEmail_(b.email);
+      if (!throttle_('login:' + email, 10)) return { ok: false, error: 'Đăng nhập sai quá nhiều lần, thử lại sau ít phút.' };
+      acc = findAccount_(email);
+      if (!acc || !acc.hash || hash_(String(b.password || ''), acc.salt) !== acc.hash) {
+        return { ok: false, error: 'Email hoặc mật khẩu không đúng. Nếu bạn đăng nhập web bằng Google, hãy dùng mã kích hoạt.' };
+      }
+    }
+    if (acc.status !== ST_OK) {
+      return { ok: false, error: acc.status === ST_PENDING ? 'Tài khoản đang chờ duyệt.' : 'Tài khoản không được phép dùng app.' };
+    }
+    const mine = allDevices_().filter(function (d) { return d.email === acc.email; });
+    const known = mine.filter(function (d) { return d.id === device; })[0];
+    if (!known && mine.length >= MAX_DEVICES && !isOwner_(acc.email)) {
+      return {
+        ok: false,
+        error: 'Tài khoản đã dùng đủ ' + MAX_DEVICES + ' máy (' + mine.map(function (d) { return d.name; }).join(', ') +
+          '). Liên hệ người quản trị để gỡ bớt máy.',
+      };
+    }
+    if (known) touchDevice_(known, b);
+    else {
+      devices_().appendRow([acc.email, device, clean_(b.deviceName, 100), appLabel_(b), new Date(), new Date()]);
+      log_(acc.email, 'Kích hoạt máy', String(b.deviceName || '').slice(0, 100) + ' · ' + appLabel_(b));
+    }
+    if (code) cache.remove('code:' + code);
+    return { ok: true, license: license_(acc.email, device), email: acc.email, name: acc.name };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** App: mỗi lần mở hỏi lại. `revoked` = máy này không còn được dùng (khóa tài khoản, gỡ máy, vé giả). */
+function appCheck_(b) {
+  const no = function (why) {
+    return { ok: false, revoked: true, error: why };
+  };
+  const parts = String(b.license || '').split('.');
+  if (parts.length !== 2 || sign_('app:' + parts[0]) !== parts[1]) return no('Máy này chưa được kích hoạt.');
+  let p;
+  try {
+    p = JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[0])).getDataAsString());
+  } catch (err) {
+    return no('Máy này chưa được kích hoạt.');
+  }
+  const device = deviceId_(b.device);
+  if (!p || p.d !== device) return no('Giấy phép không phải của máy này.');
+  const acc = findAccount_(p.e);
+  if (!acc || acc.status !== ST_OK) return no('Tài khoản đã bị khóa hoặc không còn được duyệt.');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const known = allDevices_().filter(function (d) { return d.email === acc.email && d.id === device; })[0];
+    if (!known) return no('Máy này đã bị gỡ khỏi tài khoản.');
+    touchDevice_(known, b);
+    return { ok: true, email: acc.email, name: acc.name };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function appLabel_(b) {
+  const app = String(b.app || '').replace(/[^a-z0-9-]/g, '').slice(0, 40);
+  const version = String(b.version || '').replace(/[^0-9.]/g, '').slice(0, 20);
+  return app ? app + (version ? ' ' + version : '') : '';
+}
+
+/** Ghi lần mở gần nhất và phiên bản app đang dùng trên máy. */
+function touchDevice_(d, b) {
+  const label = appLabel_(b);
+  const apps = d.apps.split(', ').filter(function (x) { return x && x.split(' ')[0] !== label.split(' ')[0]; });
+  if (label) apps.push(label);
+  devices_().getRange(d.row, 4).setValue(apps.join(', '));
+  devices_().getRange(d.row, 6).setValue(new Date());
+}
+
+/** Vé kích hoạt gắn với đúng một máy; ký với tiền tố riêng nên không dùng làm vé đăng nhập web được. */
+function license_(email, device) {
+  const payload = Utilities.base64EncodeWebSafe(JSON.stringify({ e: email, d: device }));
+  return payload + '.' + sign_('app:' + payload);
+}
+
+/** Trang Tài khoản: các máy mình đã kích hoạt. */
+function myDevices_(b) {
+  const acc = accountFromToken_(b.token);
+  if (!acc) return { ok: false, error: 'Cần đăng nhập.', expired: true };
+  return {
+    ok: true, max: isOwner_(acc.email) ? 0 : MAX_DEVICES,
+    devices: allDevices_().filter(function (d) { return d.email === acc.email; }).map(deviceView_),
+  };
+}
+
+/** Trang Quản trị: gỡ một máy khỏi tài khoản. */
+function removeDevice_(b) {
+  const me = accountFromToken_(b.token);
+  if (!me || !isOwner_(me.email)) return { ok: false, error: 'Chỉ người quản trị.' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const d = allDevices_().filter(function (x) { return x.email === normEmail_(b.email) && x.id === deviceId_(b.device); })[0];
+    if (!d) return { ok: false, error: 'Không tìm thấy máy này.' };
+    devices_().deleteRow(d.row);
+    log_(d.email, 'Gỡ máy', d.name);
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* ======================= Nhật ký quản trị ======================= */
+
+function journal_() {
+  return sheetOf_(LOG_SHEET, ['Thời gian', 'Email', 'Việc', 'Chi tiết']);
+}
+
+function log_(email, what, detail) {
+  journal_().appendRow([new Date(), email, what, clean_(detail, 300)]);
+}
+
+/** Các dòng nhật ký mới nhất, mới đứng trước. */
+function recentLog_(max) {
+  const rows = journal_().getDataRange().getValues().slice(1).slice(-max).reverse();
+  return rows.map(function (r) {
+    return { at: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), email: String(r[1]), what: String(r[2]), detail: String(r[3]) };
+  });
+}
+
 /* ======================= Lượt tải, đề xuất ======================= */
 
 function logDownload_(b) {
@@ -421,7 +628,7 @@ function accountFromToken_(token) {
   } catch (err) {
     return null;
   }
-  if (!p || p.x < Date.now()) return null;
+  if (!p || !(p.x >= Date.now())) return null;
   const acc = findAccount_(p.e);
   if (!acc || acc.status === ST_LOCK || acc.status === ST_NO) return null;
   return acc;
@@ -585,7 +792,9 @@ function sheetOf_(name, header) {
     sh = ss.insertSheet(name);
     sh.appendRow(header);
     sh.setFrozenRows(1);
-    if (name !== DOC_SHEET) sh.getRange('A:A').setNumberFormat(name === ACCOUNT_SHEET ? '@' : 'dd/MM/yyyy HH:mm:ss');
+    const text = name === ACCOUNT_SHEET || name === DEVICE_SHEET;
+    if (name !== DOC_SHEET) sh.getRange('A:A').setNumberFormat(text ? '@' : 'dd/MM/yyyy HH:mm:ss');
+    if (name === DEVICE_SHEET) sh.getRange('B:C').setNumberFormat('@');
   }
   return sh;
 }

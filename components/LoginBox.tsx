@@ -102,7 +102,7 @@ function RegisterForm() {
   return (
     <>
       <p className="auth-note">
-        Tài khoản cần người quản trị duyệt mới tải được công cụ và xem văn bản nội bộ. Văn bản công khai xem tự do, không
+        Tài khoản cần người quản trị duyệt mới kích hoạt được app và xem văn bản nội bộ. Văn bản công khai xem tự do, không
         cần tài khoản.
       </p>
       <form

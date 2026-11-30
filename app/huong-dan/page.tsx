@@ -10,7 +10,7 @@ export default function GuidePage() {
       <PageHead
         title="Hướng dẫn sử dụng"
         image="/anh/huong-dan.jpg"
-        lead="Đăng nhập, dùng hoặc tải công cụ, và tạo khóa API khi cần dùng chức năng AI."
+        lead="Đăng nhập, tải và kích hoạt app, và tạo khóa API khi cần dùng chức năng AI."
         crumbs={[{ href: "/huong-dan", label: "Hướng dẫn" }]}
       />
       <section className="section" style={{ paddingTop: 56 }}>
@@ -18,7 +18,7 @@ export default function GuidePage() {
           <article className="prose" style={{ maxWidth: 760 }}>
             <h2>1. Đăng nhập</h2>
             <p>
-              Văn bản công khai xem tự do. Muốn tải công cụ và xem văn bản nội bộ, vào{" "}
+              Văn bản công khai xem tự do. Muốn dùng app tải về máy và xem văn bản nội bộ, vào{" "}
               <Link href="/dang-nhap?tab=dang-ky" className="link">Tạo tài khoản</Link>: điền họ tên, đơn vị, email, mật khẩu,
               hoặc bấm <em>Tiếp tục với Google</em>. Người quản trị duyệt xong sẽ có email báo; từ đó đăng nhập dùng không
               hết hạn trên trình duyệt đó. Quên mật khẩu thì bấm <em>Quên mật khẩu?</em> để nhận mã qua email.
@@ -30,9 +30,8 @@ export default function GuidePage() {
                 <strong>Công cụ dùng ngay</strong> chạy trong trình duyệt; dữ liệu bạn nhập không gửi lên trang.
               </li>
               <li>
-                <strong>Công cụ tải về máy</strong> là app Windows. Đăng nhập xong, nút <em>Tải về</em> hiện ở trang
-                của công cụ. App có sẵn chức năng tự cập nhật nên
-                thường chỉ cần tải một lần.
+                <strong>Công cụ tải về máy</strong> là app Windows. Bấm <em>Tải về</em> ở trang của công cụ; mở app lần đầu thì
+                kích hoạt bằng tài khoản đã được duyệt. App có sẵn chức năng tự cập nhật nên thường chỉ cần tải một lần.
               </li>
             </ul>
 
@@ -115,7 +114,15 @@ export default function GuidePage() {
               nếu bạn tải từ trang này.
             </p>
             <h3>Có được chia sẻ file app cho người khác?</h3>
-            <p>Mong bạn giới thiệu đồng nghiệp tự đăng nhập để tải, giúp người quản trị biết ai đang dùng và báo khi có lỗi.</p>
+            <p>
+              File app chép sang máy khác không dùng được nếu chưa kích hoạt: mở lần đầu phải đăng nhập bằng tài khoản đã được
+              duyệt (email, mật khẩu hoặc mã kích hoạt lấy ở trang Tài khoản), mỗi tài khoản tối đa 2 máy. Mời đồng nghiệp tự
+              đăng ký tài khoản.
+            </p>
+            <h3>App có cần mạng không?</h3>
+            <p>
+              App kiểm tra tài khoản mỗi lần mở. Không có mạng vẫn dùng được trong 7 ngày kể từ lần kiểm tra gần nhất.
+            </p>
             <h3>Có được tải hồ sơ lên trang?</h3>
             <p>Không. Trang không nhận file hồ sơ. Tuyệt đối không đăng tài liệu mật hay hồ sơ vụ án lên bất kỳ đâu trên trang.</p>
           </article>

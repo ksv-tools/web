@@ -1,7 +1,7 @@
 # KSV Tools
 
-Không gian tiện ích số dành cho Kiểm sát viên. Trang tĩnh trên GitHub Pages; muốn tải công cụ thì đăng nhập bằng
-Google; mỗi lượt tải được ghi vào một Google Sheet của người quản trị.
+Không gian tiện ích số dành cho Kiểm sát viên. Trang tĩnh trên GitHub Pages; app tải tự do, mở lần đầu phải kích hoạt
+bằng tài khoản đã được người quản trị duyệt (tối đa 2 máy mỗi tài khoản).
 
 Next.js 16 (xuất trang tĩnh) + Google Identity Services (đăng nhập) + Apps Script (ghi lượt tải).
 Không có máy chủ, không có cơ sở dữ liệu.
@@ -67,8 +67,6 @@ của Client ID, rồi chạy lại workflow.
 
 ## Giới hạn
 
-- Không duyệt từng người, không giới hạn lượt tải: ai có tài khoản Google cũng tải được.
-- Việc kiểm tra đăng nhập diễn ra trong trình duyệt. File cài nằm ở kho công khai `ksv-tools/tach-ho-so-ban-cai`
-  (chức năng tự cập nhật của app đọc từ đó), nên ai có đường link trực tiếp vẫn tải được. Cột *Xác minh* trong Sheet
-  cho biết lượt tải nào có đăng nhập Google thật.
-- Bản có duyệt người dùng và giới hạn lượt tải (Next.js + Supabase) vẫn còn trong lịch sử Git, commit `e5b91bf`.
+- File cài nằm ở các kho công khai `ksv-tools/*-ban-cai` nên ai cũng tải được. Khóa nằm trong app: mở lần đầu phải kích
+  hoạt bằng tài khoản đã được duyệt, tối đa 2 máy; khóa tài khoản hoặc gỡ máy ở trang Quản trị thì app ngừng.
+- Cách này chặn việc chia sẻ thông thường, không chống được người cố ý bẻ khóa phần mềm.
