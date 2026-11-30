@@ -20,7 +20,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Cập nhật Apps Script: sửa `google/ghi-luot-tai.gs` → commit, đẩy lên → mở trình biên tập Apps Script, thay toàn bộ mã
   (dán bằng clipboard không được; dùng `monaco.editor.getModels()[0]` + `executeEdits` với mã lấy từ
   `raw.githubusercontent.com/ksv-tools/web/<sha>/google/ghi-luot-tai.gs`) → Ctrl+S → kiểm tra đã lưu bằng cách tải lại trang →
-  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 6**.
+  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 7**.
 - Lỗi máy chủ trả `Máy chủ gặp lỗi, thử lại sau. (<chi tiết>)` — đọc phần trong ngoặc để biết nguyên nhân.
 
 ### Tài khoản (Hướng A, đã chốt)
@@ -28,7 +28,9 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Sheet "Tài khoản", 16 cột (cột 16 = "Văn bản đã lưu", JSON). Trạng thái: Chờ duyệt / Đã duyệt / Từ chối / Khóa.
 - Vé đăng nhập ký HMAC; tài khoản đã duyệt hạn 3650 ngày (người dùng yêu cầu "vô thời hạn"), chờ duyệt 30 ngày.
 - Duyệt trên web ở `/quan-tri` (`AdminAccounts`, action `acc-list`/`acc-set`, duyệt/từ chối gửi email ngay) hoặc trong Sheet + menu.
-- Chỉ chặn **tải app** và **văn bản nội bộ**; văn bản công khai xem tự do không cần đăng nhập.
+- Chỉ chặn **dùng app** (kích hoạt trong app) và **văn bản nội bộ**; tải app và văn bản công khai không cần đăng nhập.
+- Kích hoạt app: tối đa 2 máy mỗi tài khoản (`MAX_DEVICES`, quản trị không giới hạn), kiểm tra mỗi lần mở, không mạng dùng
+  7 ngày. `ksv_license.py` giống nhau ở 3 app (mã nguồn trên máy chính). Sheet "Thiết bị", "Nhật ký"; theo dõi ở `/quan-tri`.
 - Văn bản nội bộ (danh sách `data/van-ban-noi-bo.json`): file **không** để trong `public/`, lưu base64 trong Sheet
   "Văn bản nội bộ" (45.000 ký tự/ô), tải lên qua `/quan-tri`; bản trên máy ở `danh-sach-van-ban/van-ban-noi-bo/` (gitignore).
 - Văn bản đã lưu: localStorage `ksv-van-ban-da-luu`, đồng bộ theo tài khoản (`lib/saved-docs.ts` + `components/SavedSync.tsx`,
@@ -80,17 +82,10 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-1. **2026-11-30 — Kích hoạt app theo tài khoản (chống chia sẻ file app): đã viết và thử xong trên máy, CHƯA triển khai.**
-   Đã chốt: mở app lần đầu đăng nhập (email + mật khẩu, hoặc mã 8 ký tự lấy ở `/tai-khoan` cho người dùng Google), tối đa
-   2 máy mỗi tài khoản (quản trị không giới hạn), mỗi lần mở kiểm tra lại, không mạng dùng tiếp 7 ngày, khóa tài khoản hoặc
-   "Gỡ máy" ở `/quan-tri` thì app ngừng. Máy chủ: trang Sheet "Thiết bị", action `app-code/app-activate/app-check/dev-mine/dev-remove`.
-   Web: `components/DevicesPanel.tsx`, `AdminAccounts`, ghi chú ở trang tải, hướng dẫn, chính sách. Apps (máy chính,
-   `E:\Bộ công cụ KS`): `ksv_license.py` giống nhau 3 app; EditPDF 1.3.0 (bỏ ô mã GitHub, tự kiểm bản mới mỗi ngày),
-   Chuyển PDF sang Word 1.2.0, Sơ đồ tư duy 3.2.0; test qua, exe đóng gói thử chạy đúng (chưa chép đè bản đang dùng).
-   **Thứ tự triển khai (làm khi người dùng bảo):** (a) cập nhật Apps Script lên phiên bản mới — BẮT BUỘC trước, máy chủ cũ
-   không kích hoạt được; (b) commit, đẩy web; (c) phát hành 3 app theo CLAUDE.md từng app; (d) hỏi người dùng xóa file ở
-   các bản phát hành cũ (còn tải được và chạy không cần kích hoạt; EditPDF và Word cũ cập nhật qua `releases/latest` nên
-   xóa bản cũ không ảnh hưởng).
+1. **2026-11-30 — Kích hoạt app theo tài khoản (chống chia sẻ file app): đã triển khai.** Apps Script phiên bản 7; web:
+   tải app không cần đăng nhập, `/tai-khoan` lấy mã kích hoạt, `/quan-tri` có số liệu, gỡ máy, tab "Máy đã kích hoạt" và
+   "Nhật ký". Đã phát hành EditPDF 1.3.0, Chuyển PDF sang Word 1.2.0, Sơ đồ tư duy 3.2.0. Người dùng quyết: file ở các bản
+   phát hành cũ giữ nguyên ("bản cũ không quan trọng"). **Chưa thử:** kích hoạt bằng tài khoản thật trên máy chủ thật.
 2. **2026-11-30 — Công cụ "Tính thời hạn tạm giam" (`/cong-cu/thoi-han-tam-giam`): xong, đã deploy.** Làm ở máy phụ
    (nhánh `tool/thoi-han-tam-giam`), người dùng bảo gộp vào `main` và đẩy lên ngay từ máy phụ. Trang
    `app/cong-cu/thoi-han-tam-giam/page.tsx`, giao diện `components/DetentionCalc.tsx`, phần tính `lib/thoi-han-tam-giam/calc.ts`,
