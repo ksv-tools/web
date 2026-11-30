@@ -26,12 +26,13 @@ export const FIELDS: { id: FieldId; name: string; ready: boolean }[] = [
 ];
 
 /** Nhóm văn bản trong một lĩnh vực. */
-export type GroupId = "luat" | "thong-tu" | "huong-dan" | "quy-che" | "dia-phuong" | "cntt" | "khac";
+export type GroupId = "luat" | "thong-tu" | "huong-dan" | "an-le" | "quy-che" | "dia-phuong" | "cntt" | "khac";
 
 export const GROUPS: { id: GroupId; name: string }[] = [
   { id: "luat", name: "Luật, Bộ luật" },
   { id: "thong-tu", name: "Thông tư, TTLT" },
   { id: "huong-dan", name: "Văn bản hướng dẫn, giải đáp" },
+  { id: "an-le", name: "Án lệ" },
   { id: "quy-che", name: "TBRKN" },
   { id: "dia-phuong", name: "Liên ngành Ninh Bình" },
   { id: "cntt", name: "CNTT" },
@@ -62,6 +63,7 @@ export type DocTypeId =
   | "giai-dap"
   | "huong-dan"
   | "quy-che"
+  | "an-le"
   | "khac";
 
 export const DOC_TYPES: { id: DocTypeId; name: string }[] = [
@@ -75,6 +77,7 @@ export const DOC_TYPES: { id: DocTypeId; name: string }[] = [
   { id: "giai-dap", name: "Giải đáp, công văn" },
   { id: "huong-dan", name: "Hướng dẫn" },
   { id: "quy-che", name: "Quy chế, quyết định" },
+  { id: "an-le", name: "Án lệ" },
   { id: "khac", name: "Khác" },
 ];
 

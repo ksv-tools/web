@@ -379,6 +379,7 @@ export const EN: Record<string, string> = {
   "Thông tư, TTLT": "Circulars, joint circulars",
   "Văn bản hướng dẫn, giải đáp": "Guidance, Q&A",
   "TBRKN": "Lessons-learned notices",
+  "Án lệ": "Case precedents",
   "Liên ngành Ninh Bình": "Ninh Bình inter-agency",
   "CNTT": "IT",
   "VB khác": "Other",

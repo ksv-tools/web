@@ -2,6 +2,11 @@
 
 Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất ở trên). Chi tiết từng thay đổi: `git log`.
 
+## 2026-11-29
+
+- **2026-11-29 — Văn bản đã lưu theo tài khoản: xong, đã deploy, Apps Script phiên bản 6.** Đã thử trên trang thật: lưu
+  BLHS và BLTTHS hợp nhất vào tài khoản quản trị (để nguyên, người dùng tự bỏ nếu không cần). Chưa thử trên máy thứ hai.
+
 ## 2026-11-28
 
 - **Nút sáng/tối và EN/VI; thêm Luật TTATGTĐB (55/VBHN-VPQH, 2026) và Luật XLVPHC (171/2026/VBHN-LQ-VPQH);

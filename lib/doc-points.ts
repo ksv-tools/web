@@ -496,4 +496,110 @@ export const POINTS: Record<string, string[]> = {
     "Thời gian thử thách; nội dung bản án",
     "Rút ngắn thời gian thử thách",
   ],
+  // ---------------- Án lệ ----------------
+  "an-le-01-2016": [
+    "Tình huống: Người chủ mưu thuê người khác dùng dao đâm vào chân, tay bị hại để trả thù; người thực hành làm đúng yêu cầu nhưng bị hại chết.",
+    "Điều luật liên quan: Điểm m, n khoản 1 Điều 93 của Bộ luật Hình sự năm 1999; Khoản 3 Điều 104 của Bộ luật Hình sự năm 1999",
+    "Nguồn: Quyết định giám đốc thẩm số 04/2014/HS-GĐT ngày 16-4-2014 của Hội đồng Thẩm phán Tòa án nhân dân tối cao về vụ án “Giết người”",
+  ],
+  "an-le-17-2018": [
+    "Tình huống: Trong vụ án có đồng phạm, chỉ vì mâu thuẫn nhỏ trong sinh hoạt, các đồng phạm đã rủ nhau đánh dằn mặt bị hại. Khi thực hiện tội phạm, người thực hành dùng mã tấu chém liên tiếp vào vùng đầu, mặt, chân, tay của bị hại; việc bị hại không chết là ngoài ý muốn chủ quan của người thực hành. Người xúi giục không có mặt khi người thực hành thực hiện tội phạm, không biết việc người thực hành sử dụng mã tấu chém vào những vùng trọng yếu trên cơ thể bị hại nhưng đã để mặc cho hậu quả xảy ra.",
+    "Điều luật liên quan: Điểm n khoản 1 Điều 93 Bộ luật Hình sự năm 1999 (tương ứng điểm n khoản 1 Điều 123 Bộ luật Hình sự năm 2015); Khoản 2 Điều 93 Bộ luật Hình sự năm 1999 (tương ứng với khoản 2 Điều 123 Bộ luật Hình sự năm 2015)",
+    "Nguồn: Quyết định giám đốc thẩm số 07/2018/HS-GĐT ngày 20-3-2018 của Hội đồng Thẩm phán Tòa án nhân dân tối cao về vụ án “Giết người”",
+  ],
+  "an-le-18-2018": [
+    "Tình huống: Bị cáo bị cảnh sát giao thông yêu cầu dừng xe để xử lý vi phạm nhưng không chấp hành mà điều khiển xe đâm thẳng vào cảnh sát giao thông. Khi cảnh sát giao thông bám vào cọng gương chiếu hậu của xe, bị cáo tiếp tục điều khiển xe chạy với tốc độ cao, bất ngờ đánh lái sát giải phân cách nhằm hất cảnh sát giao thông xuống đường. Cảnh sát giao thông rơi khỏi xe, va vào giải phân cách cứng giữa đường, bị đa chấn thương.",
+    "Điều luật liên quan: Điểm d khoản 1 Điều 93 Bộ luật Hình sự năm 1999 (tương ứng với khoản d khoản 1 Điều 123 Bộ luật Hình sự năm 2015)",
+    "Nguồn: Bản án phúc thẩm số 331/2018/HS-PT ngày 28-5-2018 của Tòa án nhân dân cấp cao tại Hà Nội về vụ án “Giết người”",
+  ],
+  "an-le-19-2018": [
+    "Tình huống: Bị cáo lợi dụng sơ hở trong quản lý của ngân hàng, nhiều lần trực tiếp làm thủ tục rút và chi tiền tiết kiệm từ quỹ của chi nhánh ngân hàng do bị cáo quản lý nhưng thực tế không chi trả cho bất kỳ ai mà bị cáo đã sử dụng số tiền này. Quá trình điều tra bị cáo đã khắc phục được một phần số tiền mà bị cáo đã chiếm đoạt.",
+    "Điều luật liên quan: Điểm b, p khoản 1, khoản 2 Điều 46; Điều 47; Điều 60; điểm c khoản 2 Điều 278 Bộ luật Hình sự năm 1999 (tương ứng với điểm b, s Điều 51; Điều 54; Điều 65, điểm c khoản 2 Điều 353 Bộ luật Hình sự năm 2015)",
+    "Nguồn: Quyết định giám đốc thẩm số 09/2015/HS-GĐT ngày 23-4-2015 của Tòa Hình sự Tòa án nhân dân tối cao về vụ án “Tham ô tài sản”",
+  ],
+  "an-le-28-2019": [
+    "Tình huống: Bị hại đã thực hiện một chuỗi hành vi trái pháp luật tấn công bị cáo liên tục, kéo dài làm cho bị cáo bị ức chế tâm lý, kích động về tinh thần. Trong trạng thái bị mất khả năng tự chủ, bị cáo dùng dao đâm bị hại nhằm thoát khỏi sự tấn công. Bị cáo không nhận thức hết được tính chất và mức độ nguy hiểm của hành vi mà mình đã thực hiện. Hậu quả dẫn đến bị hại chết.",
+    "Điều luật liên quan: Khoản 1 Điều 95 Bộ luật Hình sự năm 1999 (tương ứng với khoản 1 Điều 125 Bộ luật Hình sự năm 2015)",
+    "Nguồn: Quyết định giám đốc thẩm số 16/2018/HS-GĐT ngày 25-9-2018 của Hội đồng Thẩm phán Tòa án nhân dân tối cao về vụ án “Giết người trong trạng thái tinh thần bị kích động mạnh”",
+  ],
+  "an-le-29-2019": [
+    "Tình huống: Bị cáo có hành vi dùng vũ lực tấn công bị hại, làm bị hại lâm vào tình trạng không thể chống cự được nhằm mục đích không trả số tiền mà bị cáo có nghĩa vụ phải thanh toán cho bị hại.",
+    "Điều luật liên quan: Điều 133 Bộ luật Hình sự năm 1999 (tương ứng với Điều 168 Bộ luật Hình sự năm 2015)",
+    "Nguồn: Quyết định giám đốc thẩm số 20/2018/HS-GĐT ngày 15-10-2018 của Hội đồng Thẩm phán Tòa án nhân dân tối cao về vụ án “Cướp tài sản”",
+  ],
+  "an-le-30-2020": [
+    "Tình huống: Sau khi gây ra tai nạn giao thông cho bị hại, bị cáo dừng xe xuống kiểm tra thấy bị hại nằm dưới gầm xe ô tô, không xác định được bị hại còn sống hay đã chết, bị cáo tiếp tục điều khiển xe chèn lên người bị hại. Hậu quả là bị hại chết.",
+    "Điều luật liên quan: Các điều 93, 202 Bộ luật Hình sự năm 1999 (tương ứng với các điều 123, 260 Bộ luật Hình sự năm 2015, sửa đổi, bổ sung năm 2017)",
+    "Nguồn: Bản án phúc thẩm số 280/2019/HSPT ngày 16-5-2019 của Tòa án nhân dân cấp cao tại Hà Nội về vụ án “Giết người”",
+  ],
+  "an-le-45-2021": [
+    "Tình huống: Bị cáo cố ý thực hiện hành vi nhằm tước đoạt tính mạng của bị hại, bị hại bị tổn hại sức khỏe với tỷ lệ là 100%.",
+    "Điều luật liên quan: Điều 15, Điều 123 Bộ luật Hình sự năm 2015 sửa đổi, bổ sung năm 2017",
+    "Nguồn: Bản án hình sự phúc thẩm số 395/2021/HS-PT ngày 24/9/2021 của Tòa án nhân dân cấp cao tại Hà Nội về vụ án hình sự “Giết người”",
+  ],
+  "an-le-46-2021": [
+    "Tình huống: Bị cáo là giáo viên nơi bị hại là trẻ em theo học, không trực tiếp giảng dạy bị hại, có hành vi dâm ô đối với bị hại.",
+    "Điều luật liên quan: Điểm c khoản 2 Điều 116 Bộ luật Hình sự năm 1999 về tội “Dâm ô đối với trẻ em” (tương ứng với khoản 1, điểm d khoản 2 Điều 146 Bộ luật Hình sự năm 2015 sửa đổi, bổ sung năm 2017 về tội “Dâm ô đối với người dưới 16 tuổi”); Điểm đ, điểm e khoản 1 Điều 31 Thông tư 12/2011/TT-BGDĐT ngày 28/3/2011 của Bộ Giáo dục và Đào tạo ban hành Điều lệ Trường trung học cơ sở, Trường trung học phổ thông và trường phổ thông có nhiều cấp học",
+    "Nguồn: Quyết định giám đốc thẩm số 12/2020/HS-GĐT ngày 07/8/2020 của Hội đồng Thẩm phán Tòa án nhân dân tối cao về vụ án “Dâm ô đối với trẻ em”",
+  ],
+  "an-le-47-2021": [
+    "Tình huống: Bị cáo dùng dao là hung khí nguy hiểm đâm vào vùng bụng của bị hại là vùng trọng yếu của cơ thể con người. Bị hại không chết là ngoài ý muốn chủ quan của bị cáo.",
+    "Điều luật liên quan: Điều 18; điểm a, n khoản 1 Điều 93 Bộ luật Hình sự năm 1999 (tương ứng với Điều 15; điểm a, n khoản 1 Điều 123 Bộ luật Hình sự năm 2015)",
+    "Nguồn: Quyết định giám đốc thẩm số 15/2020/HS-GĐT ngày 07/8/2020 của Hội đồng Thẩm phán Tòa án nhân dân tối cao về vụ án “Giết người”",
+  ],
+  "an-le-48-2021": [
+    "Tình huống: Bị can, bị cáo nộp lại tiền thu lợi bất chính từ hành vi phạm tội.",
+    "Điều luật liên quan: Khoản 2 Điều 46 Bộ luật Hình sự năm 1999 (tương ứng với khoản 2 Điều 51 Bộ luật Hình sự năm 2015, sửa đổi, bổ sung năm 2017); Điểm c mục 5 Nghị quyết 01/2000/NQ-HĐTP ngày 04/8/2000 hướng dẫn áp dụng một số quy định trong Phần chung của Bộ luật Hình sự năm 1999",
+    "Nguồn: Quyết định giám đốc thẩm số 03/2020/HS-GĐT ngày 22/4/2020 của Hội đồng Thẩm phán Tòa án nhân dân tối cao về vụ án “Đánh bạc” và “Tổ chức đánh bạc”",
+  ],
+  "an-le-57-2023": [
+    "Tình huống: Bị cáo dùng thủ đoạn gian dối để người quản lý tài sản chuyển giao tài sản cho bị cáo, sau đó lợi dụng sơ hở để nhanh chóng tẩu thoát.",
+    "Điều luật liên quan: Điều 171 Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017)",
+    "Nguồn: Bản án hình sự phúc thẩm số 590/2020/HS-PT ngày 18/12/2020 của Tòa án nhân dân Thành phố Hồ Chí Minh về vụ án “Cướp giật tài sản” đối với bị cáo Nguyễn Thành Quốc B",
+  ],
+  "an-le-58-2023": [
+    "Tình huống: Bị cáo có hành vi vận chuyển 05 cá thể hổ và 01 bộ phận không thể tách rời sự sống của cá thể hổ thứ 06.",
+    "Điều luật liên quan: Điều 244 Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017); Điều 4 Nghị quyết số 05/2018/NQ-HĐTP ngày 05/11/2018 của Hội đồng Thẩm phán Tòa án nhân dân tối cao hướng dẫn áp dụng Điều 234 về tội vi phạm quy định về bảo vệ động vật hoang dã và Điều 244 về tội vi phạm quy định về bảo vệ động vật nguy cấp, quý, hiếm của Bộ luật Hình sự",
+    "Nguồn: Bản án hình sự sơ thẩm số 179/2018/HSST ngày 14/9/2018 của Tòa án nhân dân thành phố Hạ Long, tỉnh Quảng Ninh về vụ án “Vi phạm quy định về bảo vệ động vật nguy cấp, quý, hiếm”",
+  ],
+  "an-le-59-2023": [
+    "Tình huống: Bị cáo dùng hung khí nguy hiểm tấn công bị hại. Bị hại điều khiển xe mô tô bỏ chạy, bị cáo tiếp tục truy đuổi làm bị hại lo sợ phải tăng tốc bỏ chạy. Khi bị hại bị tai nạn thì bị cáo mới dừng việc truy đuổi. Bị hại tử vong trên đường đi cấp cứu.",
+    "Điều luật liên quan: Điều 123 Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017)",
+    "Nguồn: Bản án phúc thẩm số 50/2020/HS-PT ngày 10/12/2020 của Tòa án nhân dân tỉnh Yên Bái về vụ án “Giết người”",
+  ],
+  "an-le-64-2023": [
+    "Tình huống: Bị cáo lên kế hoạch, chuẩn bị các công cụ, phương tiện phạm tội để bắt cóc bị hại nhằm chiếm đoạt tài sản nhưng chưa chiếm đoạt được tài sản.",
+    "Điều luật liên quan: Điều 169 Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017)",
+    "Nguồn: Quyết định giám đốc thẩm số 15/2022/HS-GĐT ngày 04/10/2022 của Hội đồng Thẩm phán Tòa án nhân dân tối cao về vụ án hình sự “Bắt cóc nhằm chiếm đoạt tài sản”",
+  ],
+  "an-le-65-2023": [
+    "Tình huống: Bị cáo thông qua trung gian đưa ra lời đề nghị với bị hại về một công việc nên bị hại nhận lời. Sau đó, bị cáo chuyển giao bị hại cho người khác, buộc làm công việc trái ý muốn của bị hại nhằm mục đích kiếm lời.",
+    "Điều luật liên quan: Điều 150 Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017); Nghị quyết số 02/2019/NQ-HĐTP ngày 11/01/2019 của Hội đồng Thẩm phán Tòa án nhân dân tối cao hướng dẫn áp dụng Điều 150 về tội mua bán người và Điều 151 về tội mua bán người dưới 16 tuổi của Bộ luật Hình sự",
+    "Nguồn: Bản án hình sự sơ thẩm số 42/2018/HSST ngày 03/12/2018 của Tòa án nhân dân huyện Đông Hải, tỉnh Bạc Liêu về vụ án“Mua bán người”",
+  ],
+  "an-le-66-2023": [
+    "Tình huống: Bị cáo có hành vi lừa gạt, hứa hẹn về lợi ích với bị hại làm cho bị hại tin tưởng và tự nguyện theo bị cáo ra nước ngoài, sau đó bị cáo giao bị hại cho người khác để nhận tiền.",
+    "Điều luật liên quan: Điều 150 và Điều 349 Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017); Nghị quyết số 02/2019/NQ-HĐTP ngày 11/01/2019 của Hội đồng Thẩm phán Tòa án nhân dân tối cao hướng dẫn áp dụng Điều 150 về tội mua bán người và Điều 151 về tội mua bán người dưới 16 tuổi của Bộ luật Hình sự",
+    "Nguồn: Bản án hình sự phúc thẩm số 86/2022/HS-PT ngày 17/02/2022 của Tòa án nhân dân cấp cao tại Hà Nội về vụ án “Mua bán người”",
+  ],
+  "an-le-73-2025": [
+    "Tình huống: Bị cáo dùng hung khí nguy hiểm tấn công vào vùng trọng yếu trên cơ thể bị hại làm bị hại rơi xuống biển, sau đó bị cáo đe dọa người khác không cho cứu giúp bị hại.",
+    "Điều luật liên quan: Điểm e khoản 1 Điều 52, Điều 123 Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung các năm 2017, 2024 và 2025)",
+    "Nguồn: Bản án hình sự sơ thẩm số 02/2020/HS-ST ngày 08/01/2020 của Tòa án nhân dân tỉnh Cà Mau về vụ án “Giết người”",
+  ],
+  "an-le-74-2025": [
+    "Tình huống: Cơ quan có thẩm quyền lập biên bản vi phạm hành chính trong lĩnh vực giao thông và tạm giữ phương tiện vi phạm của bị cáo để xử lý. Sau đó, bị cáo lén lút vào khu vực tạm giữ phương tiện vi phạm của cơ quan có thẩm quyền, lấy phương tiện của mình mang đi cất giấu.",
+    "Điều luật liên quan: Khoản 1 Điều 173 Bộ luật Hình sự năm 2015",
+    "Nguồn: Bản án hình sự phúc thẩm số 116/2023/HS-PT ngày 31/3/2023 của Tòa án nhân dân cấp cao tại Đà Nẵng về vụ án “Giết người”, “Trộm cắp tài sản”",
+  ],
+  "an-le-75-2025": [
+    "Tình huống: Chủ sở hữu tài sản không trông coi, quản lý tài sản của mình và cũng không giao cho ai trông coi, quản lý tài sản. Bị cáo dùng thủ đoạn gian dối đưa ra các thông tin không đúng để người không được giao trông coi, quản lý tài sản tin rằng bị cáo là người thân quen của chủ sở hữu tài sản và giao tài sản này cho bị cáo. Bị cáo đã chiếm đoạt tài sản này.",
+    "Điều luật liên quan: Khoản 1 Điều 173 Bộ luật Hình sự năm 2015",
+    "Nguồn: Bản án hình sự phúc thẩm số 488/2021/HS-PT ngày 09/12/2021 của Tòa án nhân dân cấp cao tại Đà Nẵng về vụ án “Trộm cắp tài sản”",
+  ],
+  "an-le-76-2025": [
+    "Tình huống: Bị cáo mua xe ô tô nhưng chưa làm thủ tục sang tên theo quy định, người bán xác nhận đã bán xe ô tô cho bị cáo và không tranh chấp về quyền sở hữu tài sản. Sau đó, bị cáo sử dụng xe ô tô này làm công cụ, phương tiện phạm tội.",
+    "Điều luật liên quan: Điểm a khoản 1 Điều 47 Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung các năm 2017, 2024 và 2025); Điểm a khoản 2 Điều 106 Bộ luật Tố tụng hình sự năm 2015 (sửa đổi, bổ sung các năm 2021, 2024 và 2025)",
+    "Nguồn: Bản án hình sự phúc thẩm số 282/2021/HS-PT ngày 06/12/2021 của Tòa án nhân dân tỉnh Đồng Nai về vụ án “Cướp tài sản”, “Bắt giữ người trái pháp luật”",
+  ],
 };
