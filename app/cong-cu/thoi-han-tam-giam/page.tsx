@@ -3,7 +3,7 @@ import { DetentionCalc } from "@/components/DetentionCalc";
 import { PageHead } from "@/components/PageHead";
 
 export const metadata: Metadata = {
-  title: "Tính thời hạn tạm giam",
+  title: "Tính thời hạn tố tụng",
   description:
     "Tính ngày kết thúc và số ngày tạm giam, trừ ngày tạm giữ, ra câu ghi vào lệnh tạm giam. Chạy ngay trên trình duyệt.",
 };
@@ -12,13 +12,13 @@ export default function ThoiHanTamGiamPage() {
   return (
     <>
       <PageHead
-        title="Tính thời hạn tạm giam"
+        title="Tính thời hạn tố tụng"
         image="/anh/cong-cu/thoi-han-tam-giam.jpg"
         imagePos="center 45%"
         lead="Tính ngày kết thúc hoặc số ngày tạm giam, trừ ngày tạm giữ, ra sẵn câu ghi vào lệnh. Tính ngay trên trình duyệt, không gửi dữ liệu đi đâu."
         crumbs={[
           { href: "/cong-cu", label: "Công cụ" },
-          { href: "/cong-cu/thoi-han-tam-giam", label: "Tính thời hạn tạm giam" },
+          { href: "/cong-cu/thoi-han-tam-giam", label: "Tính thời hạn tố tụng" },
         ]}
       />
       <section className="section" style={{ paddingTop: 32 }}>

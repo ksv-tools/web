@@ -92,7 +92,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    CSS `.tg-*` cuối `app/globals.css`. Hai ô như trang tính cũ người dùng quen dùng: ngày bắt đầu + thời hạn (tháng, ngày) − ngày
    tạm giữ → ngày kết thúc; ngày bắt đầu + ngày kết thúc → số ngày. Ra câu ghi vào lệnh đúng mẫu + nút Sao chép; hạn đề nghị gia
    hạn −10 ngày (Đ.173); 1 tháng = 30 ngày, không lùi ngày nghỉ (Đ.134). Ảnh thẻ tạm chép từ `thoi-han-to-tung.jpg`.
-   Ô "Sắp có" `thoi-han-to-tung` vẫn giữ; quy định BLTTHS đã đối chiếu cho ô đó chuyển sang `docs/history.md` (mục 2026-11-29).
+   Công cụ đã đổi tên hiển thị thành **"Tính thời hạn tố tụng"** (slug/đường dẫn vẫn `thoi-han-tam-giam`), bỏ ô "Sắp có" `thoi-han-to-tung`: người dùng sẽ tích hợp dần các thời hạn khác vào công cụ này; quy định BLTTHS đã đối chiếu cho ô đó chuyển sang `docs/history.md` (mục 2026-11-29).
    `next build` tự sinh `AGENTS.md` ở gốc kho (chưa commit) — xem có cần thêm vào `.gitignore`.
    **Cùng ngày: thêm mục "Theo dõi bị can"** (`components/TrackPanel.tsx`) giống thẻ cùng tên của app `TinhTamGiam.exe`:
    lưu localStorage `ksv-theo-doi-tam-giam:<email>`, **riêng tư theo tài khoản** (chưa đăng nhập thì chỉ hiện nút Đăng nhập,

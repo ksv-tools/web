@@ -69,7 +69,7 @@ export const EN: Record<string, string> = {
   "Tách hồ sơ scan": "Scanned file splitter",
   "Chia file PDF scan thành từng văn bản, tự đặt tên và lập mục lục.":
     "Splits a scanned PDF into separate documents, names them and builds a table of contents.",
-  "Tính thời hạn tạm giam": "Detention period calculator",
+  "Tính thời hạn tố tụng": "Procedural deadline calculator",
   "Tính ngày kết thúc, số ngày tạm giam, trừ ngày tạm giữ; ra sẵn câu ghi vào lệnh.":
     "Calculates the end date and number of detention days, deducts custody days and drafts the order wording.",
   "Tính ngày kết thúc hoặc số ngày tạm giam, trừ ngày tạm giữ, ra sẵn câu ghi vào lệnh. Tính ngay trên trình duyệt, không gửi dữ liệu đi đâu.":
@@ -107,9 +107,6 @@ export const EN: Record<string, string> = {
   "Kết quả": "Result",
   "Cách tính": "How it is calculated",
   "Thời hạn": "Period",
-  "Tính thời hạn tố tụng": "Procedural deadline calculator",
-  "Thời hạn tạm giữ, tạm giam, điều tra, truy tố theo BLTTHS.":
-    "Custody, detention, investigation and indictment time limits under the Criminal Procedure Code.",
   "Tổng hợp hình phạt": "Sentence aggregation",
   "Tổng hợp hình phạt nhiều tội, nhiều bản án; trừ thời gian tạm giam.":
     "Aggregates sentences for multiple offences and judgments; deducts time in detention.",
