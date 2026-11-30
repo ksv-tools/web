@@ -68,6 +68,25 @@ export const EN: Record<string, string> = {
   "Tách hồ sơ scan": "Scanned file splitter",
   "Chia file PDF scan thành từng văn bản, tự đặt tên và lập mục lục.":
     "Splits a scanned PDF into separate documents, names them and builds a table of contents.",
+  "Tính thời hạn tạm giam": "Detention period calculator",
+  "Tính ngày kết thúc, số ngày tạm giam, trừ ngày tạm giữ; ra sẵn câu ghi vào lệnh.":
+    "Calculates the end date and number of detention days, deducts custody days and drafts the order wording.",
+  "Tính ngày kết thúc hoặc số ngày tạm giam, trừ ngày tạm giữ, ra sẵn câu ghi vào lệnh. Tính ngay trên trình duyệt, không gửi dữ liệu đi đâu.":
+    "Calculate the end date or number of detention days, deduct custody days and get the order wording. Runs in your browser; no data is sent anywhere.",
+  "Tính ngày kết thúc tạm giam": "Calculate the detention end date",
+  "Tính số ngày tạm giam": "Calculate detention days",
+  "Ngày bắt đầu": "Start date",
+  "Ngày kết thúc": "End date",
+  "Thời hạn tạm giam": "Detention period",
+  "Trừ ngày tạm giữ": "Deduct custody days",
+  "Tính ngày kết thúc": "Calculate end date",
+  "Tính số ngày": "Calculate days",
+  "Số ngày tạm giam": "Detention days",
+  "Hạn chót đề nghị gia hạn": "Deadline to request an extension",
+  "Câu ghi vào lệnh": "Order wording",
+  "Kết quả": "Result",
+  "Cách tính": "How it is calculated",
+  "Thời hạn": "Period",
   "Tính thời hạn tố tụng": "Procedural deadline calculator",
   "Thời hạn tạm giữ, tạm giam, điều tra, truy tố theo BLTTHS.":
     "Custody, detention, investigation and indictment time limits under the Criminal Procedure Code.",
