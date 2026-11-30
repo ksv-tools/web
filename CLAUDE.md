@@ -67,6 +67,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Không tải tài liệu mật/hồ sơ vụ án lên bất cứ đâu.
 
 ### Làm việc nhiều máy
+- **Khi người dùng nói chuyển máy** ("chuyển sang máy phụ", "chuyển về máy chính", "lấy việc từ máy phụ về"…): đọc và làm theo [docs/chuyen-may.md](docs/chuyen-may.md).
 - **Máy chính** (có `danh-sach-van-ban/van-ban-noi-bo/` và mã nguồn các app cài đặt) là máy duy nhất đẩy thẳng lên `main`
   (= deploy). **Máy phụ** chỉ làm trên nhánh riêng `tool/<slug>`, không đẩy lên `main`.
 - Máy phụ lần đầu: cài Git, Node.js LTS, ứng dụng Claude (Python nếu thêm văn bản) → `git clone https://github.com/ksv-tools/web.git`
