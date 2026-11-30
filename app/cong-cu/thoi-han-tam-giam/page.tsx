@@ -44,7 +44,8 @@ export default function ThoiHanTamGiamPage() {
             <h2>Mục theo dõi bị can</h2>
             <p>
               Giống thẻ &quot;Theo dõi bị can&quot; của app tải về: danh sách lưu ngay trong trình duyệt của máy đang dùng,{" "}
-              <strong>không gửi lên máy chủ</strong>. Đã đăng nhập thì mỗi tài khoản một danh sách riêng. Sang máy khác thì
+              <strong>không gửi lên máy chủ</strong>. Danh sách <strong>riêng tư cho từng tài khoản</strong>: phải đăng nhập
+              mới thấy, tài khoản khác trên cùng máy không xem được, đăng xuất là ẩn. Sang máy khác thì
               dùng <strong>Xuất file sao lưu</strong> và <strong>Nhập file</strong>. Nên ghi họ tên viết tắt hoặc mã hồ sơ.
             </p>
             <p>

@@ -3,9 +3,10 @@
 /**
  * Theo dõi bị can (giống thẻ "Theo dõi bị can" của app TinhTamGiam.exe):
  * danh sách lưu ngay trong trình duyệt của máy đang dùng (localStorage), không gửi lên máy chủ.
- * Đã đăng nhập thì mỗi tài khoản một danh sách riêng; chưa đăng nhập thì dùng danh sách chung của máy.
+ * Riêng tư theo tài khoản: phải đăng nhập mới thấy; mỗi tài khoản một danh sách (khóa theo email), đăng xuất là ẩn.
  * Chuyển máy: Xuất file rồi Nhập file ở máy kia.
  */
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "./Auth";
 import { addDays, DAY, fmt, maskDate, parseDate, spanDays, thoiHan, todayUTC, weekday } from "@/lib/thoi-han-tam-giam/calc";
@@ -21,7 +22,7 @@ const fromIso = (s: string) => {
   return Date.UTC(y!, m! - 1, d!);
 };
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const keyFor = (email: string | undefined) => `ksv-theo-doi-tam-giam:${email ? email.toLowerCase() : "may-nay"}`;
+const keyFor = (email: string) => `ksv-theo-doi-tam-giam:${email.trim().toLowerCase()}`;
 
 function isItem(x: unknown): x is TrackItem {
   const o = x as TrackItem;
@@ -39,7 +40,7 @@ function load(key: string): TrackItem[] {
 
 export function TrackPanel({ prefill }: { prefill: TrackPrefill | null }) {
   const { user, ready } = useAuth();
-  const key = keyFor(user?.email);
+  const key = user?.email ? keyFor(user.email) : "";
 
   const [items, setItems] = useState<TrackItem[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -54,7 +55,12 @@ export function TrackPanel({ prefill }: { prefill: TrackPrefill | null }) {
 
   // Tải danh sách của tài khoản (hoặc của máy) khi trang mở / đổi tài khoản.
   useEffect(() => {
-    if (!ready) return;
+    // Đổi tài khoản / đăng xuất: xóa ngay danh sách đang hiện, rồi mới nạp danh sách của tài khoản mới.
+    setItems([]);
+    setSelected(null);
+    setMsg(null);
+    setLoaded(false);
+    if (!ready || !key) return;
     setItems(load(key));
     setLoaded(true);
     const onStorage = (e: StorageEvent) => {
@@ -65,6 +71,7 @@ export function TrackPanel({ prefill }: { prefill: TrackPrefill | null }) {
   }, [ready, key]);
 
   const save = (list: TrackItem[]) => {
+    if (!key) return;
     setItems(list);
     try {
       localStorage.setItem(key, JSON.stringify(list));
@@ -134,11 +141,31 @@ export function TrackPanel({ prefill }: { prefill: TrackPrefill | null }) {
   const today = todayUTC();
   const rows = [...items].sort((x, y) => (x.to < y.to ? -1 : x.to > y.to ? 1 : 0));
 
+  if (!ready) return null;
+  if (!user) {
+    return (
+      <section className="panel tg-track" id="theo-doi" aria-labelledby="tg-track-h">
+        <div className="tg-track-head">
+          <h2 id="tg-track-h">Theo dõi bị can</h2>
+        </div>
+        <div className="tg-track-msg">
+          <p>
+            Danh sách theo dõi là <b>riêng tư cho từng tài khoản</b>: đăng nhập để xem và thêm bị can của bạn. Người khác
+            đăng nhập tài khoản của họ trên cùng máy sẽ không thấy danh sách này.
+          </p>
+          <Link href="/dang-nhap" className="btn btn-primary">
+            Đăng nhập để dùng
+          </Link>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="panel tg-track" id="theo-doi" aria-labelledby="tg-track-h">
       <div className="tg-track-head">
         <h2 id="tg-track-h">Theo dõi bị can</h2>
-        <span className="tg-sub">{user ? `Danh sách riêng của tài khoản ${user.email}` : "Chưa đăng nhập: danh sách chung của máy này"}</span>
+        <span className="tg-sub">Riêng tư · tài khoản {user.email}</span>
       </div>
 
       <form className="tg-add" onSubmit={add}>
@@ -222,8 +249,9 @@ export function TrackPanel({ prefill }: { prefill: TrackPrefill | null }) {
         </div>
       )}
       <p className="tg-sub tg-track-note">
-        Danh sách lưu ngay trong trình duyệt của máy này, không gửi đi đâu. Sang máy khác: bấm <b>Xuất file sao lưu</b>, rồi
-        ở máy kia bấm <b>Nhập file</b>. Xóa dữ liệu trình duyệt sẽ mất danh sách, nên xuất file sao lưu định kỳ.
+        Chỉ tài khoản này thấy danh sách; đăng xuất là danh sách ẩn đi. Danh sách lưu ngay trong trình duyệt của máy này,
+        không gửi lên máy chủ. Sang máy khác: bấm <b>Xuất file sao lưu</b>, rồi ở máy kia đăng nhập và bấm <b>Nhập file</b>.
+        Xóa dữ liệu trình duyệt sẽ mất danh sách, nên xuất file sao lưu định kỳ. Máy dùng chung: nhớ đăng xuất khi xong.
       </p>
     </section>
   );

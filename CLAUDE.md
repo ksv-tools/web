@@ -88,7 +88,8 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    Ô "Sắp có" `thoi-han-to-tung` vẫn giữ; quy định BLTTHS đã đối chiếu cho ô đó chuyển sang `docs/history.md` (mục 2026-11-29).
    `next build` tự sinh `AGENTS.md` ở gốc kho (chưa commit) — xem có cần thêm vào `.gitignore`.
    **Cùng ngày: thêm mục "Theo dõi bị can"** (`components/TrackPanel.tsx`) giống thẻ cùng tên của app `TinhTamGiam.exe`:
-   lưu localStorage `ksv-theo-doi-tam-giam:<email>` (chưa đăng nhập: `:may-nay`), không gửi lên máy chủ; Xuất/Nhập file JSON
+   lưu localStorage `ksv-theo-doi-tam-giam:<email>`, **riêng tư theo tài khoản** (chưa đăng nhập thì chỉ hiện nút Đăng nhập,
+   đổi tài khoản/đăng xuất là ẩn ngay), không gửi lên máy chủ; Xuất/Nhập file JSON
    để chuyển máy; nút "Thêm vào theo dõi" ở phần kết quả. Đã bỏ phương án đồng bộ mã hóa qua Apps Script (cột 17, `track-get/set`):
    người dùng sửa Apps Script nhầm tài khoản Google nhiều lần, rồi chọn làm giống app exe. **Lưu ý:** Sheet "Ghi lượt tải" không
    thuộc tài khoản ngu…@gmail.com; lúc thử có ghi 3–4 dòng trống vào trang "Lượt tải" (người dùng tự xóa).
