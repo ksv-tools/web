@@ -101,3 +101,45 @@ export function tinhSoNgay(startText: string, endText: string, custody: number):
   if (end < start) return { ok: false, error: "Ngày kết thúc phải sau ngày bắt đầu." };
   return { ok: true, start, end, days: spanDays(start, end), custody };
 }
+
+/* ======================= Tuổi bị can ======================= */
+
+export type Age = { years: number; months: number; days: number };
+
+/** Ngày sinh nhật thứ n (0 giờ ngày đó là lúc "đủ n tuổi"). Sinh 29/02 mà năm đó không nhuận thì tính 01/03. */
+export function birthdayOf(birth: number, n: number): number {
+  const b = new Date(birth);
+  const y = b.getUTCFullYear() + n;
+  const m = b.getUTCMonth();
+  const d = b.getUTCDate();
+  const t = Date.UTC(y, m, d);
+  return new Date(t).getUTCMonth() === m ? t : Date.UTC(y, m + 1, 1);
+}
+
+/** Cộng k tháng vào ngày t; ngày không có thì lấy ngày cuối tháng (chỉ để hiển thị "x tháng y ngày"). */
+function addMonths(t: number, k: number): number {
+  const d = new Date(t);
+  const y = d.getUTCFullYear();
+  const m = d.getUTCMonth() + k;
+  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  return Date.UTC(y, m, Math.min(d.getUTCDate(), last));
+}
+
+/** Tuổi tại ngày `on` (null nếu `on` trước ngày sinh). */
+export function ageOn(birth: number, on: number): Age | null {
+  if (on < birth) return null;
+  let years = new Date(on).getUTCFullYear() - new Date(birth).getUTCFullYear();
+  while (years > 0 && birthdayOf(birth, years) > on) years--;
+  const base = birthdayOf(birth, years);
+  let months = 0;
+  while (addMonths(base, months + 1) <= on) months++;
+  const days = Math.round((on - addMonths(base, months)) / DAY);
+  return { years, months, days };
+}
+
+export const fmtAge = (a: Age) =>
+  `${a.years} tuổi${a.months ? ` ${a.months} tháng` : ""}${a.days ? ` ${a.days} ngày` : ""}`;
+
+/** Nhóm tuổi theo Điều 12 BLHS và Luật Tư pháp người chưa thành niên: <14, 14–<16, 16–<18, ≥18. */
+export type AgeGroup = "under14" | "14to16" | "16to18" | "adult";
+export const ageGroup = (years: number): AgeGroup => (years < 14 ? "under14" : years < 16 ? "14to16" : years < 18 ? "16to18" : "adult");

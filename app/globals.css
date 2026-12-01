@@ -3625,3 +3625,17 @@ a.tool-card:hover .tool-name {
   .tg-kv { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .tg-kv dd { margin-bottom: 8px; }
 }
+
+/* Khung Tuổi bị can (cùng module Tính thời hạn tạm giam) */
+.tg-age { grid-column: 1 / -1; }
+.tg-age-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; }
+.tg-field { display: grid; gap: 6px; align-content: start; }
+.tg-field label { font-size: 16px; color: var(--ink); }
+.tg-field .tg-input { width: 100%; max-width: 220px; }
+.tg-age-out { display: grid; gap: 14px; }
+.tg-age .alert { margin: 0; font-size: 16px; }
+.tg-age .alert ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.tg-age .alert-ok { color: var(--ok); }
+@media (max-width: 760px) {
+  .tg-age-fields { grid-template-columns: minmax(0, 1fr); }
+}
