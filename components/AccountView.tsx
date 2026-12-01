@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useAuth } from "./Auth";
 import { Avatar } from "./Avatar";
+import { DevicesPanel } from "./DevicesPanel";
 import { Icon } from "./Icon";
 import { PendingNotice } from "./LoginBox";
 import { SavedDocsPanel } from "./SavedDocsPanel";
@@ -42,6 +43,7 @@ export function AccountView() {
         </div>
       </div>
       <SavedDocsPanel />
+      <DevicesPanel />
       <div className="panel">
         <h3>Tài khoản</h3>
         <dl className="kv">
@@ -73,7 +75,7 @@ export function AccountView() {
         </div>
       )}
       <p className="muted">
-        Bạn đã có thể tải mọi công cụ và xem văn bản nội bộ.{" "}
+        Bạn đã có thể kích hoạt mọi app và xem văn bản nội bộ.{" "}
         <Link href="/cong-cu" className="link">
           Xem công cụ
         </Link>

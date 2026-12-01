@@ -21,12 +21,17 @@ export default function PolicyPage() {
               Khi bạn tạo tài khoản, trang lưu họ tên, đơn vị, chức vụ, số điện thoại (nếu điền), email và trạng thái duyệt.
               Mật khẩu chỉ lưu dạng mã băm một chiều: không ai đọc lại được, kể cả người quản trị. Khi đăng nhập bằng Google,
               trang nhận họ tên và email do Google xác nhận. Trình duyệt của bạn giữ một vé đăng nhập đến khi bấm Đăng xuất.
-              Mỗi khi bạn tải một công cụ, trang ghi lại:
+              Khi bạn đang đăng nhập mà tải một công cụ, trang ghi lại:
             </p>
             <ul>
               <li>họ tên và địa chỉ email;</li>
               <li>công cụ, phiên bản và thời điểm tải.</li>
             </ul>
+            <p>
+              Khi bạn kích hoạt app trên máy tính, trang lưu mã nhận diện máy (đã băm), tên máy và tên người dùng Windows, app và
+              phiên bản đang dùng, ngày kích hoạt và lần mở gần nhất, để giới hạn số máy của mỗi tài khoản. App chỉ gửi các
+              thông tin này, không gửi hồ sơ.
+            </p>
             <p>
               Khi bạn gửi đề xuất tài liệu, trang ghi lại họ tên, email và nội dung đề xuất để người quản trị xem xét và
               liên hệ khi cần. Tệp bạn đính kèm được gửi thẳng vào email của người quản trị, không lưu trên trang. Không

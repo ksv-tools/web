@@ -94,7 +94,7 @@ export default function Home() {
             <Icon name="monitor" size={22} /> Xử lý ngay trên máy của bạn
           </span>
           <span>
-            <Icon name="lock" size={22} /> Đăng nhập Google để tải
+            <Icon name="lock" size={22} /> Kích hoạt app bằng tài khoản đã duyệt
           </span>
           <span>
             <Icon name="shield" size={22} /> Không chứa tài liệu mật

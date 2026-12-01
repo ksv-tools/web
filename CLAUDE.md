@@ -20,7 +20,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Cập nhật Apps Script: sửa `google/ghi-luot-tai.gs` → commit, đẩy lên → mở trình biên tập Apps Script, thay toàn bộ mã
   (dán bằng clipboard không được; dùng `monaco.editor.getModels()[0]` + `executeEdits` với mã lấy từ
   `raw.githubusercontent.com/ksv-tools/web/<sha>/google/ghi-luot-tai.gs`) → Ctrl+S → kiểm tra đã lưu bằng cách tải lại trang →
-  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 6**.
+  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 7**.
 - Lỗi máy chủ trả `Máy chủ gặp lỗi, thử lại sau. (<chi tiết>)` — đọc phần trong ngoặc để biết nguyên nhân.
 
 ### Tài khoản (Hướng A, đã chốt)
@@ -28,7 +28,9 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Sheet "Tài khoản", 16 cột (cột 16 = "Văn bản đã lưu", JSON). Trạng thái: Chờ duyệt / Đã duyệt / Từ chối / Khóa.
 - Vé đăng nhập ký HMAC; tài khoản đã duyệt hạn 3650 ngày (người dùng yêu cầu "vô thời hạn"), chờ duyệt 30 ngày.
 - Duyệt trên web ở `/quan-tri` (`AdminAccounts`, action `acc-list`/`acc-set`, duyệt/từ chối gửi email ngay) hoặc trong Sheet + menu.
-- Chỉ chặn **tải app** và **văn bản nội bộ**; văn bản công khai xem tự do không cần đăng nhập.
+- Chỉ chặn **dùng app** (kích hoạt trong app) và **văn bản nội bộ**; tải app và văn bản công khai không cần đăng nhập.
+- Kích hoạt app: tối đa 2 máy mỗi tài khoản (`MAX_DEVICES`, quản trị không giới hạn), kiểm tra mỗi lần mở, không mạng dùng
+  7 ngày. `ksv_license.py` giống nhau ở 3 app (mã nguồn trên máy chính). Sheet "Thiết bị", "Nhật ký"; theo dõi ở `/quan-tri`.
 - Văn bản nội bộ (danh sách `data/van-ban-noi-bo.json`): file **không** để trong `public/`, lưu base64 trong Sheet
   "Văn bản nội bộ" (45.000 ký tự/ô), tải lên qua `/quan-tri`; bản trên máy ở `danh-sach-van-ban/van-ban-noi-bo/` (gitignore).
 - Văn bản đã lưu: localStorage `ksv-van-ban-da-luu`, đồng bộ theo tài khoản (`lib/saved-docs.ts` + `components/SavedSync.tsx`,
@@ -67,6 +69,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Không tải tài liệu mật/hồ sơ vụ án lên bất cứ đâu.
 
 ### Làm việc nhiều máy
+- **Khi người dùng nói chuyển máy** ("chuyển sang máy phụ", "chuyển về máy chính", "lấy việc từ máy phụ về"…): đọc và làm theo [docs/chuyen-may.md](docs/chuyen-may.md).
 - **Máy chính** (có `danh-sach-van-ban/van-ban-noi-bo/` và mã nguồn các app cài đặt) là máy duy nhất đẩy thẳng lên `main`
   (= deploy). **Máy phụ** chỉ làm trên nhánh riêng `tool/<slug>`, không đẩy lên `main`.
 - Máy phụ lần đầu: cài Git, Node.js LTS, ứng dụng Claude (Python nếu thêm văn bản) → `git clone https://github.com/ksv-tools/web.git`
@@ -79,13 +82,21 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-1. **2026-11-30 — Công cụ "Tính thời hạn tạm giam" (`/cong-cu/thoi-han-tam-giam`): xong, đã deploy.** Làm ở máy phụ
+1. **2026-11-30 — Công cụ "Cảnh sát chính tả" (`/cong-cu/canh-sat-chinh-ta`, app v1.6.0): đã đăng.** Bản cài ở kho công khai
+   `ksv-tools/canh-sat-chinh-ta-ban-cai` (`CanhSatChinhTa.zip` để tải, `CanhSatChinhTa.exe` cho nút cập nhật). App bắt kích hoạt
+   bằng tài khoản như các app khác (`ksv_license.py` nay dùng ở 4 app). Ảnh thẻ tạm chép từ `mau-van-ban.jpg`.
+
+2. **2026-11-30 — Kích hoạt app theo tài khoản (chống chia sẻ file app): đã triển khai.** Apps Script phiên bản 7; web:
+   tải app không cần đăng nhập, `/tai-khoan` lấy mã kích hoạt, `/quan-tri` có số liệu, gỡ máy, tab "Máy đã kích hoạt" và
+   "Nhật ký". Đã phát hành EditPDF 1.3.0, Chuyển PDF sang Word 1.2.0, Sơ đồ tư duy 3.2.0. Người dùng quyết: file ở các bản
+   phát hành cũ giữ nguyên ("bản cũ không quan trọng"). Người dùng đã kích hoạt thành công bằng tài khoản quản trị (30/11).
+3. **2026-11-30 — Công cụ "Tính thời hạn tạm giam" (`/cong-cu/thoi-han-tam-giam`): xong, đã deploy.** Làm ở máy phụ
    (nhánh `tool/thoi-han-tam-giam`), người dùng bảo gộp vào `main` và đẩy lên ngay từ máy phụ. Trang
    `app/cong-cu/thoi-han-tam-giam/page.tsx`, giao diện `components/DetentionCalc.tsx`, phần tính `lib/thoi-han-tam-giam/calc.ts`,
    CSS `.tg-*` cuối `app/globals.css`. Hai ô như trang tính cũ người dùng quen dùng: ngày bắt đầu + thời hạn (tháng, ngày) − ngày
    tạm giữ → ngày kết thúc; ngày bắt đầu + ngày kết thúc → số ngày. Ra câu ghi vào lệnh đúng mẫu + nút Sao chép; hạn đề nghị gia
    hạn −10 ngày (Đ.173); 1 tháng = 30 ngày, không lùi ngày nghỉ (Đ.134). Ảnh thẻ tạm chép từ `thoi-han-to-tung.jpg`.
-   Ô "Sắp có" `thoi-han-to-tung` vẫn giữ; quy định BLTTHS đã đối chiếu cho ô đó chuyển sang `docs/history.md` (mục 2026-11-29).
+   Công cụ đã đổi tên hiển thị thành **"Tính thời hạn tố tụng"** (slug/đường dẫn vẫn `thoi-han-tam-giam`), bỏ ô "Sắp có" `thoi-han-to-tung`: người dùng sẽ tích hợp dần các thời hạn khác vào công cụ này; quy định BLTTHS đã đối chiếu cho ô đó chuyển sang `docs/history.md` (mục 2026-11-29).
    `next build` tự sinh `AGENTS.md` ở gốc kho (chưa commit) — xem có cần thêm vào `.gitignore`.
    **Cùng ngày: thêm mục "Theo dõi bị can"** (`components/TrackPanel.tsx`) giống thẻ cùng tên của app `TinhTamGiam.exe`:
    lưu localStorage `ksv-theo-doi-tam-giam:<email>`, **riêng tư theo tài khoản** (chưa đăng nhập thì chỉ hiện nút Đăng nhập,
@@ -96,32 +107,25 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    **Giao diện (30/11, theo yêu cầu):** "Theo dõi bị can" gọn thành một nút gập/mở (`.tg-toggle`, có số bị can ở huy hiệu, tự mở khi bấm
    "Thêm vào theo dõi"); chữ trang này dùng `--ink` (đậm), không dùng `--ink-2/--ink-3` vì mờ trên nền trắng; thêm ảnh bìa
    (`PageHead image`, ảnh `thoi-han-tam-giam.jpg` 800×500 tạm, nên thay ảnh lớn hơn nếu người dùng muốn).
-2. **2026-11-30 — Nhóm "Án lệ" (GroupId/DocType `an-le`) trong Văn bản → Hình sự: 21 án lệ hình sự, xong, đã deploy.**
+   **Khung "Tuổi bị can" (01/12, theo yêu cầu):** nhập ngày sinh (+ ngày phạm tội, + ngày tính tuổi): tuổi, ngày đủ 14/16/18, thông báo
+   nổi bật nếu dưới 18 tuổi; ghi chú đỏ ở phần Kết quả khi bị can dưới 18 tuổi tại ngày bắt đầu tạm giam (`minorNote` trong
+   `DetentionCalc.tsx`, hàm tuổi trong `lib/thoi-han-tam-giam/calc.ts`: `ageOn`, `birthdayOf`, `ageGroup`). Căn cứ đã đối chiếu với
+   `blhs-hop-nhat.pdf` và `luat-tp-nctn-hop-nhat.pdf`: Đ.12 BLHS; **Luật Tư pháp người chưa thành niên 59/2024/QH15 (hiệu lực 01/01/2026,
+   thay Chương XXVIII BLTTHS cũ)**: Đ.3, 15, 25, Đ.35 khoản 5, **Đ.138** (tạm giam người chưa thành niên: 14–<16 chỉ tội ĐBNT/RNT; 16–<18 tội
+   NT do cố ý/RNT/ĐBNT; thời hạn tạm giam **không quá 1/2** thời hạn trong BLTTHS, khoản 5; sau tuyên án xem Đ.151 khoản 8). Tuổi: đủ tuổi vào
+   đúng ngày sinh nhật (sinh 29/02 → 01/03 năm không nhuận) — cách tính thông dụng, Đ.25 không quy định; khi phạm tội <18 mà tạm giam lúc đã
+   ≥18 chỉ cảnh báo "đối chiếu Luật". App `TinhTamGiam.exe` (máy phụ, thư mục "Tính tạm giam") có thẻ "Tuổi bị can" tương tự, làm trước.
+   **Việc có thể làm tiếp:** tự tính thời hạn tối đa một phần hai theo loại tội cho người chưa thành niên (hiện chỉ nhắc, chưa tính).
+4. **2026-11-30 — Nhóm "Án lệ" (GroupId/DocType `an-le`) trong Văn bản → Hình sự: 21 án lệ hình sự, xong, đã deploy.**
    Danh sách theo anle.toaan.gov.vn (lọc lĩnh vực Hình sự): 01, 17–19, 28–30, 45–48, 57–59, 64–66, 73–76; đều còn hiệu lực.
    File tải từ `anle.toaan.gov.vn/webcenter/ShowProperty?nodeId=/UCMServer/<mã TAND...>`; 01, 17–19 chỉ có .docx → dựng `.html`.
    Án lệ 01 bản gốc ghi đủ họ tên → đã viết tắt, bỏ tên cha mẹ, số nhà. 86/2026/AL là KDTM (không đưa vào).
    Chờ công bố: án lệ định tội xâm phạm quyền sở hữu công nghiệp (HĐTP thông qua 24/9/2026) — bổ sung khi có quyết định.
-3. **2026-11-29 — Trang "Ủng hộ tác giả" (`/ung-ho`), tab cạnh Giới thiệu + link chân trang: xong, đã deploy.**
+5. **2026-11-29 — Trang "Ủng hộ tác giả" (`/ung-ho`), tab cạnh Giới thiệu + link chân trang: xong, đã deploy.**
    Thông tin tài khoản ở `DONATE` trong `lib/config.ts`; ảnh QR `public/anh/ung-ho-qr.png` là mã VietQR tạo lại từ số tài khoản
    (EMVCo, BIN Vietcombank 970436, có sẵn nội dung "Ung ho KSV Tools"); người dùng đã quét thử được.
    Ý tưởng kế tiếp (chưa làm): **trợ lý ảo trên trang** kiểu moniter.io.vn — cần chọn gọi AI qua Apps Script (khóa API, có phí)
    hay chỉ trả lời từ chỉ mục văn bản.
-4. **2026-11-29 — Thêm công cụ "Chuyển PDF sang Word" (app v1.0.0 + bản chuyển trực tuyến): xong, đã deploy.**
-   Trang `app/cong-cu/chuyen-pdf-sang-word/` có **hai mục** theo yêu cầu người dùng: *Tải app về máy* (`DownloadPanel`,
-   cần đăng nhập) và *Chuyển ngay trên web* → `app/cong-cu/chuyen-pdf-sang-word/truc-tuyen/` (`components/PdfToWordOnline.tsx`,
-   không cần đăng nhập). Bản web chạy hoàn toàn trong trình duyệt: pdf.js (`pdfjs-dist` 5.4.296, worker chép ở
-   `public/pdfjs/pdf.worker.min.mjs` — nâng pdfjs thì chép lại file này), ảnh trang gửi thẳng Google Gemini bằng khóa của người
-   dùng (`lib/pdf-word/gemini.ts`, cùng lệnh AI với app), Word tạo ngay trong trình duyệt (`lib/pdf-word/docx.ts`).
-   Có cảnh báo đỏ "không phải tài liệu mật" và ô xác nhận. Bản web chỉ đọc bằng AI (đọc bằng máy Screen AI chỉ có trong app).
-   Bản cài: kho công khai `ksv-tools/chuyen-pdf-sang-word-ban-cai`, asset `ChuyenPDFSangWord.zip` (giải nén rồi chạy exe;
-   có thư mục `screen_ai` — thư viện Screen AI của Google, người dùng quyết định đóng gói kèm). `ToolKind` thêm `"both"`.
-   Ảnh thẻ `public/anh/cong-cu/chuyen-pdf-sang-word.jpg` tạm chép từ ảnh Mẫu văn bản. Mã nguồn app chỉ ở máy người dùng.
-5. **2026-11-29 — Thêm công cụ "Sơ đồ tư duy hồ sơ hình sự" (app XMindHoSo v3.1.0): xong, đã deploy.** Trang
-   `app/cong-cu/so-do-ho-so/`, slug `so-do-ho-so` trong `lib/tools.ts` (icon `mindmap`), bản cài ở kho công khai
-   `ksv-tools/so-do-ho-so-ban-cai` (asset `XMindHoSo.exe`). Mã nguồn app chỉ để trên máy người dùng (có dữ liệu vụ án thật
-   trong thư mục kiểm thử), không đưa lên GitHub. Ảnh thẻ `public/anh/cong-cu/so-do-ho-so.jpg` tạm chép từ ảnh lĩnh vực
-   Hình sự — thay bằng ảnh Unsplash khác nếu người dùng muốn.
-
 Việc treo, chưa quyết: xóa hẳn commit cũ còn chứa 4 PDF nội bộ (lịch sử đã viết lại và force-push, nhưng commit cũ vẫn mở được
 bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; đã đề xuất, người dùng chưa chọn.
 

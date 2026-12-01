@@ -9,7 +9,7 @@ import { SocialIcon } from "./Icon";
  * - Đăng ký bằng email + mật khẩu, hoặc đăng nhập bằng Google; người quản trị duyệt trong Sheet.
  * - Đăng nhập xong máy chủ cấp một "vé" có chữ ký (token), lưu trong trình duyệt. Tài khoản đã duyệt: vé không hết hạn;
  *   bị khóa trong Sheet thì vé mất hiệu lực ở lần kiểm tra sau.
- * - Chỉ tải app và xem văn bản nội bộ mới cần tài khoản đã duyệt; văn bản công khai xem tự do.
+ * - Chỉ kích hoạt app và xem văn bản nội bộ mới cần tài khoản đã duyệt; tải app và văn bản công khai tự do.
  */
 
 export const STATUS_OK = "Đã duyệt";

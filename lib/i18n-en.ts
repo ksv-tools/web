@@ -39,7 +39,8 @@ export const EN: Record<string, string> = {
   "Tất cả công cụ": "All tools",
   "Văn bản hướng dẫn": "Guidance documents",
   "Xử lý ngay trên máy của bạn": "Processed on your own computer",
-  "Đăng nhập Google để tải": "Sign in with Google to download",
+  "Kích hoạt app bằng tài khoản đã duyệt":
+    "Activate apps with an approved account",
   "Không chứa tài liệu mật": "No classified documents",
   "Xem văn bản": "View documents",
   "Đang tổng hợp": "Being compiled",
@@ -68,7 +69,7 @@ export const EN: Record<string, string> = {
   "Tách hồ sơ scan": "Scanned file splitter",
   "Chia file PDF scan thành từng văn bản, tự đặt tên và lập mục lục.":
     "Splits a scanned PDF into separate documents, names them and builds a table of contents.",
-  "Tính thời hạn tạm giam": "Detention period calculator",
+  "Tính thời hạn tố tụng": "Procedural deadline calculator",
   "Tính ngày kết thúc, số ngày tạm giam, trừ ngày tạm giữ; ra sẵn câu ghi vào lệnh.":
     "Calculates the end date and number of detention days, deducts custody days and drafts the order wording.",
   "Tính ngày kết thúc hoặc số ngày tạm giam, trừ ngày tạm giữ, ra sẵn câu ghi vào lệnh. Tính ngay trên trình duyệt, không gửi dữ liệu đi đâu.":
@@ -110,9 +111,6 @@ export const EN: Record<string, string> = {
   "Kết quả": "Result",
   "Cách tính": "How it is calculated",
   "Thời hạn": "Period",
-  "Tính thời hạn tố tụng": "Procedural deadline calculator",
-  "Thời hạn tạm giữ, tạm giam, điều tra, truy tố theo BLTTHS.":
-    "Custody, detention, investigation and indictment time limits under the Criminal Procedure Code.",
   "Tổng hợp hình phạt": "Sentence aggregation",
   "Tổng hợp hình phạt nhiều tội, nhiều bản án; trừ thời gian tạm giam.":
     "Aggregates sentences for multiple offences and judgments; deducts time in detention.",
@@ -275,8 +273,34 @@ export const EN: Record<string, string> = {
 
   // ---- Tải app ----
   "Chưa có bản cài.": "No installer yet.",
+  "Mở app lần đầu cần kích hoạt bằng tài khoản đã được duyệt, tối đa 2 máy mỗi tài khoản.":
+    "On first launch the app must be activated with an approved account, on up to 2 computers per account.",
+  "Lấy mã kích hoạt": "Get an activation code",
+  "Kích hoạt app trên máy tính": "Activate desktop apps",
+  "Mở app lần đầu thì đăng nhập bằng email, mật khẩu của tài khoản này. Bạn đăng nhập web bằng Google thì lấy mã kích hoạt dưới đây rồi dán vào app. Mỗi tài khoản dùng tối đa 2 máy.":
+    "On first launch, sign in with this account's email and password. If you use Google to sign in here, get an activation code below and paste it into the app. Each account can use up to 2 computers.",
+  "Mã dùng một lần, hết hạn sau 10 phút.": "Single-use code, expires in 10 minutes.",
+  "Đang lấy mã…": "Getting code…",
+  "Máy đã kích hoạt:": "Activated computers:",
+  "Đổi máy hoặc cài lại Windows mà hết lượt: liên hệ người quản trị để gỡ máy cũ.":
+    "Changed computers or reinstalled Windows and out of slots? Ask the administrator to remove an old computer.",
+  "Gỡ máy": "Remove",
+  "Đã kích hoạt app": "Activated an app",
+  "Máy đang dùng": "Computers in use",
+  "Nhật ký": "Activity log",
+  "Chưa có máy nào kích hoạt.": "No activated computers yet.",
+  "Chưa có việc nào được ghi.": "Nothing logged yet.",
+  "Chưa kích hoạt máy nào": "No computer activated",
+  "File app chép sang máy khác không dùng được nếu chưa kích hoạt: mở lần đầu phải đăng nhập bằng tài khoản đã được duyệt (email, mật khẩu hoặc mã kích hoạt lấy ở trang Tài khoản), mỗi tài khoản tối đa 2 máy. Mời đồng nghiệp tự đăng ký tài khoản.":
+    "A copied app file does not work until activated: the first launch requires signing in with an approved account (email and password, or an activation code from the Account page), on up to 2 computers per account. Invite colleagues to register their own account.",
+  "App có cần mạng không?": "Do the apps need the internet?",
+  "App kiểm tra tài khoản mỗi lần mở. Không có mạng vẫn dùng được trong 7 ngày kể từ lần kiểm tra gần nhất.":
+    "Apps check your account at each launch. Without a connection they keep working for 7 days after the last check.",
+  "Khi bạn kích hoạt app trên máy tính, trang lưu mã nhận diện máy (đã băm), tên máy và tên người dùng Windows, app và phiên bản đang dùng, ngày kích hoạt và lần mở gần nhất, để giới hạn số máy của mỗi tài khoản. App chỉ gửi các thông tin này, không gửi hồ sơ.":
+    "When you activate a desktop app, the site stores a hashed machine identifier, the computer name and Windows user name, the app and version in use, the activation date and last launch, to limit the number of computers per account. Apps send only this information, never case files.",
   "Đăng nhập để tải": "Sign in to download",
-  "đang chờ duyệt. Được duyệt xong sẽ tải được app.": "is awaiting approval. You can download the app once approved.",
+  "đang chờ duyệt. Được duyệt xong sẽ kích hoạt được app.":
+    "is awaiting approval. You can activate the apps once approved.",
   "Đang đăng nhập:": "Signed in as:",
   "Đổi tài khoản": "Switch account",
   "Tải app": "Download app",
@@ -289,22 +313,23 @@ export const EN: Record<string, string> = {
   // ---- Đăng nhập, tài khoản ----
   "Tạo tài khoản": "Create account",
   "Tạo tài khoản bằng email, hoặc dùng tài khoản Google sẵn có": "Create an account with email, or use your Google account",
-  "Tài khoản được duyệt: tải công cụ, xem văn bản nội bộ": "Approved accounts: download tools, view internal documents",
+  "Tài khoản được duyệt: dùng app, xem văn bản nội bộ":
+    "Approved accounts: use the apps, view internal documents",
   "Văn bản công khai xem tự do, không cần đăng nhập": "Public documents are open to everyone, no sign-in needed",
   "Hồ sơ xử lý trên máy của bạn, không đưa lên trang": "Case files are processed on your computer, never uploaded",
   "Trang cá nhân, không phải trang thông tin chính thức của Viện kiểm sát nhân dân.":
     "A personal site, not an official website of the People's Procuracy.",
   "Khi đăng ký, đăng nhập, bạn đồng ý với": "By registering or signing in, you agree to the",
   "chính sách bảo vệ dữ liệu": "data protection policy",
-  ". Mật khẩu chỉ lưu dạng mã băm, người quản trị cũng không xem được. Mỗi lượt tải công cụ được ghi lại kèm họ tên, email.":
-    ". Passwords are stored only as hashes; not even the administrator can read them. Each tool download is logged with your name and email.",
+  ". Mật khẩu chỉ lưu dạng mã băm, người quản trị cũng không xem được. Lượt tải khi đang đăng nhập được ghi lại kèm họ tên, email.":
+    ". Passwords are stored only as hashes; not even the administrator can read them. Downloads made while signed in are logged with your name and email.",
   "Email": "Email",
   "Mật khẩu": "Password",
   "Quên mật khẩu?": "Forgot password?",
   "Quên mật khẩu": "Forgot password",
   "hoặc": "or",
-  "Tài khoản cần người quản trị duyệt mới tải được công cụ và xem văn bản nội bộ. Văn bản công khai xem tự do, không cần tài khoản.":
-    "Accounts must be approved by the administrator to download tools and view internal documents. Public documents are open to everyone without an account.",
+  "Tài khoản cần người quản trị duyệt mới kích hoạt được app và xem văn bản nội bộ. Văn bản công khai xem tự do, không cần tài khoản.":
+    "Accounts need administrator approval to activate apps and view internal documents. Public documents are open to everyone without an account.",
   "Họ tên": "Full name",
   "Đơn vị công tác": "Workplace",
   "Chức vụ": "Position",
@@ -349,7 +374,8 @@ export const EN: Record<string, string> = {
   "Duyệt tài khoản đăng ký mới, tải văn bản nội bộ lên máy chủ.": "Approve new accounts and upload internal documents to the server.",
   "Vào trang Quản trị": "Go to Admin",
   "Xem công cụ": "View tools",
-  "Bạn đã có thể tải mọi công cụ và xem văn bản nội bộ.": "You can now download every tool and view internal documents.",
+  "Bạn đã có thể kích hoạt mọi app và xem văn bản nội bộ.":
+    "You can now activate every app and view internal documents.",
 
   // ---- Quản trị ----
   "Tải lại": "Reload",
@@ -503,8 +529,8 @@ export const EN: Record<string, string> = {
 
   // ---- Hướng dẫn ----
   "Hướng dẫn sử dụng": "User guide",
-  "Đăng nhập, dùng hoặc tải công cụ, và tạo khóa API khi cần dùng chức năng AI.":
-    "Signing in, using or downloading tools, and creating an API key for AI features.",
+  "Đăng nhập, tải và kích hoạt app, và tạo khóa API khi cần dùng chức năng AI.":
+    "Signing in, downloading and activating apps, and creating an API key for AI features.",
   "1. Đăng nhập": "1. Sign in",
   ": điền họ tên, đơn vị, email, mật khẩu, hoặc bấm": ": fill in your name, workplace, email and password, or click",
   "Tiếp tục với Google": "Continue with Google",
@@ -515,9 +541,10 @@ export const EN: Record<string, string> = {
   "Công cụ dùng ngay": "Online tools",
   "chạy trong trình duyệt; dữ liệu bạn nhập không gửi lên trang.": "run in your browser; what you enter is not sent to the site.",
   "Công cụ tải về máy": "Downloadable tools",
-  "là app Windows. Đăng nhập xong, nút": "are Windows apps. Once signed in, the",
-  "hiện ở trang của công cụ. App có sẵn chức năng tự cập nhật nên thường chỉ cần tải một lần.":
-    "button appears on the tool's page. Apps update themselves, so you usually download only once.",
+  "là app Windows. Bấm":
+    "are Windows apps. Click",
+  "ở trang của công cụ; mở app lần đầu thì kích hoạt bằng tài khoản đã được duyệt. App có sẵn chức năng tự cập nhật nên thường chỉ cần tải một lần.":
+    "on the tool's page; on first launch, activate it with an approved account. Apps update themselves, so you usually download only once.",
   "3. Tạo khóa API cho chức năng AI": "3. Creating an API key for AI features",
   "Một số công cụ có chức năng nâng cao dùng AI (ví dụ đọc chữ viết tay). Chức năng này":
     "Some tools have advanced AI features (for example reading handwriting). These are",
@@ -566,8 +593,6 @@ export const EN: Record<string, string> = {
   "App chưa ký số nên Windows SmartScreen có thể hiện cảnh báo lần đầu mở. Chọn":
     "The app is not code-signed, so Windows SmartScreen may warn the first time you open it. Choose",
   "Có được chia sẻ file app cho người khác?": "Can I share the app file with others?",
-  "Mong bạn giới thiệu đồng nghiệp tự đăng nhập để tải, giúp người quản trị biết ai đang dùng và báo khi có lỗi.":
-    "Please ask colleagues to sign in and download it themselves, so the administrator knows who uses it and can notify them of bugs.",
   "Có được tải hồ sơ lên trang?": "Can I upload case files to the site?",
   "Không. Trang không nhận file hồ sơ. Tuyệt đối không đăng tài liệu mật hay hồ sơ vụ án lên bất kỳ đâu trên trang.":
     "No. The site does not accept case files. Never post classified documents or case files anywhere on the site.",
@@ -575,8 +600,8 @@ export const EN: Record<string, string> = {
   // ---- Chính sách ----
   "Trang thu thập những gì, dùng vào việc gì, và cách yêu cầu xóa.": "What the site collects, what it is used for, and how to request deletion.",
   "Dữ liệu được lưu": "Data stored",
-  "Khi bạn tạo tài khoản, trang lưu họ tên, đơn vị, chức vụ, số điện thoại (nếu điền), email và trạng thái duyệt. Mật khẩu chỉ lưu dạng mã băm một chiều: không ai đọc lại được, kể cả người quản trị. Khi đăng nhập bằng Google, trang nhận họ tên và email do Google xác nhận. Trình duyệt của bạn giữ một vé đăng nhập đến khi bấm Đăng xuất. Mỗi khi bạn tải một công cụ, trang ghi lại:":
-    "When you create an account, the site stores your name, workplace, position, phone number (if given), email and approval status. Passwords are stored only as one-way hashes that nobody can read back, including the administrator. When you sign in with Google, the site receives the name and email Google confirms. Your browser keeps a sign-in token until you sign out. Each time you download a tool, the site records:",
+  "Khi bạn tạo tài khoản, trang lưu họ tên, đơn vị, chức vụ, số điện thoại (nếu điền), email và trạng thái duyệt. Mật khẩu chỉ lưu dạng mã băm một chiều: không ai đọc lại được, kể cả người quản trị. Khi đăng nhập bằng Google, trang nhận họ tên và email do Google xác nhận. Trình duyệt của bạn giữ một vé đăng nhập đến khi bấm Đăng xuất. Khi bạn đang đăng nhập mà tải một công cụ, trang ghi lại:":
+    "When you create an account, the site stores your name, workplace, position, phone number (if given), email and approval status. Passwords are stored only as one-way hashes that nobody can read back, including the administrator. When you sign in with Google, the site receives the name and email Google confirms. Your browser keeps a sign-in token until you sign out. When you download a tool while signed in, the site records:",
   "họ tên và địa chỉ email;": "your name and email address;",
   "công cụ, phiên bản và thời điểm tải.": "the tool, version and time of download.",
   "Khi bạn gửi đề xuất tài liệu, trang ghi lại họ tên, email và nội dung đề xuất để người quản trị xem xét và liên hệ khi cần. Tệp bạn đính kèm được gửi thẳng vào email của người quản trị, không lưu trên trang. Không gửi tài liệu chứa bí mật nhà nước hoặc hồ sơ vụ án.":
@@ -615,8 +640,8 @@ export const EN: Record<string, string> = {
   "Ảnh ở trang chủ, trang Giới thiệu, Văn bản và Đăng nhập do": "Photos on the Home, About, Documents and Sign-in pages are provided by",
   "và người thực hiện cung cấp. Các ảnh minh họa khác lấy từ": "and the author. Other illustrations come from",
   "(miễn phí bản quyền).": "(royalty-free).",
-  "Văn bản công khai xem tự do. Muốn tải công cụ và xem văn bản nội bộ, vào":
-    "Public documents are open to everyone. To download tools and view internal documents, go to",
+  "Văn bản công khai xem tự do. Muốn dùng app tải về máy và xem văn bản nội bộ, vào":
+    "Public documents are open to everyone. To use the desktop apps and view internal documents, go to",
   "và đăng nhập bằng tài khoản Google.": "and sign in with your Google account.",
   "và đăng nhập (dùng được tài khoản ChatGPT sẵn có).": "and sign in (your existing ChatGPT account works).",
   "nếu bạn tải từ trang này.": "if you downloaded it from this site.",
@@ -643,4 +668,20 @@ export const EN: Record<string, string> = {
   "Sao chép": "Copy",
   "Đã chép": "Copied",
   "Thông tin ủng hộ đang được cập nhật.": "Support details are being updated.",
+  // ---- Trang công cụ Cảnh sát chính tả ----
+  "Cảnh sát chính tả": "Spelling Police",
+  "Soát chính tả, chuẩn hóa và kiểm tra thể thức văn bản Word theo Nghị định 30/2020.": "Spell-check, standardise and check the layout of Word documents under Decree 30/2020.",
+  "Thả file Word, xem trước rồi bấm chuẩn hóa — app soát chính tả và chỉnh thể thức theo Nghị định 30.": "Drop a Word file, preview and standardise \u2014 the app spell-checks and fixes the layout under Decree 30.",
+  "Soát chính tả trên máy": "Offline spell-check",
+  "Bắt cụm từ hay viết sai, lỗi dấu câu; chọn chỗ cần sửa rồi mới sửa. Thêm từ đúng vào từ điển riêng.": "Finds common misspellings and punctuation errors; you choose what to fix. Add correct words to your own dictionary.",
+  "Chuẩn hóa văn bản": "Document standardising",
+  "Khổ giấy A4, lề, phông Times New Roman, đoạn văn, khoảng cách; đổi phông cũ TCVN3, VNI sang Unicode.": "A4 paper, margins, Times New Roman, paragraphs and spacing; converts legacy TCVN3 and VNI fonts to Unicode.",
+  "Tự sửa thể thức": "Automatic layout fixes",
+  "Sửa cỡ chữ, đường kẻ ngang của quốc hiệu, tên cơ quan, số ký hiệu, trích yếu, nơi nhận; đậm, nghiêng chỉ đổi khi bạn bật.": "Fixes font size and rules of the national title, agency name, number, subject and recipients; bold and italic change only if you turn that on.",
+  "Kiểm tra theo Nghị định 30": "Decree 30 check",
+  "Liệt kê chỗ còn phải sửa tay: số trang, căn cứ, tiêu đề điều khoản, phụ lục, dấu khẩn, phạm vi lưu hành.": "Lists what still needs manual work: page numbers, legal bases, article headings, appendices, urgency and circulation marks.",
+  "Giữ nguyên file gốc": "Original file untouched",
+  "Kết quả lưu thành file mới trong thư mục output cạnh app.": "Results are saved as a new file in the output folder next to the app.",
+  "Soát thêm bằng AI (tùy chọn)": "AI check (optional)",
+  "Dùng khóa Google Gemini của bạn, app hỏi xác nhận trước khi gửi văn bản.": "Uses your own Google Gemini key; the app asks for confirmation before sending the text.",
 };

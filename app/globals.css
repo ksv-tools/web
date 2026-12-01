@@ -3070,6 +3070,8 @@ a.tool-card:hover .tool-name {
 }
 
 .acc-filter {
+  display: flex;
+  flex: 1 1 100%;
   margin: 0;
   flex-wrap: wrap;
 }
@@ -3638,4 +3640,95 @@ a.tool-card:hover .tool-name {
 .tg-age .alert-ok { color: var(--ok); }
 @media (max-width: 760px) {
   .tg-age-fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Kích hoạt app trên máy tính ---------- */
+.panel .btn.act-btn,
+.panel .act-code .btn {
+  width: auto;
+}
+
+.act-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.act-code code {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  padding: 6px 14px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.act-count {
+  margin: 18px 0 6px;
+}
+
+.dev-list {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 13.5px;
+}
+
+.dev-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.acc-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.acc-stats > div {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+}
+
+.acc-stats dt {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.acc-stats dd {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.acc-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+}
+
+.acc-log li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.acc-log time {
+  min-width: 118px;
+}
+
+.acc-log b {
+  min-width: 110px;
 }

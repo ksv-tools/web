@@ -10,6 +10,7 @@ export type Release = {
 export const RELEASE_REPOS: Record<string, { repo: string; asset: string }> = {
   "tach-ho-so": { repo: "ksv-tools/tach-ho-so-ban-cai", asset: "TachHoSo.exe" },
   "so-do-ho-so": { repo: "ksv-tools/so-do-ho-so-ban-cai", asset: "XMindHoSo.exe" },
+  "canh-sat-chinh-ta": { repo: "ksv-tools/canh-sat-chinh-ta-ban-cai", asset: "CanhSatChinhTa.zip" },
   "chuyen-pdf-sang-word": { repo: "ksv-tools/chuyen-pdf-sang-word-ban-cai", asset: "ChuyenPDFSangWord.zip" },
 };
 
