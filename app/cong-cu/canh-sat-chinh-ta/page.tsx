@@ -48,7 +48,7 @@ export default async function CanhSatChinhTaPage() {
               </li>
               <li>
                 <b>Tự sửa thể thức</b>
-                <span>Sửa cỡ chữ, kiểu chữ, đường kẻ ngang của quốc hiệu, tên cơ quan, số ký hiệu, trích yếu, nơi nhận, chữ ký.</span>
+                <span>Sửa cỡ chữ, đường kẻ ngang của quốc hiệu, tên cơ quan, số ký hiệu, trích yếu, nơi nhận; đậm, nghiêng chỉ đổi khi bạn bật.</span>
               </li>
               <li>
                 <b>Kiểm tra theo Nghị định 30</b>

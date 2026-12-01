@@ -673,7 +673,7 @@ export const EN: Record<string, string> = {
   "Chuẩn hóa văn bản": "Document standardising",
   "Khổ giấy A4, lề, phông Times New Roman, đoạn văn, khoảng cách; đổi phông cũ TCVN3, VNI sang Unicode.": "A4 paper, margins, Times New Roman, paragraphs and spacing; converts legacy TCVN3 and VNI fonts to Unicode.",
   "Tự sửa thể thức": "Automatic layout fixes",
-  "Sửa cỡ chữ, kiểu chữ, đường kẻ ngang của quốc hiệu, tên cơ quan, số ký hiệu, trích yếu, nơi nhận, chữ ký.": "Fixes font size, style and rules of the national title, agency name, number, subject, recipients and signature.",
+  "Sửa cỡ chữ, đường kẻ ngang của quốc hiệu, tên cơ quan, số ký hiệu, trích yếu, nơi nhận; đậm, nghiêng chỉ đổi khi bạn bật.": "Fixes font size and rules of the national title, agency name, number, subject and recipients; bold and italic change only if you turn that on.",
   "Kiểm tra theo Nghị định 30": "Decree 30 check",
   "Liệt kê chỗ còn phải sửa tay: số trang, căn cứ, tiêu đề điều khoản, phụ lục, dấu khẩn, phạm vi lưu hành.": "Lists what still needs manual work: page numbers, legal bases, article headings, appendices, urgency and circulation marks.",
   "Giữ nguyên file gốc": "Original file untouched",
