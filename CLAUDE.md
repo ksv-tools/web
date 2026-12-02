@@ -20,7 +20,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Cập nhật Apps Script: sửa `google/ghi-luot-tai.gs` → commit, đẩy lên → mở trình biên tập Apps Script, thay toàn bộ mã
   (dán bằng clipboard không được; dùng `monaco.editor.getModels()[0]` + `executeEdits` với mã lấy từ
   `raw.githubusercontent.com/ksv-tools/web/<sha>/google/ghi-luot-tai.gs`) → Ctrl+S → kiểm tra đã lưu bằng cách tải lại trang →
-  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 7**.
+  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 9**.
 - Lỗi máy chủ trả `Máy chủ gặp lỗi, thử lại sau. (<chi tiết>)` — đọc phần trong ngoặc để biết nguyên nhân.
 
 ### Tài khoản (Hướng A, đã chốt)
@@ -31,6 +31,10 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Chỉ chặn **dùng app** (kích hoạt trong app) và **văn bản nội bộ**; tải app và văn bản công khai không cần đăng nhập.
 - Kích hoạt app: tối đa 2 máy mỗi tài khoản (`MAX_DEVICES`, quản trị không giới hạn), kiểm tra mỗi lần mở, không mạng dùng
   7 ngày. `ksv_license.py` giống nhau ở 3 app (mã nguồn trên máy chính). Sheet "Thiết bị", "Nhật ký"; theo dõi ở `/quan-tri`.
+  Ở `/quan-tri`, ngoài chỉ có **tài khoản chờ duyệt** (duyệt/từ chối). Mọi thứ khác (đã duyệt, từ chối, khóa, khóa/mở khóa,
+  máy đã kích hoạt, gỡ máy, Nhật ký) nằm trong nút **"Quản lý đầy đủ (cần GitHub)"** — máy chủ chặn, cần thêm **mã GitHub (token classic, không tích
+  quyền, không hết hạn)** của người quản trị kho `ksv-tools/web`: web lưu localStorage `ksv_gh`, gửi trường `gh`; Apps Script
+  `ghAdmin_` hỏi `api.github.com/repos/ksv-tools/web` (`permissions.admin`), nhớ 6 giờ. Duyệt/từ chối tài khoản chờ duyệt không cần mã này.
 - Văn bản nội bộ (danh sách `data/van-ban-noi-bo.json`): file **không** để trong `public/`, lưu base64 trong Sheet
   "Văn bản nội bộ" (45.000 ký tự/ô), tải lên qua `/quan-tri`; bản trên máy ở `danh-sach-van-ban/van-ban-noi-bo/` (gitignore).
 - Văn bản đã lưu: localStorage `ksv-van-ban-da-luu`, đồng bộ theo tài khoản (`lib/saved-docs.ts` + `components/SavedSync.tsx`,
@@ -82,12 +86,20 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-1. **2026-12-02 — Thiết kế gọn (chưa đẩy lên):** mục "Cách dùng", "Lưu ý…", các mục Hướng dẫn, Người thực hiện/Lưu ý ở
+1. **2026-12-02 — Thiết kế gọn: đã deploy (commit 31aaf39), đã kiểm trên ksvtools.io.vn.** Mục "Cách dùng", "Lưu ý…", các mục Hướng dẫn, Người thực hiện/Lưu ý ở
    Giới thiệu thu gọn bằng `components/Fold.tsx` (details/summary, bấm tiêu đề mới mở; `OpenOnHash` mở mục khi có #id).
    "App làm được gì" → "Tính năng". Ủng hộ gộp vào Giới thiệu (`#ung-ho`, nút mở `DonateBox`), `/ung-ho` chỉ chuyển hướng;
    menu bỏ Ủng hộ, thêm **CaseWriter** (`/casewriter`, sắp ra mắt). Ảnh tác giả mờ, bấm mới rõ (`AuthorPhoto`). Công cụ
    thời hạn đổi tên **"Tính thời hạn, tính tuổi"** (slug giữ nguyên), Theo dõi bị can xuống cuối trang. Bản tải về của công
-   cụ này làm ở `E:\Bộ công cụ KS\tinh-thoi-han` (phiên khác, chờ phát hành).
+   cụ này: mã ở `E:\Bộ công cụ KS\tinh-thoi-han`, **v1.0.0 đã phát hành** ở kho công khai `ksv-tools/tinh-thoi-han-ban-cai`
+   (`TinhThoiHan.zip` để tải, `TinhThoiHan.exe` cho nút cập nhật), web có khung tải. Nút Cập nhật đã kiểm (giả bản 0.9.0
+   thấy v1.0.0, tải đúng exe; bước thay exe thật chờ bản 1.0.1). **Chưa kiểm:** kích hoạt trên máy chưa từng kích hoạt —
+   người dùng tự kiểm.
+   **Cùng ngày: trang Quản trị khóa bằng mã GitHub** (commit 58efc5c, 199d067; Apps Script phiên bản 9; xem mục Tài khoản).
+   Chưa thử với mã GitHub thật — người dùng tự tạo mã và dán ở `/quan-tri`.
+   Cùng ngày (2026-12-01): 4 app mở thư mục hiện lên trước (`ksv_explorer.py`), Tách hồ sơ gộp một thư mục mỗi hồ sơ —
+   đã phát hành Tách hồ sơ 1.4.0, PDF sang Word 1.2.1, Sơ đồ tư duy 3.2.1, Cảnh sát chính tả 1.7.0 (chi tiết ở CLAUDE.md
+   từng app). Câu hỏi cảnh báo Windows (SmartScreen): chỉ hết khi mua chứng thư ký số phần mềm; người dùng chưa quyết.
 2. **2026-11-30 — Công cụ "Cảnh sát chính tả" (`/cong-cu/canh-sat-chinh-ta`, app v1.6.0): đã đăng.** Bản cài ở kho công khai
    `ksv-tools/canh-sat-chinh-ta-ban-cai` (`CanhSatChinhTa.zip` để tải, `CanhSatChinhTa.exe` cho nút cập nhật). App bắt kích hoạt
    bằng tài khoản như các app khác (`ksv_license.py` nay dùng ở 4 app). Ảnh thẻ tạm chép từ `mau-van-ban.jpg`.
