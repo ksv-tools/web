@@ -19,6 +19,9 @@
  * Duyệt tài khoản: ở trang "Tài khoản", sửa cột "Trạng thái" thành  Đã duyệt / Từ chối / Khóa,
  * rồi bấm menu KSV Tools → "Gửi email báo kết quả duyệt". Tài khoản của chính chủ Sheet được duyệt sẵn.
  *
+ * Xem / gỡ máy đã kích hoạt và Nhật ký: ngoài vé quản trị còn cần mã GitHub (token) của người có quyền quản trị kho
+ * GH_REPO — web gửi kèm ở trường `gh`, máy chủ hỏi GitHub để xác minh (kết quả nhớ 6 giờ). Duyệt tài khoản không cần mã này.
+ *
  * Không ghi địa chỉ email của người quản trị vào mã: đặt ở Cài đặt dự án → Thuộc tính tập lệnh,
  * thuộc tính OWNER_EMAIL = email Google của người quản trị.
  */
@@ -33,6 +36,7 @@ const LOG_SHEET = 'Nhật ký';
 const SITE_NAME = 'KSV Tools';
 const MAX_DEVICES = 2; // số máy tối đa mỗi tài khoản được kích hoạt (tài khoản quản trị không giới hạn)
 const CODE_MINUTES = 10; // hạn của mã kích hoạt lấy trên web
+const GH_REPO = 'ksv-tools/web'; // người có quyền quản trị kho này mới xem / gỡ được máy đã kích hoạt
 const SESSION_DAYS = 30; // tài khoản chờ duyệt; tài khoản đã duyệt đăng nhập không hết hạn (khóa trong Sheet là mất quyền ngay)
 
 const ST_PENDING = 'Chờ duyệt';
@@ -252,8 +256,9 @@ function listAccounts_(b) {
   const iso = function (v) {
     return v instanceof Date ? v.toISOString() : String(v || '');
   };
+  const gh = ghAdmin_(b.gh);
   const list = [];
-  const devices = allDevices_();
+  const devices = gh ? allDevices_() : [];
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
     if (!r[C.email - 1]) continue;
@@ -262,10 +267,13 @@ function listAccounts_(b) {
       phone: String(r[C.phone - 1]), via: String(r[C.via - 1]), status: String(r[C.status - 1] || ST_PENDING),
       created: iso(r[C.created - 1]), approved: iso(r[C.approved - 1]), note: String(r[C.note - 1]),
       notified: iso(r[C.notified - 1]), owner: isOwner_(r[C.email - 1]),
-      devices: devices.filter(function (d) { return d.email === normEmail_(r[C.email - 1]); }).map(deviceView_),
+      devices: !gh ? undefined : devices.filter(function (d) { return d.email === normEmail_(r[C.email - 1]); }).map(deviceView_),
     });
   }
-  return { ok: true, accounts: list, maxDevices: MAX_DEVICES, log: recentLog_(200) };
+  return {
+    ok: true, accounts: list, maxDevices: MAX_DEVICES, gh: gh, ghError: b.gh && !gh ? 'Mã GitHub không đúng hoặc không có quyền quản trị kho.' : '',
+    log: gh ? recentLog_(200) : [],
+  };
 }
 
 /** Trang Quản trị: đổi trạng thái một tài khoản và gửi email báo kết quả ngay. */
@@ -537,6 +545,7 @@ function myDevices_(b) {
 function removeDevice_(b) {
   const me = accountFromToken_(b.token);
   if (!me || !isOwner_(me.email)) return { ok: false, error: 'Chỉ người quản trị.' };
+  if (!ghAdmin_(b.gh)) return { ok: false, error: 'Cần xác minh quản trị GitHub.' };
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -548,6 +557,30 @@ function removeDevice_(b) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/** Mã GitHub (token) có thuộc người quản trị kho GH_REPO không. Hỏi GitHub, nhớ kết quả 6 giờ theo mã băm của token. */
+function ghAdmin_(token) {
+  token = String(token || '').trim();
+  if (!/^[A-Za-z0-9_]{20,255}$/.test(token)) return false;
+  const key = 'gh:' + Utilities.base64EncodeWebSafe(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, token, Utilities.Charset.UTF_8));
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get(key);
+  if (hit) return hit === '1';
+  const res = UrlFetchApp.fetch('https://api.github.com/repos/' + GH_REPO, {
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'ksv-tools' },
+    muteHttpExceptions: true,
+  });
+  let ok = false;
+  if (res.getResponseCode() === 200) {
+    const p = JSON.parse(res.getContentText()).permissions;
+    ok = !!(p && p.admin);
+  } else if (res.getResponseCode() >= 500 || res.getResponseCode() === 403) {
+    throw new Error('GitHub không trả lời (' + res.getResponseCode() + ')');
+  }
+  cache.put(key, ok ? '1' : '0', ok ? 6 * 3600 : 300);
+  return ok;
 }
 
 /* ======================= Nhật ký quản trị ======================= */

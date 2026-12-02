@@ -32,7 +32,26 @@ function dayTime(v: string) {
   return d && !isNaN(d.getTime()) ? d.toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" }) : "";
 }
 
-type Filter = "cho" | "duyet" | "khac" | "tat-ca" | "may" | "nhat-ky";
+type Filter = "cho" | "duyet" | "khac" | "tat-ca";
+type CtlTab = "may" | "nhat-ky";
+
+/** Mã GitHub (token) của người quản trị kho, chỉ lưu trên máy này; máy chủ hỏi GitHub để xác minh. */
+const GH_KEY = "ksv_gh";
+function readGh() {
+  try {
+    return localStorage.getItem(GH_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+function writeGh(v: string) {
+  try {
+    if (v) localStorage.setItem(GH_KEY, v);
+    else localStorage.removeItem(GH_KEY);
+  } catch {
+    /* bỏ qua */
+  }
+}
 const FILTERS: { id: Filter; label: string; test: (a: Account) => boolean }[] = [
   { id: "cho", label: "Chờ duyệt", test: (a) => a.status === PENDING },
   { id: "duyet", label: "Đã duyệt", test: (a) => a.status === OK },
@@ -55,24 +74,55 @@ export function AdminAccounts() {
   const [q, setQ] = useState("");
   const [log, setLog] = useState<LogRow[]>([]);
   const [max, setMax] = useState(2);
+  const [gh, setGh] = useState("");
+  const [ghOk, setGhOk] = useState(false);
+  const [ghInput, setGhInput] = useState("");
+  const [ghErr, setGhErr] = useState("");
+  const [ctl, setCtl] = useState(false);
+  const [ctlTab, setCtlTab] = useState<CtlTab>("may");
+
+  useEffect(() => {
+    setGh(readGh());
+  }, []);
 
   const load = useCallback(async () => {
     if (!user?.admin) return;
-    const r = await api("acc-list", { token: user.token });
+    const r = await api("acc-list", { token: user.token, gh: gh || undefined });
     if (!r.ok) return setErr(r.error ?? "Không tải được danh sách.");
     setErr("");
+    setGhOk(r.gh === true);
+    if (gh && r.gh !== true) {
+      setGhErr(String(r.ghError || "Mã GitHub không đúng hoặc không có quyền quản trị kho."));
+      writeGh("");
+      setGh("");
+    }
     const accs = (r.accounts as Account[]) ?? [];
     accs.sort((a, b) => (b.created || "").localeCompare(a.created || ""));
     setList(accs);
     setLog((r.log as LogRow[]) ?? []);
     setMax(Number(r.maxDevices ?? 2));
-  }, [user]);
+  }, [user, gh]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
   if (!user?.admin) return null;
+
+  const verifyGh = () => {
+    const v = ghInput.trim();
+    if (!v) return;
+    setGhErr("");
+    writeGh(v);
+    setGh(v);
+    setGhInput("");
+  };
+  const forgetGh = () => {
+    writeGh("");
+    setGh("");
+    setGhOk(false);
+    setCtl(false);
+  };
 
   const set = async (a: Account, status: string) => {
     if (status === NO && !confirm(`Từ chối tài khoản ${a.email}? Người này sẽ nhận email báo.`)) return;
@@ -88,7 +138,7 @@ export function AdminAccounts() {
   const removeDevice = async (a: Account, d: Device) => {
     if (!confirm(`Gỡ máy ${d.name} khỏi tài khoản ${a.email}? App trên máy đó sẽ phải kích hoạt lại.`)) return;
     setBusy(a.email);
-    const r = await api("dev-remove", { token: user.token, email: a.email, device: d.id });
+    const r = await api("dev-remove", { token: user.token, gh, email: a.email, device: d.id });
     setBusy("");
     if (!r.ok) return setErr(r.error ?? "Không gỡ được máy.");
     setList((l) => l?.map((x) => (x.email === a.email ? { ...x, devices: x.devices?.filter((y) => y.id !== d.id) } : x)) ?? l);
@@ -112,55 +162,16 @@ export function AdminAccounts() {
   const stats = [
     { label: "Chờ duyệt", value: pending },
     { label: "Đã duyệt", value: approved.length },
-    { label: "Đã kích hoạt app", value: approved.filter((a) => a.devices?.length).length },
-    { label: "Máy đang dùng", value: machines.length },
+    ...(ghOk
+      ? [
+          { label: "Đã kích hoạt app", value: approved.filter((a) => a.devices?.length).length },
+          { label: "Máy đang dùng", value: machines.length },
+        ]
+      : []),
   ];
 
-  return (
-    <div className="panel">
-      <div className="acc-head">
-        <h2>
-          Tài khoản{" "}
-          {pending > 0 && <span className="acc-badge">{pending} chờ duyệt</span>}
-        </h2>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => void load()}>
-          Tải lại
-        </button>
-      </div>
-      <p className="muted" style={{ marginBottom: 14 }}>
-        Duyệt hoặc từ chối thì người đăng ký nhận email báo ngay. Tài khoản đã duyệt dùng không hết hạn; khóa thì mất quyền
-        ngay ở lần mở trang sau.
-      </p>
-      {list && (
-        <dl className="acc-stats">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      <div className="acc-tools">
-        <div className="auth-tabs acc-filter" role="tablist">
-          {FILTERS.map((f) => (
-            <button key={f.id} type="button" role="tab" aria-selected={filter === f.id} onClick={() => setFilter(f.id)}>
-              {f.label} {list ? `(${list.filter(f.test).length})` : ""}
-            </button>
-          ))}
-          <button type="button" role="tab" aria-selected={filter === "may"} onClick={() => setFilter("may")}>
-            Máy đã kích hoạt {list ? `(${machines.length})` : ""}
-          </button>
-          <button type="button" role="tab" aria-selected={filter === "nhat-ky"} onClick={() => setFilter("nhat-ky")}>
-            Nhật ký
-          </button>
-        </div>
-        <input className="acc-search" placeholder="Tìm tên, email, đơn vị…" value={q} onChange={(e) => setQ(e.target.value)} />
-      </div>
-      {err && <p className="alert alert-err">{err}</p>}
-      {!list ? (
-        <p className="muted">Đang tải…</p>
-      ) : filter === "may" ? (
+  const machinesView = (
+
         shownMachines.length === 0 ? (
           <p className="empty">Chưa có máy nào kích hoạt.</p>
         ) : (
@@ -186,7 +197,9 @@ export function AdminAccounts() {
             ))}
           </div>
         )
-      ) : filter === "nhat-ky" ? (
+  );
+  const logView = (
+
         shownLog.length === 0 ? (
           <p className="empty">Chưa có việc nào được ghi.</p>
         ) : (
@@ -203,7 +216,9 @@ export function AdminAccounts() {
             ))}
           </ul>
         )
-      ) : shown.length === 0 ? (
+  );
+  const accountsView = (
+shown.length === 0 ? (
         <p className="empty">Không có tài khoản nào.</p>
       ) : (
         <div className="acc-list">
@@ -225,12 +240,12 @@ export function AdminAccounts() {
                   Đăng ký {day(a.created)} qua {a.via || "?"}
                   {a.approved && ` · duyệt ${day(a.approved)}`}
                 </div>
-                {a.status === OK && (
+                {ghOk && a.status === OK && (
                   <div className="acc-meta">
                     {a.devices?.length ? `Máy đã kích hoạt: ${a.devices.length}${a.owner ? "" : `/${max}`}` : "Chưa kích hoạt máy nào"}
                   </div>
                 )}
-                {!!a.devices?.length && (
+                {ghOk && !!a.devices?.length && (
                   <ul className="dev-list">
                     {a.devices.map((d) => (
                       <li key={d.id}>
@@ -268,7 +283,99 @@ export function AdminAccounts() {
             </div>
           ))}
         </div>
+      )
+  );
+
+  return (
+    <div className="panel">
+      <div className="acc-head">
+        <h2>
+          Tài khoản{" "}
+          {pending > 0 && <span className="acc-badge">{pending} chờ duyệt</span>}
+        </h2>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => void load()}>
+          Tải lại
+        </button>
+      </div>
+      <p className="muted" style={{ marginBottom: 14 }}>
+        Duyệt hoặc từ chối thì người đăng ký nhận email báo ngay. Tài khoản đã duyệt dùng không hết hạn; khóa thì mất quyền
+        ngay ở lần mở trang sau.
+      </p>
+      {list && (
+        <dl className="acc-stats">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
       )}
+      <div className="acc-tools">
+        <div className="auth-tabs acc-filter" role="tablist">
+          {FILTERS.map((f) => (
+            <button key={f.id} type="button" role="tab" aria-selected={filter === f.id} onClick={() => setFilter(f.id)}>
+              {f.label} {list ? `(${list.filter(f.test).length})` : ""}
+            </button>
+          ))}
+        </div>
+        <input className="acc-search" placeholder="Tìm tên, email, đơn vị…" value={q} onChange={(e) => setQ(e.target.value)} />
+      </div>
+      {err && <p className="alert alert-err">{err}</p>}
+      {!list ? <p className="muted">Đang tải…</p> : accountsView}
+      <div className="acc-ctl">
+        <button type="button" className="btn btn-outline btn-sm" aria-expanded={ctl} onClick={() => setCtl((v) => !v)}>
+          {ctl ? "Đóng kiểm soát máy" : "Kiểm soát máy"}
+          {ghOk && list ? ` (${machines.length})` : ""}
+        </button>
+        {ctl && !ghOk && (
+          <div className="acc-ctl-body">
+            <p className="muted">
+              Xem và gỡ máy đã kích hoạt, xem nhật ký: chỉ người quản trị kho GitHub của web. Dán mã GitHub (token) một lần,
+              máy này sẽ nhớ.
+            </p>
+            <form
+              className="acc-gh"
+              onSubmit={(e) => {
+                e.preventDefault();
+                verifyGh();
+              }}
+            >
+              <input
+                type="password"
+                className="acc-search"
+                placeholder="Mã GitHub (ghp_…)"
+                autoComplete="off"
+                value={ghInput}
+                onChange={(e) => setGhInput(e.target.value)}
+              />
+              <button type="submit" className="btn btn-primary btn-sm" disabled={!ghInput.trim()}>
+                Xác minh
+              </button>
+            </form>
+            {gh && !ghErr && <p className="muted">Đang xác minh…</p>}
+            {ghErr && <p className="alert alert-err">{ghErr}</p>}
+          </div>
+        )}
+        {ctl && ghOk && list && (
+          <div className="acc-ctl-body">
+            <div className="acc-tools">
+              <div className="auth-tabs acc-filter" role="tablist">
+                <button type="button" role="tab" aria-selected={ctlTab === "may"} onClick={() => setCtlTab("may")}>
+                  Máy đã kích hoạt ({machines.length})
+                </button>
+                <button type="button" role="tab" aria-selected={ctlTab === "nhat-ky"} onClick={() => setCtlTab("nhat-ky")}>
+                  Nhật ký
+                </button>
+              </div>
+              <button type="button" className="link-btn" onClick={forgetGh}>
+                Quên mã GitHub trên máy này
+              </button>
+            </div>
+            {ctlTab === "may" ? machinesView : logView}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

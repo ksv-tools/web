@@ -3087,6 +3087,23 @@ a.tool-card:hover .tool-name {
   color: var(--ink);
 }
 
+.acc-ctl {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.acc-ctl-body {
+  margin-top: 12px;
+}
+
+.acc-gh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
 .acc-list {
   display: grid;
   border-top: 1px solid var(--line);
