@@ -68,8 +68,8 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "thoi-han-tam-giam",
-    name: "Tính thời hạn tố tụng",
-    short: "Tính ngày kết thúc, số ngày tạm giam, trừ ngày tạm giữ; ra sẵn câu ghi vào lệnh.",
+    name: "Tính thời hạn, tính tuổi",
+    short: "Tính ngày kết thúc, số ngày tạm giam, trừ ngày tạm giữ; tính tuổi bị can; ra sẵn câu ghi vào lệnh.",
     areas: ["hinh-su", "thi-hanh-an"],
     status: "ready",
     kind: "web",

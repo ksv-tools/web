@@ -59,7 +59,8 @@ function NumInput({ id, value, onChange, placeholder }: { id: string; value: str
 
 type Shown = { mode: "end" | "days"; r: Result };
 
-export function DetentionCalc() {
+/** `children`: phần giải thích, đặt giữa khu tính và mục Theo dõi bị can (mục này luôn ở cuối trang). */
+export function DetentionCalc({ children }: { children?: React.ReactNode }) {
   // Cách 1
   const [a1, setA1] = useState("");
   const [aM, setAM] = useState("");
@@ -170,6 +171,8 @@ export function DetentionCalc() {
       </p>
 
       {shown && <ResultPanel shown={shown} onTrack={toTrack} minorNote={minorNote} />}
+
+      {children}
 
       <TrackPanel prefill={prefill} />
     </div>

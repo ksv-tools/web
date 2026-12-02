@@ -85,3 +85,9 @@ Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất 
    Bản cài: kho công khai `ksv-tools/chuyen-pdf-sang-word-ban-cai`, asset `ChuyenPDFSangWord.zip` (giải nén rồi chạy exe;
    có thư mục `screen_ai` — thư viện Screen AI của Google, người dùng quyết định đóng gói kèm). `ToolKind` thêm `"both"`.
    Ảnh thẻ `public/anh/cong-cu/chuyen-pdf-sang-word.jpg` tạm chép từ ảnh Mẫu văn bản. Mã nguồn app chỉ ở máy người dùng.
+
+5. **2026-11-29 — Trang "Ủng hộ tác giả" (`/ung-ho`), tab cạnh Giới thiệu + link chân trang: xong, đã deploy.**
+   Thông tin tài khoản ở `DONATE` trong `lib/config.ts`; ảnh QR `public/anh/ung-ho-qr.png` là mã VietQR tạo lại từ số tài khoản
+   (EMVCo, BIN Vietcombank 970436, có sẵn nội dung "Ung ho KSV Tools"); người dùng đã quét thử được.
+   Ý tưởng kế tiếp (chưa làm): **trợ lý ảo trên trang** kiểu moniter.io.vn — cần chọn gọi AI qua Apps Script (khóa API, có phí)
+   hay chỉ trả lời từ chỉ mục văn bản.

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AuthProvider } from "@/components/Auth";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { OpenOnHash } from "@/components/OpenOnHash";
 import { PREFS_BOOT } from "@/components/Prefs";
 import { SavedSync } from "@/components/SavedSync";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/config";
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <AuthProvider>
           <SavedSync />
+          <OpenOnHash />
           <Header />
           <main>{children}</main>
           <Footer />

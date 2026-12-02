@@ -3732,3 +3732,148 @@ a.tool-card:hover .tool-name {
 .acc-log b {
   min-width: 110px;
 }
+
+/* ---------- Mục thu gọn (components/Fold.tsx): bấm tiêu đề mới mở nội dung ---------- */
+
+.fold {
+  border-bottom: 1px solid var(--line);
+}
+
+.fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold > summary h2,
+.fold > summary h3 {
+  margin: 0;
+  padding: 18px 0;
+}
+
+/* Mục thu gọn đầu tiên sau phần nội dung thường: kẻ thêm đường trên cho thành một khối danh sách. */
+:not(.fold) + .fold {
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.fold-icon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid var(--ink-2);
+  border-bottom: 2px solid var(--ink-2);
+  transform: rotate(45deg) translate(-3px, -3px);
+  transition: transform 0.2s;
+}
+
+.fold[open] > summary .fold-icon {
+  transform: rotate(-135deg) translate(-3px, -3px);
+}
+
+.fold > summary:hover h2,
+.fold > summary:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.fold > summary:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.fold-body {
+  padding: 0 0 24px;
+}
+
+.fold-body > :first-child {
+  margin-top: 0;
+}
+
+/* Ảnh người thực hiện: mờ, bấm vào mới rõ (components/AuthorPhoto.tsx). */
+.author-photo {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.author-photo img {
+  filter: blur(14px) grayscale(0.3);
+  transition: filter 0.3s;
+}
+
+.author-photo.is-shown img {
+  filter: none;
+}
+
+.author-photo-hint {
+  position: absolute;
+  inset: auto 0 16px;
+  margin: 0 auto;
+  width: max-content;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.55);
+  font-size: 14px;
+}
+
+.author .author-photo-hint {
+  color: #fff;
+}
+
+.author-photo.is-shown .author-photo-hint {
+  display: none;
+}
+
+/* Nút Ủng hộ trong trang Giới thiệu. */
+.donate-fold > summary {
+  display: inline-flex;
+  list-style: none;
+}
+
+.donate-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.donate-fold[open] > summary {
+  margin-bottom: 24px;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 24px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.about-features li {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.about-features b {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.about-features span {
+  color: var(--ink-2);
+  font-size: 15px;
+}

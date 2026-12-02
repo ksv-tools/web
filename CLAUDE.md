@@ -82,15 +82,21 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-1. **2026-11-30 — Công cụ "Cảnh sát chính tả" (`/cong-cu/canh-sat-chinh-ta`, app v1.6.0): đã đăng.** Bản cài ở kho công khai
+1. **2026-12-02 — Thiết kế gọn (chưa đẩy lên):** mục "Cách dùng", "Lưu ý…", các mục Hướng dẫn, Người thực hiện/Lưu ý ở
+   Giới thiệu thu gọn bằng `components/Fold.tsx` (details/summary, bấm tiêu đề mới mở; `OpenOnHash` mở mục khi có #id).
+   "App làm được gì" → "Tính năng". Ủng hộ gộp vào Giới thiệu (`#ung-ho`, nút mở `DonateBox`), `/ung-ho` chỉ chuyển hướng;
+   menu bỏ Ủng hộ, thêm **CaseWriter** (`/casewriter`, sắp ra mắt). Ảnh tác giả mờ, bấm mới rõ (`AuthorPhoto`). Công cụ
+   thời hạn đổi tên **"Tính thời hạn, tính tuổi"** (slug giữ nguyên), Theo dõi bị can xuống cuối trang. Bản tải về của công
+   cụ này làm ở `E:\Bộ công cụ KS\tinh-thoi-han` (phiên khác, chờ phát hành).
+2. **2026-11-30 — Công cụ "Cảnh sát chính tả" (`/cong-cu/canh-sat-chinh-ta`, app v1.6.0): đã đăng.** Bản cài ở kho công khai
    `ksv-tools/canh-sat-chinh-ta-ban-cai` (`CanhSatChinhTa.zip` để tải, `CanhSatChinhTa.exe` cho nút cập nhật). App bắt kích hoạt
    bằng tài khoản như các app khác (`ksv_license.py` nay dùng ở 4 app). Ảnh thẻ tạm chép từ `mau-van-ban.jpg`.
 
-2. **2026-11-30 — Kích hoạt app theo tài khoản (chống chia sẻ file app): đã triển khai.** Apps Script phiên bản 7; web:
+3. **2026-11-30 — Kích hoạt app theo tài khoản (chống chia sẻ file app): đã triển khai.** Apps Script phiên bản 7; web:
    tải app không cần đăng nhập, `/tai-khoan` lấy mã kích hoạt, `/quan-tri` có số liệu, gỡ máy, tab "Máy đã kích hoạt" và
    "Nhật ký". Đã phát hành EditPDF 1.3.0, Chuyển PDF sang Word 1.2.0, Sơ đồ tư duy 3.2.0. Người dùng quyết: file ở các bản
    phát hành cũ giữ nguyên ("bản cũ không quan trọng"). Người dùng đã kích hoạt thành công bằng tài khoản quản trị (30/11).
-3. **2026-11-30 — Công cụ "Tính thời hạn tạm giam" (`/cong-cu/thoi-han-tam-giam`): xong, đã deploy.** Làm ở máy phụ
+4. **2026-11-30 — Công cụ "Tính thời hạn tạm giam" (`/cong-cu/thoi-han-tam-giam`): xong, đã deploy.** Làm ở máy phụ
    (nhánh `tool/thoi-han-tam-giam`), người dùng bảo gộp vào `main` và đẩy lên ngay từ máy phụ. Trang
    `app/cong-cu/thoi-han-tam-giam/page.tsx`, giao diện `components/DetentionCalc.tsx`, phần tính `lib/thoi-han-tam-giam/calc.ts`,
    CSS `.tg-*` cuối `app/globals.css`. Hai ô như trang tính cũ người dùng quen dùng: ngày bắt đầu + thời hạn (tháng, ngày) − ngày
@@ -116,16 +122,12 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    đúng ngày sinh nhật (sinh 29/02 → 01/03 năm không nhuận) — cách tính thông dụng, Đ.25 không quy định; khi phạm tội <18 mà tạm giam lúc đã
    ≥18 chỉ cảnh báo "đối chiếu Luật". App `TinhTamGiam.exe` (máy phụ, thư mục "Tính tạm giam") có thẻ "Tuổi bị can" tương tự, làm trước.
    **Việc có thể làm tiếp:** tự tính thời hạn tối đa một phần hai theo loại tội cho người chưa thành niên (hiện chỉ nhắc, chưa tính).
-4. **2026-11-30 — Nhóm "Án lệ" (GroupId/DocType `an-le`) trong Văn bản → Hình sự: 21 án lệ hình sự, xong, đã deploy.**
+5. **2026-11-30 — Nhóm "Án lệ" (GroupId/DocType `an-le`) trong Văn bản → Hình sự: 21 án lệ hình sự, xong, đã deploy.**
    Danh sách theo anle.toaan.gov.vn (lọc lĩnh vực Hình sự): 01, 17–19, 28–30, 45–48, 57–59, 64–66, 73–76; đều còn hiệu lực.
    File tải từ `anle.toaan.gov.vn/webcenter/ShowProperty?nodeId=/UCMServer/<mã TAND...>`; 01, 17–19 chỉ có .docx → dựng `.html`.
    Án lệ 01 bản gốc ghi đủ họ tên → đã viết tắt, bỏ tên cha mẹ, số nhà. 86/2026/AL là KDTM (không đưa vào).
    Chờ công bố: án lệ định tội xâm phạm quyền sở hữu công nghiệp (HĐTP thông qua 24/9/2026) — bổ sung khi có quyết định.
-5. **2026-11-29 — Trang "Ủng hộ tác giả" (`/ung-ho`), tab cạnh Giới thiệu + link chân trang: xong, đã deploy.**
-   Thông tin tài khoản ở `DONATE` trong `lib/config.ts`; ảnh QR `public/anh/ung-ho-qr.png` là mã VietQR tạo lại từ số tài khoản
-   (EMVCo, BIN Vietcombank 970436, có sẵn nội dung "Ung ho KSV Tools"); người dùng đã quét thử được.
-   Ý tưởng kế tiếp (chưa làm): **trợ lý ảo trên trang** kiểu moniter.io.vn — cần chọn gọi AI qua Apps Script (khóa API, có phí)
-   hay chỉ trả lời từ chỉ mục văn bản.
+
 Việc treo, chưa quyết: xóa hẳn commit cũ còn chứa 4 PDF nội bộ (lịch sử đã viết lại và force-push, nhưng commit cũ vẫn mở được
 bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; đã đề xuất, người dùng chưa chọn.
 

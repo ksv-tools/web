@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fold } from "@/components/Fold";
 import Link from "next/link";
 import { DownloadPanel } from "@/components/DownloadPanel";
 import { PageHead } from "@/components/PageHead";
@@ -36,7 +37,7 @@ export default async function CanhSatChinhTaPage() {
       <section className="section" style={{ paddingTop: 56 }}>
         <div className="wrap tool-layout">
           <article className="prose">
-            <h2>App làm được gì</h2>
+            <h2>Tính năng</h2>
             <ul className="feature-list">
               <li>
                 <b>Soát chính tả trên máy</b>
@@ -64,26 +65,28 @@ export default async function CanhSatChinhTaPage() {
               </li>
             </ul>
 
-            <h2>Cách dùng</h2>
-            <ol>
-              <li>Tải app ở khung bên cạnh, giải nén cả thư mục rồi bấm đúp file <strong>Cảnh sát chính tả.exe</strong>.</li>
-              <li>Lần đầu mở app, đăng nhập bằng tài khoản đã được duyệt hoặc dán mã kích hoạt.</li>
-              <li>Chọn file Word .docx, chọn các mục cần chuẩn hóa và xem trước thay đổi.</li>
-              <li>
-                Bấm <strong>Chuẩn hóa toàn bộ, lưu file mới</strong>, rồi mở <strong>Kiểm tra thể thức</strong> để xem chỗ còn
-                phải sửa tay.
-              </li>
-            </ol>
-            <p>
-              App tự kiểm tra bản mới; bấm <strong>Cập nhật app</strong> để cài.
-            </p>
+            <Fold title="Cách dùng">
+              <ol>
+                <li>Tải app ở khung bên cạnh, giải nén cả thư mục rồi bấm đúp file <strong>Cảnh sát chính tả.exe</strong>.</li>
+                <li>Lần đầu mở app, đăng nhập bằng tài khoản đã được duyệt hoặc dán mã kích hoạt.</li>
+                <li>Chọn file Word .docx, chọn các mục cần chuẩn hóa và xem trước thay đổi.</li>
+                <li>
+                  Bấm <strong>Chuẩn hóa toàn bộ, lưu file mới</strong>, rồi mở <strong>Kiểm tra thể thức</strong> để xem chỗ còn
+                  phải sửa tay.
+                </li>
+              </ol>
+              <p>
+                App tự kiểm tra bản mới; bấm <strong>Cập nhật app</strong> để cài.
+              </p>
+            </Fold>
 
-            <h2>Lưu ý khi sử dụng</h2>
-            <p>
-              App xử lý văn bản <strong>ngay trên máy tính của bạn</strong>; chỉ khi bạn chọn soát bằng AI thì nội dung mới
-              được gửi lên Google, <strong>không dùng với tài liệu mật</strong>. Phần app không nhận ra thì chưa được kiểm:
-              luôn mở file kết quả bằng Word xem lại.
-            </p>
+            <Fold title="Lưu ý khi sử dụng">
+              <p>
+                App xử lý văn bản <strong>ngay trên máy tính của bạn</strong>; chỉ khi bạn chọn soát bằng AI thì nội dung mới
+                được gửi lên Google, <strong>không dùng với tài liệu mật</strong>. Phần app không nhận ra thì chưa được kiểm:
+                luôn mở file kết quả bằng Word xem lại.
+              </p>
+            </Fold>
           </article>
 
           <aside className="aside">

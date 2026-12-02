@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fold } from "@/components/Fold";
 import Link from "next/link";
 import { DownloadPanel } from "@/components/DownloadPanel";
 import { PageHead } from "@/components/PageHead";
@@ -33,7 +34,7 @@ export default async function SoDoHoSoPage() {
       <section className="section" style={{ paddingTop: 56 }}>
         <div className="wrap tool-layout">
           <article className="prose">
-            <h2>App làm được gì</h2>
+            <h2>Tính năng</h2>
             <ul className="feature-list">
               <li>
                 <b>Mẫu chuẩn 3 sheet</b>
@@ -66,37 +67,39 @@ export default async function SoDoHoSoPage() {
               </li>
             </ul>
 
-            <h2>Cách dùng</h2>
-            <ol>
-              <li>
-                Tải app ở khung bên cạnh, bấm đúp file <strong>XMindHoSo.exe</strong>. Không cần cài đặt.
-              </li>
-              <li>
-                Chọn hoặc kéo tài liệu vào cửa sổ app: DOCX, PDF có lớp chữ, TXT, MD. PDF scan cần nhận dạng chữ trước.
-              </li>
-              <li>
-                Chọn Gemini hoặc OpenAI, dán khóa API của bạn, bấm <strong>Test API &amp; tải model</strong> rồi chọn
-                model.
-              </li>
-              <li>
-                Ở mục <strong>Sơ đồ cần tạo</strong>, giữ mẫu chuẩn và/hoặc bấm <em>Chọn sơ đồ từ thư viện mẫu</em> để
-                tick các sơ đồ cần dùng.
-              </li>
-              <li>
-                Bấm <strong>Phân tích hồ sơ</strong>, xem kết quả tóm tắt, sửa nếu cần, rồi bấm <strong>Xuất</strong>.
-              </li>
-            </ol>
-            <p>
-              App tự kiểm tra bản mới khi mở; bấm <strong>Kiểm tra cập nhật</strong> để cài. Khóa API và thư mục kết
-              quả được giữ nguyên.
-            </p>
+            <Fold title="Cách dùng">
+              <ol>
+                <li>
+                  Tải app ở khung bên cạnh, bấm đúp file <strong>XMindHoSo.exe</strong>. Không cần cài đặt.
+                </li>
+                <li>
+                  Chọn hoặc kéo tài liệu vào cửa sổ app: DOCX, PDF có lớp chữ, TXT, MD. PDF scan cần nhận dạng chữ trước.
+                </li>
+                <li>
+                  Chọn Gemini hoặc OpenAI, dán khóa API của bạn, bấm <strong>Test API &amp; tải model</strong> rồi chọn
+                  model.
+                </li>
+                <li>
+                  Ở mục <strong>Sơ đồ cần tạo</strong>, giữ mẫu chuẩn và/hoặc bấm <em>Chọn sơ đồ từ thư viện mẫu</em> để
+                  tick các sơ đồ cần dùng.
+                </li>
+                <li>
+                  Bấm <strong>Phân tích hồ sơ</strong>, xem kết quả tóm tắt, sửa nếu cần, rồi bấm <strong>Xuất</strong>.
+                </li>
+              </ol>
+              <p>
+                App tự kiểm tra bản mới khi mở; bấm <strong>Kiểm tra cập nhật</strong> để cài. Khóa API và thư mục kết
+                quả được giữ nguyên.
+              </p>
+            </Fold>
 
-            <h2>Lưu ý khi sử dụng</h2>
-            <p>
-              Phần chữ của tài liệu được gửi tới nhà cung cấp AI bạn chọn (Google hoặc OpenAI) bằng khóa của bạn; trang
-              web này không nhận hay lưu hồ sơ. Hãy <strong>ẩn danh tài liệu</strong> trước khi phân tích và tuân thủ quy
-              định bảo mật của đơn vị. Sơ đồ chỉ hỗ trợ hệ thống hóa; Kiểm sát viên cần đối chiếu lại với hồ sơ.
-            </p>
+            <Fold title="Lưu ý khi sử dụng">
+              <p>
+                Phần chữ của tài liệu được gửi tới nhà cung cấp AI bạn chọn (Google hoặc OpenAI) bằng khóa của bạn; trang
+                web này không nhận hay lưu hồ sơ. Hãy <strong>ẩn danh tài liệu</strong> trước khi phân tích và tuân thủ quy
+                định bảo mật của đơn vị. Sơ đồ chỉ hỗ trợ hệ thống hóa; Kiểm sát viên cần đối chiếu lại với hồ sơ.
+              </p>
+            </Fold>
           </article>
 
           <aside className="aside">

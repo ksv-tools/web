@@ -44,7 +44,7 @@ export function Footer() {
               <Link href="/gioi-thieu">Giới thiệu</Link>
             </li>
             <li>
-              <Link href="/ung-ho">Ủng hộ tác giả</Link>
+              <Link href="/gioi-thieu#ung-ho">Ủng hộ tác giả</Link>
             </li>
             <li>
               <Link href="/chinh-sach">Chính sách bảo vệ dữ liệu</Link>

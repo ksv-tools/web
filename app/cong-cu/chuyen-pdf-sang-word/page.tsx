@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fold } from "@/components/Fold";
 import Link from "next/link";
 import { DownloadPanel } from "@/components/DownloadPanel";
 import { Icon } from "@/components/Icon";
@@ -88,58 +89,60 @@ export default async function ChuyenPdfSangWordPage() {
           </div>
 
           <div className="compare prose">
-            <h2>Nên dùng cách nào?</h2>
-            <div className="table-wrap">
-              <table className="table">
-                <thead>
-                  <tr>
-                    <th></th>
-                    <th>App tải về</th>
-                    <th>Trên web</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Chữ in</td>
-                    <td>Đọc bằng máy, 1 đến 2 giây một trang, không gửi đi đâu</td>
-                    <td>Đọc bằng AI</td>
-                  </tr>
-                  <tr>
-                    <td>Chữ viết tay</td>
-                    <td>Đọc bằng AI</td>
-                    <td>Đọc bằng AI</td>
-                  </tr>
-                  <tr>
-                    <td>Tài liệu mật, hồ sơ chưa ẩn danh</td>
-                    <td>Dùng được (chỉ đọc bằng máy)</td>
-                    <td>Không dùng</td>
-                  </tr>
-                  <tr>
-                    <td>Cài đặt</td>
-                    <td>Tải file nén khoảng 64 MB, giải nén, Windows 10/11</td>
-                    <td>Không cần, mọi trình duyệt mới</td>
-                  </tr>
-                  <tr>
-                    <td>Lưu tiến độ</td>
-                    <td>Có, mở lại file là còn nguyên</td>
-                    <td>Không, đóng trang là mất (tải Word trước)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <Fold title="Nên dùng cách nào?">
+              <div className="table-wrap">
+                <table className="table">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>App tải về</th>
+                      <th>Trên web</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Chữ in</td>
+                      <td>Đọc bằng máy, 1 đến 2 giây một trang, không gửi đi đâu</td>
+                      <td>Đọc bằng AI</td>
+                    </tr>
+                    <tr>
+                      <td>Chữ viết tay</td>
+                      <td>Đọc bằng AI</td>
+                      <td>Đọc bằng AI</td>
+                    </tr>
+                    <tr>
+                      <td>Tài liệu mật, hồ sơ chưa ẩn danh</td>
+                      <td>Dùng được (chỉ đọc bằng máy)</td>
+                      <td>Không dùng</td>
+                    </tr>
+                    <tr>
+                      <td>Cài đặt</td>
+                      <td>Tải file nén khoảng 64 MB, giải nén, Windows 10/11</td>
+                      <td>Không cần, mọi trình duyệt mới</td>
+                    </tr>
+                    <tr>
+                      <td>Lưu tiến độ</td>
+                      <td>Có, mở lại file là còn nguyên</td>
+                      <td>Không, đóng trang là mất (tải Word trước)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </Fold>
 
-            <h2>Lưu ý khi sử dụng</h2>
-            <p>
-              Đọc bằng AI gửi ảnh trang tới Google bằng khóa của bạn; trang web này không nhận hay lưu hồ sơ. Khóa gói
-              miễn phí: Google có thể dùng dữ liệu gửi lên để cải thiện sản phẩm. AI chép nguyên văn và tô vàng chỗ không
-              chắc, nhưng vẫn có thể đọc sai mà không báo (nhất là dấu thanh của tên riêng). Bản chữ để tra cứu; trích dẫn
-              vào văn bản tố tụng phải đối chiếu bản gốc.
-            </p>
-            <p>
-              App tải về: giải nén cả thư mục rồi bấm đúp <strong>Chuyển PDF sang Word.exe</strong>, giữ nguyên thư mục{" "}
-              <code>screen_ai</code> cạnh file exe. Nếu Windows báo &quot;Windows protected your PC&quot;, bấm{" "}
-              <strong>More info → Run anyway</strong>.
-            </p>
+            <Fold title="Lưu ý khi sử dụng">
+              <p>
+                Đọc bằng AI gửi ảnh trang tới Google bằng khóa của bạn; trang web này không nhận hay lưu hồ sơ. Khóa gói
+                miễn phí: Google có thể dùng dữ liệu gửi lên để cải thiện sản phẩm. AI chép nguyên văn và tô vàng chỗ không
+                chắc, nhưng vẫn có thể đọc sai mà không báo (nhất là dấu thanh của tên riêng). Bản chữ để tra cứu; trích dẫn
+                vào văn bản tố tụng phải đối chiếu bản gốc.
+              </p>
+              <p>
+                App tải về: giải nén cả thư mục rồi bấm đúp <strong>Chuyển PDF sang Word.exe</strong>, giữ nguyên thư mục{" "}
+                <code>screen_ai</code> cạnh file exe. Nếu Windows báo &quot;Windows protected your PC&quot;, bấm{" "}
+                <strong>More info → Run anyway</strong>.
+              </p>
+            </Fold>
           </div>
         </div>
       </section>

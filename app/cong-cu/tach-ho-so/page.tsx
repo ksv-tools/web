@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fold } from "@/components/Fold";
 import Link from "next/link";
 import { DownloadPanel } from "@/components/DownloadPanel";
 import { PageHead } from "@/components/PageHead";
@@ -35,7 +36,7 @@ export default async function TachHoSoPage() {
       <section className="section" style={{ paddingTop: 56 }}>
         <div className="wrap tool-layout">
           <article className="prose">
-            <h2>App làm được gì</h2>
+            <h2>Tính năng</h2>
             <ul className="feature-list">
               <li>
                 <b>Tự chia tài liệu</b>
@@ -63,27 +64,29 @@ export default async function TachHoSoPage() {
               </li>
             </ul>
 
-            <h2>Cách dùng</h2>
-            <ol>
-              <li>Tải app ở khung bên cạnh, bấm đúp file <strong>TachHoSo.exe</strong>. Không cần cài đặt.</li>
-              <li>Kéo file PDF scan vào cửa sổ app, nhấn <strong>Tách</strong>. Mỗi trang mất khoảng 3 giây.</li>
-              <li>
-                Xem bảng kết quả: <strong>ô vàng</strong> là chỗ app chưa chắc chắn, gõ để sửa hoặc nhấn <em>Đúng rồi</em>.
-              </li>
-              <li>
-                Chia sai trang thì mở <strong>Chia trang</strong>, bấm cây kéo giữa hai trang để cắt hoặc gộp, rồi tách lại.
-              </li>
-            </ol>
-            <p>
-              App tự kiểm tra bản mới trong <strong>Cài đặt → Cập nhật app</strong>; cài đặt và kết quả cũ được giữ nguyên.
-            </p>
+            <Fold title="Cách dùng">
+              <ol>
+                <li>Tải app ở khung bên cạnh, bấm đúp file <strong>TachHoSo.exe</strong>. Không cần cài đặt.</li>
+                <li>Kéo file PDF scan vào cửa sổ app, nhấn <strong>Tách</strong>. Mỗi trang mất khoảng 3 giây.</li>
+                <li>
+                  Xem bảng kết quả: <strong>ô vàng</strong> là chỗ app chưa chắc chắn, gõ để sửa hoặc nhấn <em>Đúng rồi</em>.
+                </li>
+                <li>
+                  Chia sai trang thì mở <strong>Chia trang</strong>, bấm cây kéo giữa hai trang để cắt hoặc gộp, rồi tách lại.
+                </li>
+              </ol>
+              <p>
+                App tự kiểm tra bản mới trong <strong>Cài đặt → Cập nhật app</strong>; cài đặt và kết quả cũ được giữ nguyên.
+              </p>
+            </Fold>
 
-            <h2>Lưu ý khi sử dụng</h2>
-            <p>
-              App xử lý hồ sơ <strong>ngay trên máy tính của bạn</strong>; trang web này không nhận hay lưu file hồ sơ.
-              Một số chức năng nâng cao là tùy chọn, mặc định tắt và chỉ hoạt động khi bạn tự cài đặt. Khi dùng với hồ sơ
-              thật, hãy tuân thủ quy định về bảo mật của đơn vị.
-            </p>
+            <Fold title="Lưu ý khi sử dụng">
+              <p>
+                App xử lý hồ sơ <strong>ngay trên máy tính của bạn</strong>; trang web này không nhận hay lưu file hồ sơ.
+                Một số chức năng nâng cao là tùy chọn, mặc định tắt và chỉ hoạt động khi bạn tự cài đặt. Khi dùng với hồ sơ
+                thật, hãy tuân thủ quy định về bảo mật của đơn vị.
+              </p>
+            </Fold>
           </article>
 
           <aside className="aside">
