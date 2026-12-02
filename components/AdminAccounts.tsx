@@ -32,8 +32,7 @@ function dayTime(v: string) {
   return d && !isNaN(d.getTime()) ? d.toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" }) : "";
 }
 
-type Filter = "cho" | "duyet" | "khac" | "tat-ca";
-type CtlTab = "may" | "nhat-ky";
+type Filter = "duyet" | "khac" | "tat-ca" | "may" | "nhat-ky";
 
 /** Mã GitHub (token) của người quản trị kho, chỉ lưu trên máy này; máy chủ hỏi GitHub để xác minh. */
 const GH_KEY = "ksv_gh";
@@ -53,7 +52,6 @@ function writeGh(v: string) {
   }
 }
 const FILTERS: { id: Filter; label: string; test: (a: Account) => boolean }[] = [
-  { id: "cho", label: "Chờ duyệt", test: (a) => a.status === PENDING },
   { id: "duyet", label: "Đã duyệt", test: (a) => a.status === OK },
   { id: "khac", label: "Từ chối, khóa", test: (a) => a.status === NO || a.status === LOCK },
   { id: "tat-ca", label: "Tất cả", test: () => true },
@@ -70,7 +68,7 @@ export function AdminAccounts() {
   const [list, setList] = useState<Account[] | null>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState("");
-  const [filter, setFilter] = useState<Filter>("cho");
+  const [filter, setFilter] = useState<Filter>("duyet");
   const [q, setQ] = useState("");
   const [log, setLog] = useState<LogRow[]>([]);
   const [max, setMax] = useState(2);
@@ -79,7 +77,6 @@ export function AdminAccounts() {
   const [ghInput, setGhInput] = useState("");
   const [ghErr, setGhErr] = useState("");
   const [ctl, setCtl] = useState(false);
-  const [ctlTab, setCtlTab] = useState<CtlTab>("may");
 
   useEffect(() => {
     setGh(readGh());
@@ -128,7 +125,7 @@ export function AdminAccounts() {
     if (status === NO && !confirm(`Từ chối tài khoản ${a.email}? Người này sẽ nhận email báo.`)) return;
     if (status === LOCK && !confirm(`Khóa tài khoản ${a.email}? Người này sẽ mất quyền ngay.`)) return;
     setBusy(a.email);
-    const r = await api("acc-set", { token: user.token, email: a.email, status });
+    const r = await api("acc-set", { token: user.token, gh, email: a.email, status });
     setBusy("");
     if (!r.ok) return setErr(r.error ?? "Không cập nhật được.");
     setList((l) => l?.map((x) => (x.email === a.email ? { ...x, status, approved: x.approved || (status === OK ? new Date().toISOString() : "") } : x)) ?? l);
@@ -162,12 +159,8 @@ export function AdminAccounts() {
   const stats = [
     { label: "Chờ duyệt", value: pending },
     { label: "Đã duyệt", value: approved.length },
-    ...(ghOk
-      ? [
-          { label: "Đã kích hoạt app", value: approved.filter((a) => a.devices?.length).length },
-          { label: "Máy đang dùng", value: machines.length },
-        ]
-      : []),
+    { label: "Đã kích hoạt app", value: approved.filter((a) => a.devices?.length).length },
+    { label: "Máy đang dùng", value: machines.length },
   ];
 
   const machinesView = (
@@ -217,8 +210,9 @@ export function AdminAccounts() {
           </ul>
         )
   );
-  const accountsView = (
-shown.length === 0 ? (
+  const pendingList = (list ?? []).filter((a) => a.status === PENDING);
+  const accountsView = (shown: Account[]) =>
+    shown.length === 0 ? (
         <p className="empty">Không có tài khoản nào.</p>
       ) : (
         <div className="acc-list">
@@ -283,8 +277,7 @@ shown.length === 0 ? (
             </div>
           ))}
         </div>
-      )
-  );
+      );
 
   return (
     <div className="panel">
@@ -301,38 +294,17 @@ shown.length === 0 ? (
         Duyệt hoặc từ chối thì người đăng ký nhận email báo ngay. Tài khoản đã duyệt dùng không hết hạn; khóa thì mất quyền
         ngay ở lần mở trang sau.
       </p>
-      {list && (
-        <dl className="acc-stats">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      <div className="acc-tools">
-        <div className="auth-tabs acc-filter" role="tablist">
-          {FILTERS.map((f) => (
-            <button key={f.id} type="button" role="tab" aria-selected={filter === f.id} onClick={() => setFilter(f.id)}>
-              {f.label} {list ? `(${list.filter(f.test).length})` : ""}
-            </button>
-          ))}
-        </div>
-        <input className="acc-search" placeholder="Tìm tên, email, đơn vị…" value={q} onChange={(e) => setQ(e.target.value)} />
-      </div>
       {err && <p className="alert alert-err">{err}</p>}
-      {!list ? <p className="muted">Đang tải…</p> : accountsView}
+      {!list ? <p className="muted">Đang tải…</p> : accountsView(pendingList)}
       <div className="acc-ctl">
         <button type="button" className="btn btn-outline btn-sm" aria-expanded={ctl} onClick={() => setCtl((v) => !v)}>
-          {ctl ? "Đóng kiểm soát máy" : "Kiểm soát máy"}
-          {ghOk && list ? ` (${machines.length})` : ""}
+          {ctl ? "Đóng quản lý đầy đủ" : "Quản lý đầy đủ (cần GitHub)"}
         </button>
         {ctl && !ghOk && (
           <div className="acc-ctl-body">
             <p className="muted">
-              Xem và gỡ máy đã kích hoạt, xem nhật ký: chỉ người quản trị kho GitHub của web. Dán mã GitHub (token) một lần,
-              máy này sẽ nhớ.
+              Tài khoản đã duyệt, từ chối, khóa; máy đã kích hoạt; nhật ký: chỉ người quản trị kho GitHub của web. Dán mã GitHub
+              (token) một lần, máy này sẽ nhớ.
             </p>
             <form
               className="acc-gh"
@@ -359,20 +331,34 @@ shown.length === 0 ? (
         )}
         {ctl && ghOk && list && (
           <div className="acc-ctl-body">
+            <dl className="acc-stats">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))}
+            </dl>
             <div className="acc-tools">
               <div className="auth-tabs acc-filter" role="tablist">
-                <button type="button" role="tab" aria-selected={ctlTab === "may"} onClick={() => setCtlTab("may")}>
+                {FILTERS.map((f) => (
+                  <button key={f.id} type="button" role="tab" aria-selected={filter === f.id} onClick={() => setFilter(f.id)}>
+                    {f.label} ({list.filter(f.test).length})
+                  </button>
+                ))}
+                <button type="button" role="tab" aria-selected={filter === "may"} onClick={() => setFilter("may")}>
                   Máy đã kích hoạt ({machines.length})
                 </button>
-                <button type="button" role="tab" aria-selected={ctlTab === "nhat-ky"} onClick={() => setCtlTab("nhat-ky")}>
+                <button type="button" role="tab" aria-selected={filter === "nhat-ky"} onClick={() => setFilter("nhat-ky")}>
                   Nhật ký
                 </button>
               </div>
+              <input className="acc-search" placeholder="Tìm tên, email, đơn vị…" value={q} onChange={(e) => setQ(e.target.value)} />
               <button type="button" className="link-btn" onClick={forgetGh}>
                 Quên mã GitHub trên máy này
               </button>
             </div>
-            {ctlTab === "may" ? machinesView : logView}
+            {filter === "may" ? machinesView : filter === "nhat-ky" ? logView : accountsView(shown)}
           </div>
         )}
       </div>

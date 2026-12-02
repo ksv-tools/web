@@ -288,10 +288,10 @@ export const EN: Record<string, string> = {
   "Đã kích hoạt app": "Activated an app",
   "Máy đang dùng": "Computers in use",
   "Nhật ký": "Activity log",
-  "Kiểm soát máy": "Device control",
-  "Đóng kiểm soát máy": "Close device control",
-  "Xem và gỡ máy đã kích hoạt, xem nhật ký: chỉ người quản trị kho GitHub của web. Dán mã GitHub (token) một lần, máy này sẽ nhớ.":
-    "Viewing and removing activated computers and the activity log is limited to the website's GitHub repository admins. Paste a GitHub token once; this computer will remember it.",
+  "Quản lý đầy đủ (cần GitHub)": "Full management (GitHub required)",
+  "Đóng quản lý đầy đủ": "Close full management",
+  "Tài khoản đã duyệt, từ chối, khóa; máy đã kích hoạt; nhật ký: chỉ người quản trị kho GitHub của web. Dán mã GitHub (token) một lần, máy này sẽ nhớ.":
+    "Approved, rejected and locked accounts, activated computers and the activity log are limited to the website's GitHub repository admins. Paste a GitHub token once; this computer will remember it.",
   "Xác minh": "Verify",
   "Đang xác minh…": "Verifying…",
   "Quên mã GitHub trên máy này": "Forget the GitHub token on this computer",

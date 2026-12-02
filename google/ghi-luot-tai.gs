@@ -19,8 +19,9 @@
  * Duyệt tài khoản: ở trang "Tài khoản", sửa cột "Trạng thái" thành  Đã duyệt / Từ chối / Khóa,
  * rồi bấm menu KSV Tools → "Gửi email báo kết quả duyệt". Tài khoản của chính chủ Sheet được duyệt sẵn.
  *
- * Xem / gỡ máy đã kích hoạt và Nhật ký: ngoài vé quản trị còn cần mã GitHub (token) của người có quyền quản trị kho
- * GH_REPO — web gửi kèm ở trường `gh`, máy chủ hỏi GitHub để xác minh (kết quả nhớ 6 giờ). Duyệt tài khoản không cần mã này.
+ * Trang Quản trị trên web: chỉ với vé quản trị thì thấy và duyệt / từ chối được tài khoản CHỜ DUYỆT. Mọi thứ khác (tài khoản
+ * đã duyệt, từ chối, khóa; khóa / mở khóa; máy đã kích hoạt, gỡ máy; Nhật ký) cần thêm mã GitHub (token) của người có quyền
+ * quản trị kho GH_REPO — web gửi kèm ở trường `gh`, máy chủ hỏi GitHub để xác minh (kết quả nhớ 6 giờ).
  *
  * Không ghi địa chỉ email của người quản trị vào mã: đặt ở Cài đặt dự án → Thuộc tính tập lệnh,
  * thuộc tính OWNER_EMAIL = email Google của người quản trị.
@@ -262,6 +263,7 @@ function listAccounts_(b) {
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
     if (!r[C.email - 1]) continue;
+    if (!gh && String(r[C.status - 1] || ST_PENDING) !== ST_PENDING) continue; // chưa xác minh GitHub: chỉ tài khoản chờ duyệt
     list.push({
       email: String(r[C.email - 1]), name: String(r[C.name - 1]), unit: String(r[C.unit - 1]), role: String(r[C.role - 1]),
       phone: String(r[C.phone - 1]), via: String(r[C.via - 1]), status: String(r[C.status - 1] || ST_PENDING),
@@ -288,6 +290,8 @@ function setAccount_(b) {
     const acc = findAccount_(b.email);
     if (!acc) return { ok: false, error: 'Không tìm thấy tài khoản.' };
     if (isOwner_(acc.email)) return { ok: false, error: 'Không đổi trạng thái tài khoản quản trị.' };
+    const fromPending = String(acc.status || ST_PENDING) === ST_PENDING && (status === ST_OK || status === ST_NO);
+    if (!fromPending && !ghAdmin_(b.gh)) return { ok: false, error: 'Cần xác minh quản trị GitHub.' };
     const patch = { status: status };
     if (status === ST_OK && !acc.approved) patch.approved = new Date();
     if (b.note != null) patch.note = clean_(b.note, 300);
