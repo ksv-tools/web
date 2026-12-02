@@ -34,23 +34,9 @@ function dayTime(v: string) {
 
 type Filter = "duyet" | "khac" | "tat-ca" | "may" | "nhat-ky";
 
-/** Mã GitHub (token) của người quản trị kho, chỉ lưu trên máy này; máy chủ hỏi GitHub để xác minh. */
-const GH_KEY = "ksv_gh";
-function readGh() {
-  try {
-    return localStorage.getItem(GH_KEY) ?? "";
-  } catch {
-    return "";
-  }
-}
-function writeGh(v: string) {
-  try {
-    if (v) localStorage.setItem(GH_KEY, v);
-    else localStorage.removeItem(GH_KEY);
-  } catch {
-    /* bỏ qua */
-  }
-}
+/** Mã GitHub (token) của người quản trị kho: chỉ giữ trong bộ nhớ trang, không lưu.
+ *  Mỗi lần mở "Quản lý đầy đủ" (hoặc tải lại trang) phải dán lại. Máy chủ hỏi GitHub để xác minh. */
+const OLD_GH_KEY = "ksv_gh"; // bản cũ từng lưu ở localStorage: xóa đi
 const FILTERS: { id: Filter; label: string; test: (a: Account) => boolean }[] = [
   { id: "duyet", label: "Đã duyệt", test: (a) => a.status === OK },
   { id: "khac", label: "Từ chối, khóa", test: (a) => a.status === NO || a.status === LOCK },
@@ -79,7 +65,11 @@ export function AdminAccounts() {
   const [ctl, setCtl] = useState(false);
 
   useEffect(() => {
-    setGh(readGh());
+    try {
+      localStorage.removeItem(OLD_GH_KEY);
+    } catch {
+      /* bỏ qua */
+    }
   }, []);
 
   const load = useCallback(async () => {
@@ -90,7 +80,6 @@ export function AdminAccounts() {
     setGhOk(r.gh === true);
     if (gh && r.gh !== true) {
       setGhErr(String(r.ghError || "Mã GitHub không đúng hoặc không có quyền quản trị kho."));
-      writeGh("");
       setGh("");
     }
     const accs = (r.accounts as Account[]) ?? [];
@@ -110,14 +99,14 @@ export function AdminAccounts() {
     const v = ghInput.trim();
     if (!v) return;
     setGhErr("");
-    writeGh(v);
     setGh(v);
     setGhInput("");
   };
-  const forgetGh = () => {
-    writeGh("");
+  /** Đóng mục quản lý đầy đủ = quên mã; mở lại phải dán mã. */
+  const closeCtl = () => {
     setGh("");
     setGhOk(false);
+    setGhErr("");
     setCtl(false);
   };
 
@@ -297,14 +286,14 @@ export function AdminAccounts() {
       {err && <p className="alert alert-err">{err}</p>}
       {!list ? <p className="muted">Đang tải…</p> : accountsView(pendingList)}
       <div className="acc-ctl">
-        <button type="button" className="btn btn-outline btn-sm" aria-expanded={ctl} onClick={() => setCtl((v) => !v)}>
+        <button type="button" className="btn btn-outline btn-sm" aria-expanded={ctl} onClick={() => (ctl ? closeCtl() : setCtl(true))}>
           {ctl ? "Đóng quản lý đầy đủ" : "Quản lý đầy đủ (cần GitHub)"}
         </button>
         {ctl && !ghOk && (
           <div className="acc-ctl-body">
             <p className="muted">
               Tài khoản đã duyệt, từ chối, khóa; máy đã kích hoạt; nhật ký: chỉ người quản trị kho GitHub của web. Dán mã GitHub
-              (token) một lần, máy này sẽ nhớ.
+              (token) mỗi lần vào; trang không lưu mã, đóng mục này hoặc tải lại trang là phải dán lại.
             </p>
             <form
               className="acc-gh"
@@ -354,9 +343,6 @@ export function AdminAccounts() {
                 </button>
               </div>
               <input className="acc-search" placeholder="Tìm tên, email, đơn vị…" value={q} onChange={(e) => setQ(e.target.value)} />
-              <button type="button" className="link-btn" onClick={forgetGh}>
-                Quên mã GitHub trên máy này
-              </button>
             </div>
             {filter === "may" ? machinesView : filter === "nhat-ky" ? logView : accountsView(shown)}
           </div>

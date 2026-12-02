@@ -290,11 +290,10 @@ export const EN: Record<string, string> = {
   "Nhật ký": "Activity log",
   "Quản lý đầy đủ (cần GitHub)": "Full management (GitHub required)",
   "Đóng quản lý đầy đủ": "Close full management",
-  "Tài khoản đã duyệt, từ chối, khóa; máy đã kích hoạt; nhật ký: chỉ người quản trị kho GitHub của web. Dán mã GitHub (token) một lần, máy này sẽ nhớ.":
-    "Approved, rejected and locked accounts, activated computers and the activity log are limited to the website's GitHub repository admins. Paste a GitHub token once; this computer will remember it.",
+  "Tài khoản đã duyệt, từ chối, khóa; máy đã kích hoạt; nhật ký: chỉ người quản trị kho GitHub của web. Dán mã GitHub (token) mỗi lần vào; trang không lưu mã, đóng mục này hoặc tải lại trang là phải dán lại.":
+    "Approved, rejected and locked accounts, activated computers and the activity log are limited to the website's GitHub repository admins. Paste a GitHub token each time; it is not saved, so closing this section or reloading the page asks for it again.",
   "Xác minh": "Verify",
   "Đang xác minh…": "Verifying…",
-  "Quên mã GitHub trên máy này": "Forget the GitHub token on this computer",
   "Mã GitHub không đúng hoặc không có quyền quản trị kho.": "Invalid GitHub token, or it has no admin rights on the repository.",
   "Cần xác minh quản trị GitHub.": "GitHub admin verification required.",
   "Chưa có máy nào kích hoạt.": "No activated computers yet.",

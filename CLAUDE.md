@@ -33,7 +33,8 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
   7 ngày. `ksv_license.py` giống nhau ở 3 app (mã nguồn trên máy chính). Sheet "Thiết bị", "Nhật ký"; theo dõi ở `/quan-tri`.
   Ở `/quan-tri`, ngoài chỉ có **tài khoản chờ duyệt** (duyệt/từ chối). Mọi thứ khác (đã duyệt, từ chối, khóa, khóa/mở khóa,
   máy đã kích hoạt, gỡ máy, Nhật ký) nằm trong nút **"Quản lý đầy đủ (cần GitHub)"** — máy chủ chặn, cần thêm **mã GitHub (token classic, không tích
-  quyền, không hết hạn)** của người quản trị kho `ksv-tools/web`: web lưu localStorage `ksv_gh`, gửi trường `gh`; Apps Script
+  quyền, không hết hạn)** của người quản trị kho `ksv-tools/web`: web **không lưu** mã (người dùng muốn dán mỗi lần vào;
+  đóng mục hoặc tải lại trang là quên), gửi trường `gh`; Apps Script
   `ghAdmin_` hỏi `api.github.com/repos/ksv-tools/web` (`permissions.admin`), nhớ 6 giờ. Duyệt/từ chối tài khoản chờ duyệt không cần mã này.
 - Văn bản nội bộ (danh sách `data/van-ban-noi-bo.json`): file **không** để trong `public/`, lưu base64 trong Sheet
   "Văn bản nội bộ" (45.000 ký tự/ô), tải lên qua `/quan-tri`; bản trên máy ở `danh-sach-van-ban/van-ban-noi-bo/` (gitignore).
