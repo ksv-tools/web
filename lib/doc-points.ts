@@ -313,6 +313,10 @@ export const POINTS: Record<string, string[]> = {
     "Giám định, định giá chậm; rửa tiền; làm giả con dấu, tài liệu",
     "Phần dân sự: chi phí, thời hạn giám định",
   ],
+  "cv-2667-2025-vkstc": [
+    "Tổ chức sử dụng trái phép chất ma túy bị bắt quả tang, còn lượng ma túy mua để dùng chưa dùng hết",
+    "Lượng còn lại đủ định lượng Điều 249: chỉ truy cứu một tội theo Điều 255, không thêm tội tàng trữ",
+  ],
   "cv-4962-2023-vkstc": [
     "Tình tiết “người phạm tội là người có thành tích xuất sắc”",
     "Thời hạn coi là chưa bị xử phạt vi phạm hành chính",

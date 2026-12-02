@@ -5,6 +5,7 @@
 
 /** Người ký, theo id văn bản. */
 export const SIGNERS: Record<string, string[]> = {
+  "cv-2667-2025-vkstc": ["Phùng Đức Tiến"],
   "cv-01-2026-tandtc": ["Nguyễn Văn Tiến"],
   "cv-02-2021-tandtc": ["Nguyễn Trí Tuệ"],
   "cv-163-2024-tandtc": ["Nguyễn Văn Tiến"],
@@ -84,7 +85,7 @@ export const RELATED_CLUSTERS: { topic: string; ids: string[] }[] = [
   { topic: "Tội phạm ma túy", ids: ["luat-pcmt-hop-nhat", "nd-19-2018-ma-tuy", "cv-89-2020-tandtc", "cv-02-2021-tandtc"] },
   { topic: "Giám định tư pháp trong tố tụng hình sự", ids: ["ttlt-01-2025-giam-dinh", "ttlt-02-2026-giam-dinh", "ttlt-13-2026-thong-ke-giam-dinh", "ttlt-01-2017-giam-dinh-tham-nhung"] },
   { topic: "Quy chế, biểu mẫu công tố và kiểm sát điều tra", ids: ["qd-06-vkstc-quy-che", "tt-03-2026-vkstc-bieu-mau", "tt-02-2025-vkstc", "ttlt-01-2026-cqdt-vks"] },
-  { topic: "Giải đáp vướng mắc, thỉnh thị", ids: ["qd-69-2026-vkstc-thinh-thi", "cv-1179-2024-vkstc", "cv-4962-2023-vkstc", "cv-2160-2023-vkstc", "cv-5442-2020-vkstc", "cv-5887-2019-vkstc", "cv-5024-2018-vkstc"] },
+  { topic: "Giải đáp vướng mắc, thỉnh thị", ids: ["qd-69-2026-vkstc-thinh-thi", "cv-1179-2024-vkstc", "cv-2667-2025-vkstc", "cv-4962-2023-vkstc", "cv-2160-2023-vkstc", "cv-5442-2020-vkstc", "cv-5887-2019-vkstc", "cv-5024-2018-vkstc"] },
   { topic: "Tạm giữ, tạm giam, cấm đi khỏi nơi cư trú", ids: ["luat-thtg-tg-2025", "nd-213-2026-tam-giu", "tt-57-2026-bca", "ttlt-05-2026-tam-giu", "ttlt-13-2026-so-hoa-tam-giu", "cv-2189-2026-vkstc", "cv-5024-2018-vkstc"] },
   { topic: "Thi hành án hình sự", ids: ["luat-thahs-2025", "nd-170-2026-thahs", "ttlt-12-2026-so-hoa-thahs", "ttlt-10-2026-khieu-nai-tha", "ttlt-09-2026-tu-hinh", "ttlt-07-2026-chuyen-doi-hinh-phat", "ttlt-03-2026-trich-xuat", "ttlt-04-2025-phoi-hop"] },
   { topic: "Tha tù trước thời hạn có điều kiện", ids: ["nq-01-2018-hdtp", "ttlt-08-2026-tha-tu"] },
