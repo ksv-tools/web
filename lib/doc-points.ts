@@ -68,6 +68,12 @@ export const POINTS: Record<string, string[]> = {
     "Thăm gặp, tiếp xúc lãnh sự; trích xuất; người bị kết án tử hình",
     "Kiểm sát việc tạm giữ, tạm giam; khiếu nại, tố cáo",
   ],
+  "nq-60-2026-qh16": [
+    "BLTTHS 2026 có hiệu lực 01/3/2027; vụ việc, vụ án chưa kết thúc đến ngày đó áp dụng BLTTHS 2026",
+    "Văn bản tố tụng, chứng cứ lập trước 01/3/2027 vẫn có giá trị; thời hạn tố tụng tính tiếp theo luật mới",
+    "Bị can, bị cáo tạm giam tội ít nghiêm trọng mà luật mới không cho tạm giam: hủy bỏ hoặc đổi biện pháp ngăn chặn",
+    "Từ 03/12/2026: xử lý sớm vật chứng, tài sản theo BLTTHS 2026; tố tụng điện tử toàn quốc trước 31/12/2028",
+  ],
   "nq-41-2017-qh14": [
     "Hiệu lực thi hành Bộ luật Hình sự 2015 (sửa đổi 2017)",
     "Áp dụng các quy định có lợi cho người phạm tội",

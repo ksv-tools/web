@@ -5,6 +5,7 @@
 
 /** Người ký, theo id văn bản. */
 export const SIGNERS: Record<string, string[]> = {
+  "nq-60-2026-qh16": ["Trần Thanh Mẫn"],
   "cv-2667-2025-vkstc": ["Phùng Đức Tiến"],
   "cv-01-2026-tandtc": ["Nguyễn Văn Tiến"],
   "cv-02-2021-tandtc": ["Nguyễn Trí Tuệ"],
@@ -98,5 +99,5 @@ export const RELATED_CLUSTERS: { topic: string; ids: string[] }[] = [
   { topic: "Giao thông đường bộ", ids: ["luat-ttatgtdb-hop-nhat", "nd-151-2024-giao-thong", "kl-ln-ninh-binh-q4-2025"] },
   { topic: "Liên ngành Ninh Bình", ids: ["kl-ln-ninh-binh-q4-2025", "kl-ln-ninh-binh-q3-2026", "tb-01-2026-ln-ninh-binh", "tb-149-2025-rkn-ninh-binh"] },
   { topic: "Phiên tòa hình sự", ids: ["hd-21-2026-vkstc-trinh-chieu", "ttlt-05-2025-vang-mat", "ttlt-03-2025-tham-quyen"] },
-  { topic: "Tố tụng hình sự", ids: ["bltths-hop-nhat", "ttlt-04-2026-chi-tiet-bltths", "ttlt-02-2017-tra-ho-so", "ttlt-03-2018-ghi-am"] },
+  { topic: "Tố tụng hình sự", ids: ["bltths-hop-nhat", "nq-60-2026-qh16", "ttlt-04-2026-chi-tiet-bltths", "ttlt-02-2017-tra-ho-so", "ttlt-03-2018-ghi-am"] },
 ];
