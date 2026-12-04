@@ -8,6 +8,7 @@ const ITEMS: NavItem[] = [
   { href: "/", label: "Trang chủ" },
   { href: "/cong-cu", label: "Công cụ" },
   { href: "/van-ban", label: "Văn bản" },
+  { href: "/bieu-mau", label: "Kho Biểu Mẫu" },
   { href: "/casewriter", label: "CaseWriter" },
   { href: "/huong-dan", label: "Hướng dẫn" },
   { href: "/gioi-thieu", label: "Giới thiệu" },

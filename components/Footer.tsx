@@ -35,6 +35,9 @@ export function Footer() {
               <Link href="/van-ban">Văn bản hướng dẫn</Link>
             </li>
             <li>
+              <Link href="/bieu-mau">Kho Biểu Mẫu Hình sự</Link>
+            </li>
+            <li>
               <Link href="/de-xuat">Đề xuất tài liệu</Link>
             </li>
             <li>
