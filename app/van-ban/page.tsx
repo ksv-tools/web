@@ -6,7 +6,7 @@ import { PageHead } from "@/components/PageHead";
 export const metadata: Metadata = {
   title: "Văn bản hướng dẫn",
   description:
-    "Văn bản pháp luật và hướng dẫn nghiệp vụ theo lĩnh vực: hình sự, dân sự, thi hành án, khiếu nại tố cáo, văn bản Đảng.",
+    "Văn bản pháp luật và hướng dẫn nghiệp vụ theo lĩnh vực: hình sự, dân sự, thi hành án, khiếu nại tố cáo, văn bản khác.",
 };
 
 export default function DocsPage() {

@@ -11,10 +11,10 @@
 import { RELATED_CLUSTERS, SIGNERS } from "./doc-extra";
 import { POINTS } from "./doc-points";
 import INTERNAL_IDS from "../data/van-ban-noi-bo.json";
-import { HINH_SU, THA_HINH_SU } from "./documents-hinh-su";
+import { HINH_SU, THA_HINH_SU, VB_KHAC } from "./documents-hinh-su";
 
 /** Sáu lĩnh vực của mục Văn bản. `ready: false` thì hiện "Đang xây dựng". */
-export type FieldId = "hinh-su" | "dan-su" | "tha-hinh-su" | "tha-dan-su" | "khieu-nai" | "dang";
+export type FieldId = "hinh-su" | "dan-su" | "tha-hinh-su" | "tha-dan-su" | "khieu-nai" | "khac";
 
 export const FIELDS: { id: FieldId; name: string; ready: boolean }[] = [
   { id: "hinh-su", name: "Hình sự", ready: true },
@@ -22,7 +22,7 @@ export const FIELDS: { id: FieldId; name: string; ready: boolean }[] = [
   { id: "tha-hinh-su", name: "Thi hành án hình sự", ready: true },
   { id: "tha-dan-su", name: "Thi hành án dân sự", ready: false },
   { id: "khieu-nai", name: "Khiếu nại, tố cáo", ready: false },
-  { id: "dang", name: "Văn bản Đảng", ready: false },
+  { id: "khac", name: "Văn bản khác", ready: true },
 ];
 
 /** Nhóm văn bản trong một lĩnh vực. */
@@ -133,7 +133,7 @@ export type LegalDoc = {
  * Danh sách đang được người quản trị duyệt (bản để duyệt: danh-sach-van-ban/*.xlsx).
  * Chỉ thêm vào đây những văn bản đã duyệt "Đăng".
  */
-export const DOCUMENTS: LegalDoc[] = [...HINH_SU, ...THA_HINH_SU].map((d) => {
+export const DOCUMENTS: LegalDoc[] = [...HINH_SU, ...THA_HINH_SU, ...VB_KHAC].map((d) => {
   const related = [...new Set(RELATED_CLUSTERS.filter((c) => c.ids.includes(d.id)).flatMap((c) => c.ids))].filter((x) => x !== d.id);
   return {
     ...d,

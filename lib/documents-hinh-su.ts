@@ -36,6 +36,22 @@ const FILES: Record<string, string> = {
   "luat-ttatgtdb-hop-nhat": "Cổng Thông tin điện tử Chính phủ",
   "luat-xlvphc-hop-nhat": "Cổng Thông tin điện tử Chính phủ",
   "nq-41-2017-qh14": "Công báo điện tử (congbao.chinhphu.vn)",
+  "nd-28-2026-ma-tuy": "Bản chụp từ Cổng thông tin điện tử Chính phủ do người quản trị cung cấp (đã nén)",
+  "nd-282-2025-xlvphc-an-ninh": "Bản chụp từ Cổng thông tin điện tử Chính phủ do người quản trị cung cấp (đã nén)",
+  "nd-355-2025-tp-nctn": "Bản chụp từ Cổng thông tin điện tử Chính phủ do người quản trị cung cấp (đã nén)",
+  "nd-333-2025-chuyen-huong": "Bản chụp từ Cổng thông tin điện tử Chính phủ do người quản trị cung cấp (đã nén)",
+  "ttlt-12-2025-tp-nctn": "Bản chụp văn bản gốc do người quản trị cung cấp",
+  "qd-457-2025-vkstc-quy-che": "Bản chụp văn bản gốc do người quản trị cung cấp (đã nén)",
+  "cv-3933-2025-vkstc": "Dựng lại toàn văn từ bản đăng trên Scribd (chưa có bản chụp gốc)",
+  "ct-ln-ninh-binh-2026": "Bản gốc do người quản trị cung cấp",
+  "kl-ln-ninh-binh-q2-2026": "Bản gốc do người quản trị cung cấp",
+  "bb-ln-ninh-binh-06-02-2026": "Bản gốc do người quản trị cung cấp",
+  "tb-26-2026-vkstc-hang-gia-thuoc": "Bản gốc do người quản trị cung cấp (đã che họ tên)",
+  "tb-60-2026-vkstc-huy-hoai": "Bản gốc do người quản trị cung cấp (đã che họ tên)",
+  "tb-01-2025-vpt1-tien-tam-giu": "Bản gốc do người quản trị cung cấp (đã che họ tên)",
+  "tb-2699-2026-p2-cao-trang": "Bản gốc do người quản trị cung cấp (đã che họ tên)",
+  "tb-512-2026-p2-gay-roi": "Bản gốc do người quản trị cung cấp (đã che họ tên)",
+  "tb-116-2025-p3-hoa-don": "Bản gốc do người quản trị cung cấp (đã che họ tên)",
   "blhs-2026-36-qh16": "Bản chụp văn bản gốc có chữ ký, đóng dấu do người quản trị cung cấp",
   "bltths-2026-50-qh16": "Bản trình Chủ tịch Quốc hội ký chứng thực do người quản trị cung cấp (dựng lại bản web)",
   "nq-54-2026-qh16": "Bản trình Chủ tịch Quốc hội ký chứng thực do người quản trị cung cấp (dựng lại bản web)",
@@ -378,6 +394,11 @@ const ROWS: Row[] = [
     "14/HDLN-BCA-VKSNDTC",
     "Phối hợp tiếp nhận, giải quyết tố giác, tin báo về tội phạm sử dụng mạng máy tính, mạng viễn thông, phương tiện điện tử chiếm đoạt tài sản",
     "2022-07-20", "lien-nganh", "huong-dan", "con", "", "BCA, VKSNDTC"],
+  ["nd-28-2026-ma-tuy", "thong-tu", "Nghị định quy định các danh mục chất ma túy và tiền chất (2026)", "28/2026/NĐ-CP", "Danh mục I–IV chất ma túy và tiền chất, phân công quản lý nhà nước", "2026-01-19", "chinh-phu", "nghi-dinh", "con", "Hiệu lực 19/01/2026; thay Nghị định 57/2022/NĐ-CP và 90/2024/NĐ-CP."],
+  ["cv-3933-2025-vkstc", "huong-dan", "Công văn VKSNDTC (Vụ 4) hướng dẫn nghiệp vụ áp dụng Điều 256a BLHS – tội sử dụng trái phép chất ma túy (8/2025)", "3933/VKSTC-V4", "Hướng dẫn nghiệp vụ áp dụng Điều 256a Bộ luật Hình sự (Tội sử dụng trái phép chất ma túy)", "2025-08", "vksndtc", "giai-dap", "con", "Số văn bản theo dấu công văn; bản đăng dựng lại từ nguồn Scribd, chưa có bản chụp gốc.", "Vụ Công tố và kiểm sát điều tra án ma túy (Vụ 4) – VKSNDTC"],
+  ["nd-333-2025-chuyen-huong", "thong-tu", "Nghị định về xử lý chuyển hướng, giám sát điện tử, tái hòa nhập cộng đồng đối với người chưa thành niên phạm tội (2025)", "333/2025/NĐ-CP", "Quy định chi tiết một số biện pháp xử lý chuyển hướng tại cộng đồng; trách nhiệm, trình tự, thủ tục; giám sát điện tử và tái hòa nhập cộng đồng", "2025-12-18", "chinh-phu", "nghi-dinh", "con", "Hiệu lực 01/01/2026; Chương IV (Điều 14–18) có hiệu lực từ 01/01/2028."],
+  ["ttlt-12-2025-tp-nctn", "thong-tu", "TTLT hướng dẫn phối hợp thực hiện Luật Tư pháp người chưa thành niên (2025)", "12/2025/TTLT-VKSNDTC-TANDTC-BCA-BQP", "Quy định chi tiết việc phối hợp giữa các cơ quan có thẩm quyền trong thực hiện một số điều của Luật Tư pháp người chưa thành niên", "2025-12-18", "lien-nganh", "ttlt", "con", "Hiệu lực 01/01/2026.", "VKSNDTC, TANDTC, BCA, BQP"],
+  ["qd-457-2025-vkstc-quy-che", "khac", "Quy chế phối hợp giữa VKS cấp trên và VKS cấp dưới khi VKS cấp trên thực hành quyền công tố vụ án hình sự (2025)", "457/QĐ-VKSTC", "Quy chế phối hợp giữa Viện kiểm sát cấp trên và cấp dưới trong giải quyết vụ án hình sự do Viện kiểm sát cấp trên thực hành quyền công tố, kiểm sát khởi tố, điều tra, truy tố, phân công cấp dưới thực hành quyền công tố, kiểm sát xét xử sơ thẩm", "2025-12-05", "vksndtc", "quy-che", "con", "Có hiệu lực từ ngày ký; thay Quy chế ban hành kèm Quyết định 314/QĐ-VKSTC năm 2018."],
   // ---------------- Liên ngành làm án tỉnh Ninh Bình ----------------
   ["kl-ln-ninh-binh-q3-2026", "dia-phuong", "Kết luận liên ngành quý III/2026: nguồn tin, thỉnh thị, không khởi tố, tạm đình chỉ; giải đáp dao sát thương cao, phạm nhân phạm tội mới, người chưa thành niên, gây rối – cố ý gây thương tích",
     "2380/VKS-TB", "Thông báo kết luận Hội nghị phối hợp liên ngành quý III năm 2026", "2026-10-26", "dia-phuong", "huong-dan", "con", "",
@@ -388,6 +409,15 @@ const ROWS: Row[] = [
   ["kl-ln-ninh-binh-q4-2025", "dia-phuong", "Kết luận liên ngành quý IV/2025: giải đáp vướng mắc làm giả giấy tờ, đánh bạc qua mạng, lô đề, chiếm đoạt nhiều lần, tiêu thụ tài sản, tai nạn giao thông, tạm giam, vật chứng, thi hành án hình sự",
     "492/TB-VKS", "Thông báo kết luận Hội nghị phối hợp liên ngành quý IV năm 2025 (giải đáp khó khăn, vướng mắc)", "2025-12-15", "dia-phuong", "giai-dap",
     "con", "Họ tên người trong các tình huống đã được viết tắt khi đăng.", "Liên ngành Công an – VKSND – TAND tỉnh Ninh Bình"],
+  ["ct-ln-ninh-binh-2026", "dia-phuong", "Chương trình phối hợp liên ngành đấu tranh phòng, chống tội phạm năm 2026 (Ninh Bình)", "", "Chương trình phối hợp đấu tranh phòng, chống tội phạm năm 2026 của Liên ngành Công an – VKSND – TAND tỉnh Ninh Bình", "2026", "dia-phuong", "huong-dan", "con", "", "Liên ngành Công an – VKSND – TAND tỉnh Ninh Bình"],
+  ["kl-ln-ninh-binh-q2-2026", "dia-phuong", "Kết luận liên ngành quý II/2026: Công văn 250/TANDTC-PC, hình phạt và án treo với người chưa thành niên, hình phạt bổ sung, xử lý chuyển hướng", "1205/VKS-TB", "Thông báo kết luận Hội nghị phối hợp liên ngành quý II năm 2026", "2026-06-10", "dia-phuong", "huong-dan", "con", "", "Liên ngành Công an – VKSND – TAND tỉnh Ninh Bình"],
+  ["bb-ln-ninh-binh-06-02-2026", "dia-phuong", "Biên bản họp liên ngành 06/02/2026: chủ trương xử lý hành vi sử dụng dao có tính sát thương cao", "", "Biên bản họp liên ngành về chủ trương xử lý hành vi sử dụng dao có tính sát thương cao và hai vụ án cụ thể của khu vực 10", "2026-02-06", "dia-phuong", "huong-dan", "con", "", "Liên ngành Công an – VKSND – TAND tỉnh Ninh Bình"],
+  ["tb-26-2026-vkstc-hang-gia-thuoc", "quy-che", "Rút kinh nghiệm: buôn bán hàng giả là thuốc chữa bệnh – Điều 194 BLHS không có mức giá trị tối thiểu (VKSNDTC)", "26/TB-VKSTC", "Thông báo rút kinh nghiệm về công tác công tố và kiểm sát điều tra vụ án hình sự (Vụ 3)", "2026-02-05", "vksndtc", "huong-dan", "con", "Họ tên bị can đã được viết tắt khi đăng.", "Vụ 3 – VKSNDTC"],
+  ["tb-60-2026-vkstc-huy-hoai", "quy-che", "Rút kinh nghiệm: hủy hoại tài sản giá trị nhỏ từ tranh chấp lối đi – tính chất nguy hiểm không đáng kể (VKSNDTC)", "60/TB-VKSTC", "Thông báo rút kinh nghiệm vụ án phạm tội “Hủy hoại tài sản” (kháng nghị giám đốc thẩm)", "2026-03-23", "vksndtc", "huong-dan", "con", "Họ tên người trong vụ án đã được viết tắt khi đăng.", "Vụ 7 – VKSNDTC"],
+  ["tb-01-2025-vpt1-tien-tam-giu", "quy-che", "Rút kinh nghiệm: xử lý số tiền tạm giữ để giải quyết bồi thường dân sự trong vụ án hình sự (VKS phúc thẩm tại Hà Nội)", "01/TB-VPT1", "Thông báo rút kinh nghiệm về việc xử lý số tiền tạm giữ để giải quyết bồi thường dân sự trong vụ án hình sự", "2025-11-18", "vksndtc", "huong-dan", "con", "Họ tên người trong vụ án đã được viết tắt khi đăng.", "Viện phúc thẩm 1 – VKSNDTC"],
+  ["tb-2699-2026-p2-cao-trang", "quy-che", "Rút kinh nghiệm: chất lượng cáo trạng, chứng cứ điện tử, thao tác trên nền tảng Quản lý án hình sự (VKSND tỉnh Ninh Bình)", "2699/VKS-P2", "Thông báo rút kinh nghiệm qua theo dõi thực hành quyền công tố, kiểm sát điều tra của VKSND khu vực 6", "2026-11-30", "dia-phuong", "huong-dan", "con", "Họ tên người trong vụ án đã được viết tắt khi đăng.", "Phòng 2 – VKSND tỉnh Ninh Bình"],
+  ["tb-512-2026-p2-gay-roi", "quy-che", "Rút kinh nghiệm: bỏ lọt hành vi, đối tượng trong vụ án gây rối trật tự công cộng (VKSND tỉnh Ninh Bình)", "512/VKS-TB-P2", "Thông báo rút kinh nghiệm: chưa khởi tố hết đối tượng có hành vi phạm tội gây rối trật tự công cộng", "2026-03-27", "dia-phuong", "huong-dan", "con", "Họ tên người trong vụ án đã được viết tắt khi đăng.", "Phòng 2 – VKSND tỉnh Ninh Bình"],
+  ["tb-116-2025-p3-hoa-don", "quy-che", "Rút kinh nghiệm: cáo trạng tội mua bán trái phép hóa đơn – vật chứng, tình tiết giảm nhẹ, hình phạt bổ sung (VKSND tỉnh Ninh Bình)", "116/TB-VKS", "Thông báo rút kinh nghiệm về nội dung cáo trạng vụ án mua bán trái phép hóa đơn, trốn thuế", "2025-10-17", "dia-phuong", "huong-dan", "con", "Họ tên người trong vụ án đã được viết tắt khi đăng.", "Phòng 3 – VKSND tỉnh Ninh Bình"],
   ["tb-149-2025-rkn-ninh-binh", "quy-che", "Rút kinh nghiệm kiểm sát bản án sơ thẩm: đề nghị áp dụng Điều 38, 58, 47, 48 BLHS và Điều 106 BLTTHS (xử lý vật chứng)",
     "149/TB-P7-VKS", "Thông báo rút kinh nghiệm qua công tác kiểm sát bản án hình sự sơ thẩm", "2025-03-04", "dia-phuong", "huong-dan", "con",
     "Tên bị cáo đã được viết tắt khi đăng.", "Phòng 7 – VKSND tỉnh Ninh Bình"],
@@ -474,6 +504,7 @@ const ROWS_THA: Row[] = [
     "Luật Thi hành tạm giữ, tạm giam và cấm đi khỏi nơi cư trú", "2025-12-10", "quoc-hoi", "luat", "con",
     "Hiệu lực 01/7/2026; thay Luật Thi hành tạm giữ, tạm giam 2015."],
   // ---------------- Nghị định, thông tư, thông tư liên tịch ----------------
+  ["nd-355-2025-tp-nctn", "thong-tu", "Nghị định hướng dẫn Luật Tư pháp người chưa thành niên: trường giáo dưỡng, thi hành án phạt tù tại trại giam, chuẩn bị tái hòa nhập (2025)", "355/2025/NĐ-CP", "Quy định chi tiết một số điều của Luật Tư pháp người chưa thành niên về biện pháp giáo dục tại trường giáo dưỡng, thi hành án phạt tù tại trại giam và chuẩn bị tái hòa nhập cộng đồng", "2025-12-31", "chinh-phu", "nghi-dinh", "con", "Hiệu lực 01/01/2026; Điều 24 có hiệu lực từ 01/01/2028."],
   ["nd-170-2026-thahs", "thong-tu", "Nghị định hướng dẫn Luật Thi hành án hình sự (2026)", "170/2026/NĐ-CP",
     "Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thi hành án hình sự", "2026-05-15", "chinh-phu", "nghi-dinh", "con",
     "Hiệu lực 01/7/2026."],
@@ -531,6 +562,11 @@ const ROWS_THA: Row[] = [
     "con", "Hiệu lực 09/6/2018."],
 ];
 
+/** Văn bản không thuộc lĩnh vực hình sự (mục "Văn bản khác"). */
+const ROWS_KHAC: Row[] = [
+  ["nd-282-2025-xlvphc-an-ninh", "thong-tu", "Nghị định xử phạt vi phạm hành chính về an ninh, trật tự, an toàn xã hội; phòng, chống tệ nạn xã hội; phòng, chống bạo lực gia đình (2025)", "282/2025/NĐ-CP", "Quy định xử phạt vi phạm hành chính trong lĩnh vực an ninh, trật tự, an toàn xã hội; phòng, chống tệ nạn xã hội; phòng, chống bạo lực gia đình", "2025-10-30", "chinh-phu", "nghi-dinh", "con", "Hiệu lực 15/12/2025 (Điều 14 từ 01/01/2026); thay Nghị định 144/2021/NĐ-CP."],
+];
+
 const toDocs = (field: FieldId, rows: Row[]): LegalDoc[] =>
   rows.map(
   ([id, group, name, number, title, date, issuer, type, effect, note, issuerDetail]) => ({
@@ -554,3 +590,4 @@ const toDocs = (field: FieldId, rows: Row[]): LegalDoc[] =>
 
 export const HINH_SU = toDocs("hinh-su", ROWS);
 export const THA_HINH_SU = toDocs("tha-hinh-su", ROWS_THA);
+export const VB_KHAC = toDocs("khac", ROWS_KHAC);

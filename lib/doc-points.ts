@@ -5,6 +5,100 @@
  */
 export const POINTS: Record<string, string[]> = {
   // ---------------- Luật, bộ luật ----------------
+  "nd-28-2026-ma-tuy": [
+    "Danh mục I–IV: chất ma túy tuyệt đối cấm, chất dùng hạn chế, chất hướng thần, tiền chất",
+    "Phụ lục có mã số CAS, mã số hàng hóa, cơ quan quản lý từng chất",
+    "Phân công quản lý nhà nước: Bộ Công an, Bộ Y tế, Bộ Công Thương, Bộ Nông nghiệp và Môi trường, Bộ Quốc phòng",
+    "Thay Nghị định 57/2022 và 90/2024; mốc chuyển tiếp riêng cho Carisoprodol, Etomidate (từ 01/6/2026)",
+  ],
+  "cv-3933-2025-vkstc": [
+    "Người sử dụng trái phép chất ma túy: khái niệm theo Luật Phòng, chống ma túy",
+    "Căn cứ xác định có chất ma túy trong cơ thể: trưng cầu giám định, không chỉ dựa que test nhanh",
+    "Thời điểm áp dụng các điểm a, b, c, d khoản 1 Điều 256a (từ “đang”)",
+    "Đánh giá toàn diện khi xử lý; họp liên ngành, thỉnh thị liên ngành Trung ương khi có ý kiến khác nhau",
+  ],
+  "nd-333-2025-chuyen-huong": [
+    "Biện pháp xử lý chuyển hướng tại cộng đồng đối với người chưa thành niên phạm tội",
+    "Trách nhiệm, trình tự, thủ tục xử lý chuyển hướng",
+    "Giám sát điện tử; tái hòa nhập cộng đồng (Chương IV từ 01/01/2028)",
+    "Hỗ trợ tái hòa nhập: trường hợp đặc biệt, chuyển nơi cư trú",
+  ],
+  "ttlt-12-2025-tp-nctn": [
+    "Phối hợp xem xét, áp dụng thủ tục xử lý chuyển hướng",
+    "Thời hạn điều tra, truy tố, chuẩn bị xét xử, tạm giam đối với người chưa thành niên",
+    "Chuyển vụ án; tách vụ án có người chưa thành niên phạm tội",
+    "Thẩm quyền của Điều tra viên, Trưởng và Phó Trưởng Công an cấp xã",
+  ],
+  "qd-457-2025-vkstc-quy-che": [
+    "Phối hợp giữa VKS cấp trên và VKS cấp dưới khi VKS cấp trên thực hành quyền công tố, kiểm sát khởi tố, điều tra, truy tố",
+    "Phân công VKS cấp dưới thực hành quyền công tố, kiểm sát xét xử sơ thẩm (khoản 1 Điều 239 BLTTHS)",
+    "Đánh giá, khen thưởng, xử lý Kiểm sát viên khi thực hiện nhiệm vụ",
+    "Thay Quy chế 314/QĐ-VKSTC năm 2018",
+  ],
+  "nd-355-2025-tp-nctn": [
+    "Biện pháp giáo dục tại trường giáo dưỡng đối với người chưa thành niên",
+    "Thi hành án phạt tù tại trại giam đối với người chưa thành niên",
+    "Chuẩn bị tái hòa nhập cộng đồng",
+    "Bãi bỏ một số quy định về người dưới 18 tuổi trong Nghị định 118/2024/NĐ-CP",
+  ],
+  "nd-282-2025-xlvphc-an-ninh": [
+    "Hành vi vi phạm, hình thức và mức xử phạt về an ninh, trật tự, an toàn xã hội",
+    "Phòng, chống tệ nạn xã hội; phòng, chống bạo lực gia đình",
+    "Thẩm quyền xử phạt; điều khoản chuyển tiếp",
+    "Thay Nghị định 144/2021/NĐ-CP; hiệu lực 15/12/2025",
+  ],
+  "ct-ln-ninh-binh-2026": [
+    "Chương trình phối hợp đấu tranh phòng, chống tội phạm năm 2026 của Liên ngành Công an – VKSND – TAND tỉnh Ninh Bình",
+    "Nhiệm vụ trọng tâm: chống oan sai, chống bỏ lọt tội phạm, phòng, chống tham nhũng, tiêu cực",
+    "Phân công theo dõi, tổng hợp kết quả thực hiện ở hai cấp",
+  ],
+  "kl-ln-ninh-binh-q2-2026": [
+    "Thực hiện Công văn 250/TANDTC-PC (giải đáp trực tuyến của TAND tối cao)",
+    "Hình phạt, án treo (thời gian thử thách) đối với người chưa thành niên: BLHS và Luật Tư pháp người chưa thành niên",
+    "Hình phạt bổ sung: áp dụng trong giới hạn điều luật",
+    "Thực hiện Luật Tư pháp người chưa thành niên: 12 biện pháp xử lý chuyển hướng tại cộng đồng",
+  ],
+  "bb-ln-ninh-binh-06-02-2026": [
+    "Chủ trương xử lý hành vi sử dụng dao có tính sát thương cao (Thông tư 75/2024/TT-BCA, Công văn 01/TANDTC-PC)",
+    "Chuẩn bị, sử dụng dao gây thương tích: khi nào chỉ xử lý tội tàng trữ, sử dụng trái phép vũ khí quân dụng",
+    "Vụ gây rối trật tự công cộng có dùng dao: phân hóa đối tượng cầm dao",
+    "Kiến nghị xin ý kiến TAND tối cao về hồi tố với vụ đã truy tố trước 05/01/2026",
+  ],
+  "tb-26-2026-vkstc-hang-gia-thuoc": [
+    "Buôn bán hàng giả là thuốc chữa bệnh: Điều 194 BLHS không quy định mức giá trị tối thiểu",
+    "Phân biệt với xử phạt hành chính hàng giả từ 30.000.000 đồng (Nghị định 98/2020/NĐ-CP)",
+    "Khởi tố vụ án, bị can khi Viện kiểm sát không phê chuẩn do nhận thức sai",
+    "Thỉnh thị liên ngành tư pháp Trung ương",
+  ],
+  "tb-60-2026-vkstc-huy-hoai": [
+    "Hủy hoại tài sản giá trị nhỏ, tranh chấp lối đi: tính chất nguy hiểm không đáng kể (khoản 2 Điều 8 BLHS)",
+    "Đã bị xử phạt hành chính chưa hết thời hạn xóa tiền sử: căn cứ định tội (điểm b khoản 1 Điều 178)",
+    "Bị cáo là phụ nữ đơn thân, dân tộc thiểu số, nhận thức pháp luật hạn chế",
+    "Kháng nghị giám đốc thẩm, hủy án điều tra lại, nhập hai vụ án",
+  ],
+  "tb-01-2025-vpt1-tien-tam-giu": [
+    "Xử lý số tiền tạm giữ do bị đơn dân sự nộp để giải quyết bồi thường",
+    "Bồi thường thiệt hại tính mạng, sức khỏe có yếu tố nước ngoài; ủy thác tư pháp",
+    "Vật chứng: Điều 47, 48 BLHS, Điều 106 BLTTHS",
+    "Tách phần trách nhiệm dân sự (Điều 30 BLTTHS)",
+  ],
+  "tb-2699-2026-p2-cao-trang": [
+    "Chế độ thông tin, báo cáo: thiếu báo cáo án mới, quyết định không khởi tố, cáo trạng",
+    "Chất lượng cáo trạng: mô tả hung khí không thống nhất, chứng cứ điện tử, thiếu số tiền đánh bạc, thiếu kết luận hành vi bị can",
+    "Cướp tài sản: thiếu giám định thương tích để định khung",
+    "Thao tác trên nền tảng Quản lý án hình sự: ký số, nhập tội danh, báo cáo đề xuất kiểm sát quyết định tố tụng",
+  ],
+  "tb-512-2026-p2-gay-roi": [
+    "Bỏ lọt hành vi, đối tượng trong vụ án gây rối trật tự công cộng nhiều người",
+    "Yêu cầu khởi tố bị can bổ sung của VKSND cấp tỉnh",
+    "Đánh giá từng hành vi và tài liệu, chứng cứ; người có mặt, không can ngăn mà tham gia đánh nhau",
+  ],
+  "tb-116-2025-p3-hoa-don": [
+    "Cáo trạng tội mua bán trái phép hóa đơn, trốn thuế: xử lý vật chứng, tiền thu lợi bất chính đã nộp",
+    "Tình tiết giảm nhẹ tự nguyện khắc phục hậu quả (điểm b khoản 1 Điều 51)",
+    "Hình phạt bổ sung (khoản 3 Điều 203, khoản 4 Điều 200)",
+    "Tách nhóm bị can theo tội danh trong cáo trạng (mẫu 144/HS)",
+  ],
   "blhs-hop-nhat": [
     "Toàn bộ Bộ luật Hình sự đã cập nhật sửa đổi 2017, 2025",
     "Phần chung: tội phạm, hình phạt, án treo, tha tù trước thời hạn, xóa án tích",

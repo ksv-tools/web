@@ -59,7 +59,7 @@ export const EN: Record<string, string> = {
   "Thi hành án hình sự": "Criminal judgment enforcement",
   "Thi hành án dân sự": "Civil judgment enforcement",
   "Khiếu nại, tố cáo": "Complaints and denunciations",
-  "Văn bản Đảng": "Party documents",
+  "Văn bản khác": "Other documents",
   "Thực hành quyền công tố, kiểm sát điều tra, truy tố, xét xử": "Prosecution; supervision of investigation, indictment and trial",
   "Kiểm sát giải quyết vụ việc dân sự, hôn nhân gia đình, kinh doanh thương mại, lao động":
     "Supervision of civil, family, business, commercial and labor cases",
@@ -414,8 +414,8 @@ export const EN: Record<string, string> = {
   "Lỗi.": "Error.",
 
   // ---- Văn bản ----
-  "Văn bản pháp luật và hướng dẫn nghiệp vụ theo lĩnh vực: hình sự, dân sự, thi hành án, khiếu nại tố cáo, văn bản Đảng.":
-    "Legal documents and professional guidance by field: criminal, civil, enforcement, complaints and denunciations, Party documents.",
+  "Văn bản pháp luật và hướng dẫn nghiệp vụ theo lĩnh vực: hình sự, dân sự, thi hành án, khiếu nại tố cáo, văn bản khác.":
+    "Legal documents and professional guidance by field: criminal, civil, enforcement, complaints and denunciations, other documents.",
   "Luật, thông tư, giải đáp nghiệp vụ — tìm trong cả nội dung, đọc toàn văn ngay trên web.":
     "Laws, circulars and professional Q&A — full-text search, read the whole text right on the site.",
   "Danh mục do người quản trị tổng hợp để tham khảo và đang được bổ sung dần. Trước khi áp dụng, hãy đối chiếu bản gốc và tình trạng hiệu lực trên cổng thông tin của cơ quan ban hành.":
