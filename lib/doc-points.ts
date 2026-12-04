@@ -24,6 +24,26 @@ export const POINTS: Record<string, string[]> = {
     "Biện pháp xử lý hành chính: giáo dục tại xã, trường giáo dưỡng, cơ sở cai nghiện bắt buộc",
     "Biện pháp ngăn chặn: tạm giữ người, tạm giữ tang vật, phương tiện",
   ],
+  "blhs-2026-36-qh16": [
+    "Bộ luật Hình sự mới 417 điều: 25 chương, chia 3 phần: quy định chung, các tội phạm, điều khoản thi hành",
+    "Hiệu lực từ 01/3/2027; Bộ luật Hình sự 2015 hết hiệu lực từ ngày đó (Điều 414)",
+    "Điều 415: sửa Luật Thi hành án hình sự (tạm đình chỉ chấp hành án phạt tù, giảm thời hạn chấp hành án…)",
+    "Điều 416, 417: sửa Luật Đặc xá, Luật Tư pháp người chưa thành niên",
+  ],
+  "nq-54-2026-qh16": [
+    "Áp dụng Bộ luật Hình sự 2026 cho hành vi từ 0 giờ ngày 01/3/2027",
+    "Quy định có lợi áp dụng cả cho hành vi trước 01/3/2027; quy định không có lợi không áp dụng hồi tố",
+    "Chuyển tiếp: tội liên tục, kéo dài; giám đốc thẩm; tội khủng bố nhằm chống chính quyền nhân dân; nhóm điều luật còn xử lý theo Bộ luật 2015",
+    "Từ khi Bộ luật công bố: không áp dụng tử hình ở tội đã bỏ; tử hình đã tuyên chưa thi hành chuyển thành tù chung thân",
+    "Không xử lý hình sự hành vi không còn là tội phạm; miễn chấp hành hình phạt, coi như không có án tích",
+    "Rà soát các trường hợp được áp dụng quy định có lợi",
+  ],
+  "bltths-2026-50-qh16": [
+    "Bộ luật Tố tụng hình sự mới 527 điều, 9 phần: từ quy định chung đến hợp tác quốc tế",
+    "Khởi tố, điều tra; truy tố; xét xử; thi hành bản án; xét lại bản án đã có hiệu lực; thủ tục đặc biệt",
+    "Hiệu lực từ 01/3/2027 (Điều 526); Điều 134 từ 01/01/2028; một số điều từ 03/12/2026",
+    "Bộ luật Tố tụng hình sự 2015 hết hiệu lực từ 01/3/2027; Nghị quyết 164/2024/QH15 (thí điểm xử lý vật chứng) hết hiệu lực từ 03/12/2026",
+  ],
   "bltths-hop-nhat": [
     "Toàn bộ Bộ luật Tố tụng hình sự đã cập nhật sửa đổi 2021, 2024, 2025",
     "Tiếp nhận, giải quyết nguồn tin về tội phạm; khởi tố, điều tra, truy tố, xét xử",

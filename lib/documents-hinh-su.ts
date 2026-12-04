@@ -36,6 +36,9 @@ const FILES: Record<string, string> = {
   "luat-ttatgtdb-hop-nhat": "Cổng Thông tin điện tử Chính phủ",
   "luat-xlvphc-hop-nhat": "Cổng Thông tin điện tử Chính phủ",
   "nq-41-2017-qh14": "Công báo điện tử (congbao.chinhphu.vn)",
+  "blhs-2026-36-qh16": "Bản chụp văn bản gốc có chữ ký, đóng dấu do người quản trị cung cấp",
+  "bltths-2026-50-qh16": "Bản trình Chủ tịch Quốc hội ký chứng thực do người quản trị cung cấp (dựng lại bản web)",
+  "nq-54-2026-qh16": "Bản trình Chủ tịch Quốc hội ký chứng thực do người quản trị cung cấp (dựng lại bản web)",
   "nq-60-2026-qh16": "Cổng văn bản Chính phủ (vanban.chinhphu.vn) – bản ký số",
   "tt-75-2024-bca": "Công báo điện tử (congbao.chinhphu.vn)",
   "nd-19-2018-ma-tuy": "Công báo điện tử (congbao.chinhphu.vn)",
@@ -127,7 +130,7 @@ const FILES: Record<string, string> = {
 };
 
 /** Văn bản có toàn văn dạng trang HTML (trích từ nguồn đăng toàn văn) thay cho PDF. */
-const HTML_FILES = new Set(["an-le-01-2016", "an-le-17-2018", "an-le-18-2018", "an-le-19-2018", "cv-250-2026-tandtc", "nq-04-2024-hdtp", "nq-03-2025-hdtp", "nq-02-2024-hdtp", "ttlt-02-2017-tra-ho-so", "ttlt-01-2017-nguon-tin", "ttlt-01-2021-nguon-tin", "tt-28-2020-bca", "ttlt-03-2026-trich-xuat", "nd-170-2026-thahs", "nd-213-2026-tam-giu", "tt-57-2026-bca", "cv-174-2023-tandtc", "cv-196-2018-tandtc", "cv-01-2026-tandtc", "cv-5887-2019-vkstc", "cv-5024-2018-vkstc", "nq-an-treo-hop-nhat", "gd-01-2017-tandtc", "hd-14-2022-lua-dao-mang", "ttlt-01-2025-vat-chung", "ttlt-03-2025-tham-quyen"]);
+const HTML_FILES = new Set(["bltths-2026-50-qh16", "nq-54-2026-qh16", "an-le-01-2016", "an-le-17-2018", "an-le-18-2018", "an-le-19-2018", "cv-250-2026-tandtc", "nq-04-2024-hdtp", "nq-03-2025-hdtp", "nq-02-2024-hdtp", "ttlt-02-2017-tra-ho-so", "ttlt-01-2017-nguon-tin", "ttlt-01-2021-nguon-tin", "tt-28-2020-bca", "ttlt-03-2026-trich-xuat", "nd-170-2026-thahs", "nd-213-2026-tam-giu", "tt-57-2026-bca", "cv-174-2023-tandtc", "cv-196-2018-tandtc", "cv-01-2026-tandtc", "cv-5887-2019-vkstc", "cv-5024-2018-vkstc", "nq-an-treo-hop-nhat", "gd-01-2017-tandtc", "hd-14-2022-lua-dao-mang", "ttlt-01-2025-vat-chung", "ttlt-03-2025-tham-quyen"]);
 
 type Row = [
   id: string,
@@ -147,7 +150,19 @@ const ROWS: Row[] = [
   // ---------------- Luật, bộ luật ----------------
   ["blhs-hop-nhat", "luat", "Bộ luật Hình sự 2015 – văn bản hợp nhất (sửa đổi, bổ sung 2017, 2025)", "135/VBHN-VPQH",
     "Văn bản hợp nhất Bộ luật Hình sự, cập nhật đến Luật sửa đổi năm 2025 (hiệu lực 01/7/2025)", "2025", "quoc-hoi", "bo-luat", "con",
-    "Bộ luật Hình sự (sửa đổi) 2026 đã được Quốc hội thông qua, hiệu lực dự kiến 01/3/2027.", "Văn phòng Quốc hội"],
+    "Bộ luật Hình sự 2026 (36/2026/QH16) có hiệu lực từ 01/3/2027, thay bộ luật này; xem văn bản riêng.", "Văn phòng Quốc hội"],
+  ["blhs-2026-36-qh16", "luat", "Bộ luật Hình sự 2026 (36/2026/QH16) – có hiệu lực từ 01/3/2027", "36/2026/QH16",
+    "Bộ luật Hình sự mới (417 điều), thay Bộ luật Hình sự 2015; áp dụng cho hành vi phạm tội từ 0 giờ ngày 01/3/2027, chuyển tiếp theo Nghị quyết 54/2026/QH16",
+    "2026-11-20", "quoc-hoi", "bo-luat", undefined,
+    "Chưa có hiệu lực: có hiệu lực từ 01/3/2027 (Điều 414). Đến hết 28/02/2027 vẫn áp dụng Bộ luật Hình sự 2015 (văn bản hợp nhất bên dưới). Điều 415–417 sửa Luật Thi hành án hình sự, Luật Đặc xá, Luật Tư pháp người chưa thành niên."],
+  ["nq-54-2026-qh16", "luat", "Nghị quyết thi hành Bộ luật Hình sự 2026 (54/2026/QH16)", "54/2026/QH16",
+    "Thi hành Bộ luật Hình sự số 36/2026/QH16: áp dụng quy định có lợi, chuyển tiếp, bỏ tử hình ở các tội đã bỏ, không xử lý hình sự hành vi không còn là tội phạm",
+    "2026-11-20", "quoc-hoi", "nq-qh", "con",
+    "Nghị quyết có hiệu lực từ 03/12/2026; Bộ luật Hình sự 2026 có hiệu lực từ 01/3/2027, thay Nghị quyết 41/2017/QH14."],
+  ["bltths-2026-50-qh16", "luat", "Bộ luật Tố tụng hình sự 2026 (50/2026/QH16) – có hiệu lực từ 01/3/2027", "50/2026/QH16",
+    "Bộ luật Tố tụng hình sự mới (527 điều), thay Bộ luật Tố tụng hình sự 2015; chuyển tiếp theo Nghị quyết 60/2026/QH16",
+    "2026-11-21", "quoc-hoi", "bo-luat", undefined,
+    "Chưa có hiệu lực: có hiệu lực từ 01/3/2027 (Điều 526), riêng Điều 134 từ 01/01/2028; điểm đ khoản 3 Điều 111 và các điều 112–117 từ 03/12/2026. Đến hết 28/02/2027 vẫn áp dụng Bộ luật Tố tụng hình sự 2015 (văn bản hợp nhất bên dưới). Bản web dựng từ bản trình ký chứng thực."],
   ["nq-41-2017-qh14", "luat", "Nghị quyết thi hành Bộ luật Hình sự 2015", "41/2017/QH14",
     "Thi hành Bộ luật Hình sự 2015 đã sửa đổi năm 2017; hiệu lực thi hành BLTTHS, Luật Tổ chức CQĐTHS, Luật Thi hành tạm giữ, tạm giam",
     "2017-06-20", "quoc-hoi", "nq-qh", "con"],
