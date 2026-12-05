@@ -20,7 +20,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Cập nhật Apps Script: sửa `google/ghi-luot-tai.gs` → commit, đẩy lên → mở trình biên tập Apps Script, thay toàn bộ mã
   (dán bằng clipboard không được; dùng `monaco.editor.getModels()[0]` + `executeEdits` với mã lấy từ
   `raw.githubusercontent.com/ksv-tools/web/<sha>/google/ghi-luot-tai.gs`) → Ctrl+S → kiểm tra đã lưu bằng cách tải lại trang →
-  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 11**.
+  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 12**.
 - Lỗi máy chủ trả `Máy chủ gặp lỗi, thử lại sau. (<chi tiết>)` — đọc phần trong ngoặc để biết nguyên nhân.
 
 ### Tài khoản (Hướng A, đã chốt)
@@ -89,13 +89,13 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-1. **2026-12-05 — Trợ lý KSV giai đoạn 1 (tra cứu, không AI): đã làm xong trên máy chính, CHƯA commit/deploy.**
+1. **2026-12-05 — Trợ lý KSV giai đoạn 1 (tra cứu, không AI): đã deploy (commit 2007072, 366707e), Apps Script phiên bản 12.**
    Nút "Hỏi trợ lý" góc phải dưới mọi trang (`components/Assistant.tsx`, gắn ở `app/layout.tsx`, CSS `.ast-*` cuối `globals.css`).
    Kho câu hỏi `lib/tro-ly/kien-thuc.ts` (~50 mục: câu hỏi, từ khóa không dấu, trả lời, link, trang; `PAGE_TIPS` = gợi ý theo
    trang), bộ tìm `lib/tro-ly/tim.ts` (bỏ dấu, viết tắt mk/tk/vb…, chấm điểm; `SURE`=3 trả lời thẳng, `MAYBE`=2 đưa 3 câu gần đúng).
    Câu chưa trả lời được và nút "Chưa đúng ý?" gửi action `tro-ly-log` → Sheet **"Hỏi trợ lý"** (không ghi ai hỏi) để bổ sung kho.
-   Apps Script đã sửa (`askLog_`; `logDownload_` từ chối action lạ để không ghi dòng trống vào "Lượt tải") — **phải cập nhật
-   Apps Script (phiên bản 12) TRƯỚC khi đẩy web**. Sửa nội dung trang/công cụ thì sửa mục tương ứng trong kho câu hỏi.
+   Apps Script (`askLog_`; `logDownload_` từ chối action lạ để không ghi dòng trống vào "Lượt tải") đã kiểm trên máy chủ thật;
+   Sheet "Hỏi trợ lý" có dòng thử "(thử máy chủ – có thể xóa dòng này)". Sửa nội dung trang/công cụ thì sửa mục tương ứng trong kho câu hỏi.
    Giai đoạn 2 (AI trả lời tự do qua Apps Script, Gemini hoặc Claude Haiku, chỉ người đăng nhập, ~20 câu/ngày) và 3 (hỏi văn bản
    pháp luật) chưa làm, người dùng chưa chọn AI.
 2. **2026-12-05 — Đăng nhập bằng tên đăng nhập, tên "admin" cho quản trị: đã deploy (commit 9d4fa2f), Apps Script phiên bản 11.**
