@@ -46,10 +46,13 @@ function logQuestion(q: string, path: string, kind: string, matched = "") {
   void api("tro-ly-log", { q: q.slice(0, 300), path, kind, matched }).catch(() => undefined);
 }
 
-/** Liên kết [tên](đường dẫn): chỉ đường dẫn nội bộ ("/...", không "//") mới bấm được, còn lại hiện chữ. */
+/** Các mục có thật trên trang: AI hay bịa đường dẫn, liên kết ngoài danh sách này chỉ hiện chữ. */
+const PAGES = /^\/((van-ban|cong-cu|huong-dan|dang-nhap|tai-khoan|gioi-thieu|bieu-mau|de-xuat|chinh-sach|casewriter)([/?#]|$)|[?#]|$)/;
+
+/** Liên kết [tên](đường dẫn): chỉ đường dẫn nội bộ tới trang có thật mới bấm được, còn lại hiện chữ. */
 function InlineLink({ part }: { part: string }) {
   const m = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part)!;
-  const internal = m[2].startsWith("/") && !m[2].startsWith("//");
+  const internal = PAGES.test(m[2]);
   return internal ? (
     <Link href={m[2]} className="ast-inline-link">
       {m[1]}

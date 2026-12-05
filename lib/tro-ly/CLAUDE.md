@@ -17,7 +17,7 @@ CLAUDE.md gốc chỉ giữ một dòng trỏ về đây. Kho công khai: không
 ## Giai đoạn
 1. **Tra cứu, không AI** (đã deploy 05/12, commit 2007072, 366707e; Apps Script v12). Câu chưa trả lời được và nút
    "Chưa đúng ý?" ghi vào Sheet **"Hỏi trợ lý"** (không ghi ai hỏi).
-2. **AI trả lời tự do** (mã viết 05/12, chưa deploy). Chỉ tài khoản **đã duyệt**. Khi kho câu hỏi không có câu trả lời
+2. **AI trả lời tự do — đã deploy 05/12 (commit 182cf5e, 94732fb + chặn liên kết bịa), Apps Script phiên bản 14.** Chỉ tài khoản **đã duyệt**. Khi kho câu hỏi không có câu trả lời
    chắc chắn, web gọi `tro-ly-ai` với câu hỏi + tối đa 6 lượt trước + `ctx` (đã lọc). Apps Script (`askAi_`) gọi
    **Gemini** (`callGemini_`, generateContent, `thinkingLevel: low`, an toàn `BLOCK_ONLY_HIGH`) hoặc **Claude**
    (`callClaude_`, Messages API), UrlFetchApp, không cần cấp quyền mới. Câu hỏi AI ghi vào "Hỏi trợ lý" loại "hỏi AI"
@@ -26,7 +26,11 @@ CLAUDE.md gốc chỉ giữ một dòng trỏ về đây. Kho công khai: không
    - `AI_PROVIDER` = `gemini` (mặc định) hoặc `claude`.
    - `GEMINI_API_KEY` (aistudio.google.com → Get API key; bản miễn phí Google được dùng câu hỏi để cải tiến sản phẩm)
      hoặc `ANTHROPIC_API_KEY`.
-   - `AI_MODEL` (mặc định `gemini-3.8-flash` / `claude-haiku-5-5`; lỗi 404 thì đổi tên mẫu, xem aistudio.google.com/docs/models).
+   - `AI_MODEL` (mã mặc định `gemini-3.8-flash` / `claude-haiku-5-5`). **Đang đặt `gemini-3.6-flash`**: đo 05/12 bản miễn phí
+     `gemini-3.8-flash` mất 100–200 giây/câu (không dùng được); `gemini-3.5-flash-lite` 4 giây nhưng sai luật (tạm giam
+     tội nghiêm trọng "2 tháng") và bịa đường dẫn; `gemini-3.6-flash` 6 giây, đúng ý chính nhưng vẫn sai chi tiết gia hạn
+     (Điều 173 BLTTHS) → cần giai đoạn 3. Lỗi 404 thì đổi tên mẫu, xem aistudio.google.com/docs/models.
+   - `AI_MODEL_FALLBACK` (mặc định `gemini-3.5-flash-lite`): Gemini bận (429/500/503) thì thử mẫu này một lần.
    - `AI_PER_DAY` (mặc định 20 câu/người/ngày, quản trị không giới hạn), `AI_DAILY_MAX` (mặc định 300 câu/ngày cả trang).
    Đếm lượt trong Thuộc tính tập lệnh `AI_COUNT` (JSON theo ngày, khóa = băm email).
 3. **Hỏi nội dung văn bản pháp luật** (chưa làm): tìm đoạn liên quan trong chỉ mục `public/` rồi đưa vào câu hỏi gửi AI.
@@ -40,5 +44,6 @@ CLAUDE.md gốc chỉ giữ một dòng trỏ về đây. Kho công khai: không
 
 ## Luật
 - AI chỉ nói về trang và pháp luật chung; không bịa số điều, phải nhắc đối chiếu văn bản gốc; không tư vấn vụ án cụ thể.
-- Web chỉ hiện liên kết nội bộ (bắt đầu bằng `/`) trong câu trả lời AI.
+- Web chỉ cho bấm liên kết tới trang có thật (`PAGES` trong `Assistant.tsx`); liên kết khác AI viết ra chỉ hiện chữ.
+  Khung trợ lý thôi chờ sau 90 giây.
 - Thêm chữ giao diện mới thì thêm dòng dịch ở `lib/i18n-en.ts`.
