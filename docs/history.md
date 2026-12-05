@@ -4,6 +4,33 @@ Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất 
 
 ## 2026-11-30
 
+- **2026-11-30 — Công cụ "Tính thời hạn tạm giam" (`/cong-cu/thoi-han-tam-giam`): xong, đã deploy.** Làm ở máy phụ
+   (nhánh `tool/thoi-han-tam-giam`), người dùng bảo gộp vào `main` và đẩy lên ngay từ máy phụ. Trang
+   `app/cong-cu/thoi-han-tam-giam/page.tsx`, giao diện `components/DetentionCalc.tsx`, phần tính `lib/thoi-han-tam-giam/calc.ts`,
+   CSS `.tg-*` cuối `app/globals.css`. Hai ô như trang tính cũ người dùng quen dùng: ngày bắt đầu + thời hạn (tháng, ngày) − ngày
+   tạm giữ → ngày kết thúc; ngày bắt đầu + ngày kết thúc → số ngày. Ra câu ghi vào lệnh đúng mẫu + nút Sao chép; hạn đề nghị gia
+   hạn −10 ngày (Đ.173); 1 tháng = 30 ngày, không lùi ngày nghỉ (Đ.134). Ảnh thẻ tạm chép từ `thoi-han-to-tung.jpg`.
+   Công cụ đã đổi tên hiển thị thành **"Tính thời hạn tố tụng"** (slug/đường dẫn vẫn `thoi-han-tam-giam`), bỏ ô "Sắp có" `thoi-han-to-tung`: người dùng sẽ tích hợp dần các thời hạn khác vào công cụ này; quy định BLTTHS đã đối chiếu cho ô đó chuyển sang `docs/history.md` (mục 2026-11-29).
+   `next build` tự sinh `AGENTS.md` ở gốc kho (chưa commit) — xem có cần thêm vào `.gitignore`.
+   **Cùng ngày: thêm mục "Theo dõi bị can"** (`components/TrackPanel.tsx`) giống thẻ cùng tên của app `TinhTamGiam.exe`:
+   lưu localStorage `ksv-theo-doi-tam-giam:<email>`, **riêng tư theo tài khoản** (chưa đăng nhập thì chỉ hiện nút Đăng nhập,
+   đổi tài khoản/đăng xuất là ẩn ngay), không gửi lên máy chủ; Xuất/Nhập file JSON
+   để chuyển máy; nút "Thêm vào theo dõi" ở phần kết quả. Đã bỏ phương án đồng bộ mã hóa qua Apps Script (cột 17, `track-get/set`):
+   người dùng sửa Apps Script nhầm tài khoản Google nhiều lần, rồi chọn làm giống app exe. **Lưu ý:** Sheet "Ghi lượt tải" không
+   thuộc tài khoản ngu…@gmail.com; lúc thử có ghi 3–4 dòng trống vào trang "Lượt tải" (người dùng tự xóa).
+   **Giao diện (30/11, theo yêu cầu):** "Theo dõi bị can" gọn thành một nút gập/mở (`.tg-toggle`, có số bị can ở huy hiệu, tự mở khi bấm
+   "Thêm vào theo dõi"); chữ trang này dùng `--ink` (đậm), không dùng `--ink-2/--ink-3` vì mờ trên nền trắng; thêm ảnh bìa
+   (`PageHead image`, ảnh `thoi-han-tam-giam.jpg` 800×500 tạm, nên thay ảnh lớn hơn nếu người dùng muốn).
+   **Khung "Tuổi bị can" (01/12, theo yêu cầu):** nhập ngày sinh (+ ngày phạm tội, + ngày tính tuổi): tuổi, ngày đủ 14/16/18, thông báo
+   nổi bật nếu dưới 18 tuổi; ghi chú đỏ ở phần Kết quả khi bị can dưới 18 tuổi tại ngày bắt đầu tạm giam (`minorNote` trong
+   `DetentionCalc.tsx`, hàm tuổi trong `lib/thoi-han-tam-giam/calc.ts`: `ageOn`, `birthdayOf`, `ageGroup`). Căn cứ đã đối chiếu với
+   `blhs-hop-nhat.pdf` và `luat-tp-nctn-hop-nhat.pdf`: Đ.12 BLHS; **Luật Tư pháp người chưa thành niên 59/2024/QH15 (hiệu lực 01/01/2026,
+   thay Chương XXVIII BLTTHS cũ)**: Đ.3, 15, 25, Đ.35 khoản 5, **Đ.138** (tạm giam người chưa thành niên: 14–<16 chỉ tội ĐBNT/RNT; 16–<18 tội
+   NT do cố ý/RNT/ĐBNT; thời hạn tạm giam **không quá 1/2** thời hạn trong BLTTHS, khoản 5; sau tuyên án xem Đ.151 khoản 8). Tuổi: đủ tuổi vào
+   đúng ngày sinh nhật (sinh 29/02 → 01/03 năm không nhuận) — cách tính thông dụng, Đ.25 không quy định; khi phạm tội <18 mà tạm giam lúc đã
+   ≥18 chỉ cảnh báo "đối chiếu Luật". App `TinhTamGiam.exe` (máy phụ, thư mục "Tính tạm giam") có thẻ "Tuổi bị can" tương tự, làm trước.
+   **Việc có thể làm tiếp:** tự tính thời hạn tối đa một phần hai theo loại tội cho người chưa thành niên (hiện chỉ nhắc, chưa tính).
+
 - **2026-11-30 — Nhóm "Án lệ" (GroupId/DocType `an-le`) trong Văn bản → Hình sự: 21 án lệ hình sự, xong, đã deploy.**
   Danh sách theo anle.toaan.gov.vn (lọc lĩnh vực Hình sự): 01, 17–19, 28–30, 45–48, 57–59, 64–66, 73–76; đều còn hiệu lực.
   File tải từ `anle.toaan.gov.vn/webcenter/ShowProperty?nodeId=/UCMServer/<mã TAND...>`; 01, 17–19 chỉ có .docx → dựng `.html`.
