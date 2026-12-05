@@ -810,11 +810,14 @@ function askAi_(b) {
   return { ok: true, answer: r.answer || 'Xin lỗi, tôi chưa trả lời được. Anh/chị thử hỏi lại.', left: quota.left };
 }
 
+/** Lỗi từ máy chủ AI: câu báo dễ hiểu + chi tiết ngắn trong ngoặc (mã lỗi, lời máy chủ AI) để biết nguyên nhân. */
 function aiHttpError_(name, code, text) {
   console.error(name + ' ' + code + ': ' + String(text).slice(0, 500));
-  if (code === 429) return { ok: false, error: 'Trợ lý AI đang quá tải hoặc hết lượt miễn phí, thử lại sau ít phút.' };
-  if (code === 503 || code === 529) return { ok: false, error: 'Trợ lý AI đang bận, thử lại sau ít phút.' };
-  return { ok: false, error: 'Trợ lý AI gặp lỗi, thử lại sau. (' + name + ' ' + code + ')' };
+  const e = parseJson_(text).error || {};
+  const why = ' (' + name + ' ' + code + (e.message ? ': ' + String(e.message).slice(0, 160) : '') + ')';
+  if (code === 429) return { ok: false, error: 'Trợ lý AI đang quá tải hoặc hết lượt miễn phí, thử lại sau ít phút.' + why };
+  if (code === 503 || code === 529) return { ok: false, error: 'Trợ lý AI đang bận, thử lại sau ít phút.' + why };
+  return { ok: false, error: 'Trợ lý AI gặp lỗi, thử lại sau.' + why };
 }
 
 function parseJson_(text) {
@@ -825,8 +828,18 @@ function parseJson_(text) {
   }
 }
 
-/** Google Gemini (generateContent). */
+/**
+ * Google Gemini (generateContent). Mẫu chính bận / hết lượt (429, 500, 503) thì thử một lần với mẫu nhẹ hơn
+ * (Thuộc tính tập lệnh AI_MODEL_FALLBACK, mặc định gemini-3.5-flash-lite; hạn mức miễn phí tính riêng từng mẫu).
+ */
 function callGemini_(key, model, system, turns) {
+  const first = geminiOnce_(key, model, system, turns);
+  const fallback = PropertiesService.getScriptProperties().getProperty('AI_MODEL_FALLBACK') || 'gemini-3.5-flash-lite';
+  if (first.ok || [429, 500, 503].indexOf(first.code) < 0 || fallback === model) return first;
+  return geminiOnce_(key, fallback, system, turns);
+}
+
+function geminiOnce_(key, model, system, turns) {
   const payload = {
     systemInstruction: { parts: [{ text: system }] },
     contents: turns.map(function (t) { return { role: t.role === 'assistant' ? 'model' : 'user', parts: [{ text: t.text }] }; }),
@@ -841,7 +854,11 @@ function callGemini_(key, model, system, turns) {
     payload: JSON.stringify(payload), muteHttpExceptions: true,
   });
   const code = res.getResponseCode();
-  if (code !== 200) return aiHttpError_('Gemini', code, res.getContentText());
+  if (code !== 200) {
+    const err = aiHttpError_('Gemini ' + model, code, res.getContentText());
+    err.code = code;
+    return err;
+  }
   const data = parseJson_(res.getContentText());
   const cand = (data.candidates || [])[0];
   if (!cand || (data.promptFeedback && data.promptFeedback.blockReason)) {

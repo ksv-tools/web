@@ -144,7 +144,13 @@ export function Assistant() {
     try {
       const prev = [...before].reverse().find((m) => m.from === "me" && m.text !== question)?.text ?? "";
       const ctx = await relatedContext(question, prev);
-      const r = await api("tro-ly-ai", { token: user.token, q: question, path, history, ctx });
+      // Máy chủ AI có lúc treo: quá 90 giây thì thôi chờ.
+      const r = await Promise.race([
+        api("tro-ly-ai", { token: user.token, q: question, path, history, ctx }),
+        new Promise<{ ok: false; error: string; answer?: undefined; left?: undefined }>((ok) =>
+          setTimeout(() => ok({ ok: false, error: "Trợ lý AI trả lời quá lâu, anh/chị thử hỏi lại sau ít phút." }), 90_000),
+        ),
+      ]);
       if (r.ok && typeof r.answer === "string") {
         const left = typeof r.left === "number" && r.left <= 5 ? `\n*Còn ${r.left} câu hỏi AI hôm nay.*` : "";
         reply = { from: "bot", text: r.answer + left, ai: true, ask: question };
