@@ -30,6 +30,7 @@
 const CLIENT_ID = '872161885117-g8k2g3vleuqs2n3e84n4402m01co0gor.apps.googleusercontent.com';
 const SHEET_NAME = 'Lượt tải';
 const SUGGEST_SHEET = 'Đề xuất';
+const ASK_SHEET = 'Hỏi trợ lý'; // câu hỏi Trợ lý KSV trên web chưa trả lời được, để bổ sung kho kiến thức
 const ACCOUNT_SHEET = 'Tài khoản';
 const DOC_SHEET = 'Văn bản nội bộ';
 const DEVICE_SHEET = 'Thiết bị';
@@ -84,6 +85,7 @@ function doPost(e) {
       case 'app-check': return json_(appCheck_(body));
       case 'dev-mine': return json_(myDevices_(body));
       case 'dev-remove': return json_(removeDevice_(body));
+      case 'tro-ly-log': return json_(askLog_(body));
       default: break;
     }
     if (body.type === 'de-xuat') return json_(suggest_(body));
@@ -683,6 +685,8 @@ function recentLog_(max) {
 /* ======================= Lượt tải, đề xuất ======================= */
 
 function logDownload_(b) {
+  // Action không biết (web mới gọi máy chủ cũ, gõ sai…) thì không ghi dòng trống vào "Lượt tải".
+  if (b.action) return { ok: false, error: 'Máy chủ chưa hỗ trợ thao tác này: ' + clean_(b.action, 40) };
   const acc = b.token ? accountFromToken_(b.token) : null;
   const who = acc ? { verified: acc.status === ST_OK, name: acc.name, email: acc.email } : verifyGoogle_(b.credential);
   sheetOf_(SHEET_NAME, ['Thời gian', 'Họ tên', 'Email', 'Công cụ', 'Phiên bản', 'Xác minh']).appendRow([
@@ -718,6 +722,19 @@ function suggest_(body) {
       'Link: ' + (body.link || ''), 'Tệp đính kèm: ' + (blob ? blob.getName() : 'không có'), '', 'Ghi chú:',
       String(body.message || ''), '', 'Xem tất cả đề xuất ở trang "' + SUGGEST_SHEET + '" trong Google Sheet.'].join('\n'),
     blob ? { attachments: [blob] } : {});
+  return { ok: true };
+}
+
+/* ======================= Trợ lý KSV ======================= */
+
+/** Ghi câu hỏi Trợ lý KSV chưa trả lời được (hoặc người dùng báo chưa đúng ý). Không ghi ai hỏi. */
+function askLog_(b) {
+  const q = clean_(b.q, 300);
+  if (!q) return { ok: false, error: 'Thiếu câu hỏi.' };
+  if (!throttle_('tro-ly', 300)) return { ok: false, error: 'Thao tác quá nhiều lần, thử lại sau ít phút.' };
+  sheetOf_(ASK_SHEET, ['Thời gian', 'Câu hỏi', 'Trang', 'Loại', 'Mục gần nhất']).appendRow([
+    new Date(), q, clean_(b.path, 200), clean_(b.kind, 30), clean_(b.matched, 60),
+  ]);
   return { ok: true };
 }
 

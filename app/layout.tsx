@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Assistant } from "@/components/Assistant";
 import { AuthProvider } from "@/components/Auth";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main>{children}</main>
           <Footer />
+          <Assistant />
         </AuthProvider>
       </body>
     </html>

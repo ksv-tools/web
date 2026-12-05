@@ -89,10 +89,19 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-1. **2026-12-05 — Đăng nhập bằng tên đăng nhập, tên "admin" cho quản trị: đã deploy (commit 9d4fa2f), Apps Script phiên bản 11.**
+1. **2026-12-05 — Trợ lý KSV giai đoạn 1 (tra cứu, không AI): đã làm xong trên máy chính, CHƯA commit/deploy.**
+   Nút "Hỏi trợ lý" góc phải dưới mọi trang (`components/Assistant.tsx`, gắn ở `app/layout.tsx`, CSS `.ast-*` cuối `globals.css`).
+   Kho câu hỏi `lib/tro-ly/kien-thuc.ts` (~50 mục: câu hỏi, từ khóa không dấu, trả lời, link, trang; `PAGE_TIPS` = gợi ý theo
+   trang), bộ tìm `lib/tro-ly/tim.ts` (bỏ dấu, viết tắt mk/tk/vb…, chấm điểm; `SURE`=3 trả lời thẳng, `MAYBE`=2 đưa 3 câu gần đúng).
+   Câu chưa trả lời được và nút "Chưa đúng ý?" gửi action `tro-ly-log` → Sheet **"Hỏi trợ lý"** (không ghi ai hỏi) để bổ sung kho.
+   Apps Script đã sửa (`askLog_`; `logDownload_` từ chối action lạ để không ghi dòng trống vào "Lượt tải") — **phải cập nhật
+   Apps Script (phiên bản 12) TRƯỚC khi đẩy web**. Sửa nội dung trang/công cụ thì sửa mục tương ứng trong kho câu hỏi.
+   Giai đoạn 2 (AI trả lời tự do qua Apps Script, Gemini hoặc Claude Haiku, chỉ người đăng nhập, ~20 câu/ngày) và 3 (hỏi văn bản
+   pháp luật) chưa làm, người dùng chưa chọn AI.
+2. **2026-12-05 — Đăng nhập bằng tên đăng nhập, tên "admin" cho quản trị: đã deploy (commit 9d4fa2f), Apps Script phiên bản 11.**
    Đã kiểm trên ksvtools.io.vn: máy chủ trả đúng lỗi mới, `/tai-khoan` có mục "Tên đăng nhập". **Chưa làm:** người dùng tự đặt
    tên `admin` cho tài khoản quản trị ở `/tai-khoan` rồi thử đăng nhập bằng `admin` + mật khẩu.
-2. **2026-12-05 — Mật khẩu cho tài khoản Google, vá đăng ký: web đã deploy; Apps Script đã cập nhật phiên bản 10 (05/12, máy chính).**
+3. **2026-12-05 — Mật khẩu cho tài khoản Google, vá đăng ký: web đã deploy; Apps Script đã cập nhật phiên bản 10 (05/12, máy chính).**
    `register_` không cho đăng ký đè email đã có tài khoản (trước đây tài khoản Google chưa có mật khẩu bị ai biết email cũng
    đặt được mật khẩu và chiếm tài khoản). Thêm action `set-password` (`setPassword_`: đã đăng nhập; có mật khẩu thì phải nhập
    mật khẩu cũ; ghi Nhật ký), `profile_` trả `pw` (đã có mật khẩu). "Quên mật khẩu" (`reset-request`) nay gửi mã cả cho tài
@@ -103,7 +112,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    `/tai-khoan` trên ksvtools.io.vn hiện ô "Mật khẩu – Đặt mật khẩu" đúng cho tài khoản Google chưa có mật khẩu.
    Người dùng đã đặt mật khẩu thật cho tài khoản Google thành công (05/12). **Chưa thử:** "Quên mật khẩu" với tài khoản Google.
    Nhánh `claude/google-account-password-wkxfrt` đã xóa.
-3. **2026-12-02 — Thiết kế gọn: đã deploy (commit 31aaf39), đã kiểm trên ksvtools.io.vn.** Mục "Cách dùng", "Lưu ý…", các mục Hướng dẫn, Người thực hiện/Lưu ý ở
+4. **2026-12-02 — Thiết kế gọn: đã deploy (commit 31aaf39), đã kiểm trên ksvtools.io.vn.** Mục "Cách dùng", "Lưu ý…", các mục Hướng dẫn, Người thực hiện/Lưu ý ở
    Giới thiệu thu gọn bằng `components/Fold.tsx` (details/summary, bấm tiêu đề mới mở; `OpenOnHash` mở mục khi có #id).
    "App làm được gì" → "Tính năng". Ủng hộ gộp vào Giới thiệu (`#ung-ho`, nút mở `DonateBox`), `/ung-ho` chỉ chuyển hướng;
    menu bỏ Ủng hộ, thêm **CaseWriter** (`/casewriter`, sắp ra mắt). Ảnh tác giả mờ, bấm mới rõ (`AuthorPhoto`). Công cụ
@@ -117,14 +126,10 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    Cùng ngày (2026-12-01): 4 app mở thư mục hiện lên trước (`ksv_explorer.py`), Tách hồ sơ gộp một thư mục mỗi hồ sơ —
    đã phát hành Tách hồ sơ 1.4.0, PDF sang Word 1.2.1, Sơ đồ tư duy 3.2.1, Cảnh sát chính tả 1.7.0 (chi tiết ở CLAUDE.md
    từng app). Câu hỏi cảnh báo Windows (SmartScreen): chỉ hết khi mua chứng thư ký số phần mềm; người dùng chưa quyết.
-4. **2026-11-30 — Công cụ "Cảnh sát chính tả" (`/cong-cu/canh-sat-chinh-ta`, app v1.6.0): đã đăng.** Bản cài ở kho công khai
+5. **2026-11-30 — Công cụ "Cảnh sát chính tả" (`/cong-cu/canh-sat-chinh-ta`, app v1.6.0): đã đăng.** Bản cài ở kho công khai
    `ksv-tools/canh-sat-chinh-ta-ban-cai` (`CanhSatChinhTa.zip` để tải, `CanhSatChinhTa.exe` cho nút cập nhật). App bắt kích hoạt
    bằng tài khoản như các app khác (`ksv_license.py` nay dùng ở 4 app). Ảnh thẻ tạm chép từ `mau-van-ban.jpg`.
 
-5. **2026-11-30 — Kích hoạt app theo tài khoản (chống chia sẻ file app): đã triển khai.** Apps Script phiên bản 7; web:
-   tải app không cần đăng nhập, `/tai-khoan` lấy mã kích hoạt, `/quan-tri` có số liệu, gỡ máy, tab "Máy đã kích hoạt" và
-   "Nhật ký". Đã phát hành EditPDF 1.3.0, Chuyển PDF sang Word 1.2.0, Sơ đồ tư duy 3.2.0. Người dùng quyết: file ở các bản
-   phát hành cũ giữ nguyên ("bản cũ không quan trọng"). Người dùng đã kích hoạt thành công bằng tài khoản quản trị (30/11).
 Việc treo, chưa quyết: xóa hẳn commit cũ còn chứa 4 PDF nội bộ (lịch sử đã viết lại và force-push, nhưng commit cũ vẫn mở được
 bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; đã đề xuất, người dùng chưa chọn.
 

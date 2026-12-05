@@ -4026,3 +4026,248 @@ a.tool-card:hover .tool-name {
     gap: 4px;
   }
 }
+
+/* ---- Trợ lý KSV (components/Assistant.tsx) ---- */
+.ast-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  min-width: 52px;
+  padding: 0 18px 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--band);
+  color: var(--band-ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
+  cursor: pointer;
+}
+.ast-fab:hover {
+  filter: brightness(1.15);
+}
+.ast-fab.is-open {
+  justify-content: center;
+  padding: 0;
+  font-size: 28px;
+  line-height: 1;
+}
+.ast-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 84px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  height: min(600px, calc(100vh - 110px));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.2);
+  overflow: hidden;
+}
+.ast-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--band);
+  color: var(--band-ink);
+}
+.ast-head b {
+  display: block;
+  font-size: 15.5px;
+}
+.ast-head span {
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+.ast-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.18);
+}
+.ast-x {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.ast-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg-2);
+}
+.ast-msg {
+  max-width: 88%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.ast-msg p {
+  margin: 0 0 6px;
+}
+.ast-msg p:last-of-type {
+  margin-bottom: 0;
+}
+.ast-msg ul {
+  margin: 4px 0 6px;
+  padding-left: 18px;
+}
+.ast-msg li {
+  margin: 2px 0;
+}
+.ast-me {
+  align-self: flex-end;
+  background: var(--navy);
+  color: var(--navy-ink);
+  border-bottom-right-radius: 3px;
+}
+.ast-bot {
+  align-self: flex-start;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 3px;
+}
+.ast-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ast-link {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ast-link:hover {
+  text-decoration: underline;
+}
+.ast-rate {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ast-rate:hover:not(:disabled) {
+  color: var(--ink-2);
+  text-decoration: underline;
+}
+.ast-rate:disabled {
+  cursor: default;
+}
+.ast-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ast-tips {
+  margin: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  max-height: 96px;
+  overflow-y: auto;
+}
+.ast-chip {
+  padding: 5px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.ast-chip:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.ast-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 4px;
+  border-top: 1px solid var(--line);
+}
+.ast-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+}
+.ast-form input:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: -1px;
+}
+.ast-note {
+  margin: 0;
+  padding: 2px 12px 8px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+@media (max-width: 640px) {
+  .ast-fab {
+    right: 14px;
+    bottom: 14px;
+  }
+  .ast-fab-label {
+    display: none;
+  }
+  .ast-fab:not(.is-open) {
+    padding: 0;
+    justify-content: center;
+  }
+  .ast-panel {
+    inset: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    border: 0;
+  }
+  .ast-panel + .ast-fab {
+    display: none;
+  }
+}
+@media print {
+  .ast-fab,
+  .ast-panel {
+    display: none;
+  }
+}

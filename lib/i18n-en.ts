@@ -819,4 +819,16 @@ export const EN: Record<string, string> = {
   "Điều quy chế (tham khảo)": "Regulation article (reference)",
   "Điều BLTTHS": "Criminal Procedure Code articles",
   "Liên quan": "Related",
+  // ---- Trợ lý KSV ----
+  "Hỏi trợ lý": "Ask the assistant",
+  "Đóng trợ lý": "Close the assistant",
+  "Trợ lý KSV": "KSV Assistant",
+  "Hướng dẫn dùng trang và công cụ": "Help with the site and tools (answers in Vietnamese)",
+  "Gõ câu hỏi…": "Type a question (in Vietnamese)…",
+  "Câu hỏi cho trợ lý": "Question for the assistant",
+  "Không nhập thông tin vụ án, tên người, hồ sơ.": "Do not enter case details, names or files.",
+  "Chưa đúng ý?": "Not helpful?",
+  "Đã ghi nhận": "Noted",
+  "Có phải anh/chị muốn hỏi:": "Did you mean:",
+  "Gửi": "Send",
 };
