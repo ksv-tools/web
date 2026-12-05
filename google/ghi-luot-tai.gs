@@ -779,10 +779,23 @@ function askAi_(b) {
   const provider = String(props.getProperty('AI_PROVIDER') || 'gemini').trim().toLowerCase();
   const key = props.getProperty(provider === 'claude' ? 'ANTHROPIC_API_KEY' : 'GEMINI_API_KEY');
   if (!key) return { ok: false, error: 'Trợ lý AI chưa được bật (thiếu khóa API).' };
-  const model = props.getProperty('AI_MODEL') || (provider === 'claude' ? 'claude-haiku-5-5' : 'gemini-3.8-flash');
+  const main = props.getProperty('AI_MODEL') || (provider === 'claude' ? 'claude-haiku-5-5' : 'gemini-3.8-flash');
+  // fast: web chờ mẫu chính quá 10 giây thì hỏi lại bằng mẫu nhẹ (nhanh hơn) — xem askAi trong components/Assistant.tsx.
+  const fast = !!b.fast && provider !== 'claude';
+  const model = fast ? (props.getProperty('AI_MODEL_FALLBACK') || 'gemini-3.5-flash-lite') : main;
 
-  const quota = aiQuota_(acc.email);
-  if (!quota.ok) return quota;
+  // Lần hỏi lại nhanh ngay sau một câu vừa tính lượt thì không tính thêm lượt.
+  const cache = CacheService.getScriptCache();
+  const waitKey = 'ai-wait-' + aiWho_(acc.email);
+  let quota;
+  if (fast && cache.get(waitKey)) {
+    cache.remove(waitKey);
+    quota = { ok: true, left: null, free: true };
+  } else {
+    quota = aiQuota_(acc.email);
+    if (!quota.ok) return quota;
+    if (!fast) cache.put(waitKey, '1', 60);
+  }
 
   // Lịch sử: tối đa 6 lượt gần nhất, xen kẽ người hỏi / trợ lý, bắt đầu bằng người hỏi.
   const turns = [];
@@ -801,7 +814,7 @@ function askAi_(b) {
   const system = AI_RULES + '\n\n# TÀI LIỆU LIÊN QUAN (trang web tự lọc theo câu hỏi)\n\n' + (ctx || '(không tìm thấy mục nào liên quan)');
   const r = provider === 'claude' ? callClaude_(key, model, system, turns) : callGemini_(key, model, system, turns);
   if (!r.ok) {
-    aiQuota_(acc.email, -1); // không tính lượt hỏi lỗi
+    if (!quota.free) aiQuota_(acc.email, -1); // không tính lượt hỏi lỗi
     return r;
   }
   sheetOf_(ASK_SHEET, ['Thời gian', 'Câu hỏi', 'Trang', 'Loại', 'Mục gần nhất']).appendRow([
@@ -815,8 +828,9 @@ function aiHttpError_(name, code, text) {
   console.error(name + ' ' + code + ': ' + String(text).slice(0, 500));
   const e = parseJson_(text).error || {};
   const why = ' (' + name + ' ' + code + (e.message ? ': ' + String(e.message).slice(0, 160) : '') + ')';
-  if (code === 429) return { ok: false, error: 'Trợ lý AI đang quá tải hoặc hết lượt miễn phí, thử lại sau ít phút.' + why };
-  if (code === 503 || code === 529) return { ok: false, error: 'Trợ lý AI đang bận, thử lại sau ít phút.' + why };
+  // retry: web có thể hỏi lại ngay bằng mẫu nhẹ.
+  if (code === 429) return { ok: false, retry: true, error: 'Trợ lý AI đang quá tải hoặc hết lượt miễn phí, thử lại sau ít phút.' + why };
+  if (code === 500 || code === 503 || code === 529) return { ok: false, retry: true, error: 'Trợ lý AI đang bận, thử lại sau ít phút.' + why };
   return { ok: false, error: 'Trợ lý AI gặp lỗi, thử lại sau.' + why };
 }
 
@@ -898,6 +912,12 @@ function callClaude_(key, model, system, turns) {
   };
 }
 
+/** Mã ngắn thay email khi đếm lượt (không lưu email). */
+function aiWho_(email) {
+  return Utilities.base64EncodeWebSafe(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, normEmail_(email))).slice(0, 16);
+}
+
 /**
  * Đếm lượt hỏi AI theo ngày: mỗi người AI_PER_DAY (quản trị không giới hạn), cả trang AI_DAILY_MAX.
  * step = -1 để trả lại một lượt (khi gọi AI lỗi).
@@ -915,8 +935,7 @@ function aiQuota_(email, step) {
       c = {};
     }
     if (c.d !== today) c = { d: today, all: 0, u: {} };
-    const who = Utilities.base64EncodeWebSafe(
-      Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, normEmail_(email))).slice(0, 16);
+    const who = aiWho_(email);
     const perDay = Number(props.getProperty('AI_PER_DAY') || 20);
     const maxAll = Number(props.getProperty('AI_DAILY_MAX') || 300);
     const mine = c.u[who] || 0;

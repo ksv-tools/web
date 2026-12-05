@@ -49,6 +49,51 @@ function logQuestion(q: string, path: string, kind: string, matched = "") {
 /** Các mục có thật trên trang: AI hay bịa đường dẫn, liên kết ngoài danh sách này chỉ hiện chữ. */
 const PAGES = /^\/((van-ban|cong-cu|huong-dan|dang-nhap|tai-khoan|gioi-thieu|bieu-mau|de-xuat|chinh-sach|casewriter)([/?#]|$)|[?#]|$)/;
 
+type AiResult = { ok: boolean; answer?: string; error?: string; left?: number | null; retry?: boolean };
+
+/** Mẫu AI chính quá 10 giây chưa trả lời thì hỏi thêm bằng mẫu nhẹ (fast); quá 30 giây thì báo không trả lời được. */
+const SWITCH_MS = 10_000;
+const GIVE_UP_MS = 30_000;
+
+function askServer(body: Record<string, unknown>, onSwitch: () => void): Promise<AiResult> {
+  return new Promise((resolve) => {
+    let done = false;
+    let fastSent = false;
+    let pending = 0;
+    const finish = (r: AiResult) => {
+      if (done) return;
+      done = true;
+      clearTimeout(switchTimer);
+      clearTimeout(giveUpTimer);
+      resolve(r);
+    };
+    const send = (fast: boolean) => {
+      pending++;
+      api("tro-ly-ai", { ...body, fast })
+        .then((r) => r as AiResult)
+        .catch((): AiResult => ({ ok: false, error: "Không kết nối được máy chủ, thử lại sau." }))
+        .then((r) => {
+          pending--;
+          if (r.ok) return finish(r);
+          if (!fast && r.retry && !fastSent) return goFast(); // mẫu chính bận: hỏi mẫu nhẹ ngay
+          if (pending === 0) finish(r);
+        });
+    };
+    const goFast = () => {
+      if (fastSent || done) return;
+      fastSent = true;
+      onSwitch();
+      send(true);
+    };
+    const switchTimer = setTimeout(goFast, SWITCH_MS);
+    const giveUpTimer = setTimeout(
+      () => finish({ ok: false, error: "Trợ lý AI chưa trả lời được câu này (quá 30 giây). Anh/chị thử hỏi lại sau ít phút." }),
+      GIVE_UP_MS,
+    );
+    send(false);
+  });
+}
+
 /** Liên kết [tên](đường dẫn): chỉ đường dẫn nội bộ tới trang có thật mới bấm được, còn lại hiện chữ. */
 function InlineLink({ part }: { part: string }) {
   const m = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part)!;
@@ -147,13 +192,9 @@ export function Assistant() {
     try {
       const prev = [...before].reverse().find((m) => m.from === "me" && m.text !== question)?.text ?? "";
       const ctx = await relatedContext(question, prev);
-      // Máy chủ AI có lúc treo: quá 90 giây thì thôi chờ.
-      const r = await Promise.race([
-        api("tro-ly-ai", { token: user.token, q: question, path, history, ctx }),
-        new Promise<{ ok: false; error: string; answer?: undefined; left?: undefined }>((ok) =>
-          setTimeout(() => ok({ ok: false, error: "Trợ lý AI trả lời quá lâu, anh/chị thử hỏi lại sau ít phút." }), 90_000),
-        ),
-      ]);
+      const r = await askServer({ token: user.token, q: question, path, history, ctx }, () =>
+        setMsgs((m) => m.map((x) => (x.from === "bot" && x.wait ? { ...x, text: "Đang thử cách nhanh hơn…" } : x))),
+      );
       if (r.ok && typeof r.answer === "string") {
         const left = typeof r.left === "number" && r.left <= 5 ? `\n*Còn ${r.left} câu hỏi AI hôm nay.*` : "";
         reply = { from: "bot", text: r.answer + left, ai: true, ask: question };

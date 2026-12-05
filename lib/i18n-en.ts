@@ -832,6 +832,7 @@ export const EN: Record<string, string> = {
   "Hướng dẫn dùng trang, hỏi đáp pháp luật (AI)": "Site help and legal Q&A (AI, answers in Vietnamese)",
   "Trả lời bởi AI, có thể sai — đối chiếu văn bản gốc trước khi dùng.": "Answered by AI and may be wrong — check the original document before use.",
   "Đang suy nghĩ…": "Thinking…",
+  "Đang thử cách nhanh hơn…": "Trying a faster way…",
   "Đã ghi nhận": "Noted",
   "Có phải anh/chị muốn hỏi:": "Did you mean:",
   "Gửi": "Send",
