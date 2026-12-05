@@ -210,6 +210,11 @@ function ResetForm({ onDone }: { onDone: () => void }) {
         Email đã đăng ký
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled={step === "code"} required />
       </label>
+      {step === "email" && (
+        <p className="auth-note">
+          Tài khoản đăng ký bằng Google chưa có mật khẩu cũng làm ở đây để đặt mật khẩu: mã gửi tới đúng hộp thư Gmail đó.
+        </p>
+      )}
       {step === "code" && (
         <>
           <p className="auth-note">Nếu email đã đăng ký, mã 6 số vừa được gửi tới hộp thư (kiểm tra cả thư rác).</p>

@@ -68,6 +68,7 @@ function doPost(e) {
       case 'me': return json_(me_(body));
       case 'reset-request': return json_(resetRequest_(body));
       case 'reset-confirm': return json_(resetConfirm_(body));
+      case 'set-password': return json_(setPassword_(body));
       case 'doc': return json_(getDoc_(body));
       case 'doc-upload': return json_(uploadDoc_(body));
       case 'doc-list': return json_(listDocs_(body));
@@ -123,18 +124,22 @@ function register_(b) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
+    // Email đã có tài khoản (kể cả tài khoản Google chưa có mật khẩu) thì không cho đăng ký đè: ai biết email cũng
+    // đặt được mật khẩu và chiếm tài khoản. Muốn thêm mật khẩu phải chứng minh sở hữu email (đăng nhập Google hoặc mã gửi qua email).
     const found = findAccount_(email);
     if (found && found.hash) return { ok: false, error: 'Email này đã đăng ký. Hãy đăng nhập hoặc dùng "Quên mật khẩu".' };
+    if (found) {
+      return { ok: false, error: 'Email này đã đăng ký bằng Google. Đăng nhập bằng Google rồi đặt mật khẩu ở trang Tài khoản, hoặc dùng "Quên mật khẩu" để nhận mã qua email.' };
+    }
     const salt = Utilities.getUuid();
     const hash = hash_(String(b.password), salt);
     const owner = isOwner_(email);
     const values = {
       email: email, name: clean_(b.name, 100), unit: clean_(b.unit, 150), role: clean_(b.role, 100), phone: clean_(b.phone, 30),
-      via: found ? found.via + ', mật khẩu' : 'Mật khẩu', status: found ? found.status : (owner ? ST_OK : ST_PENDING),
-      created: found ? found.created : new Date(), approved: owner ? new Date() : '', salt: salt, hash: hash,
+      via: 'Mật khẩu', status: owner ? ST_OK : ST_PENDING, created: new Date(), approved: owner ? new Date() : '', salt: salt, hash: hash,
     };
-    saveAccount_(found, values);
-    if (!found && !owner) notifyOwnerNew_(values);
+    saveAccount_(null, values);
+    if (!owner) notifyOwnerNew_(values);
     return { ok: true, status: values.status };
   } finally {
     lock.releaseLock();
@@ -200,11 +205,18 @@ function resetRequest_(b) {
   if (!throttle_('reset:' + email, 3)) return { ok: false, error: 'Đã gửi mã nhiều lần, thử lại sau ít phút.' };
   const acc = findAccount_(email);
   // Trả lời như nhau dù email có hay không, để không ai dò được email nào đã đăng ký.
-  if (acc && acc.hash) {
+  // Tài khoản Google (chưa có mật khẩu) cũng nhận mã: mã gửi tới đúng hộp thư nên chứng minh được người dùng sở hữu email.
+  if (acc) {
     const code = String(Math.floor(100000 + Math.random() * 900000));
-    saveAccount_(acc, { code: hash_(code, acc.salt), codeExp: new Date(Date.now() + 15 * 60 * 1000) });
-    mail_(email, SITE_NAME + ': mã đặt lại mật khẩu',
-      'Mã đặt lại mật khẩu của bạn là: ' + code + '\n\nMã có hiệu lực trong 15 phút. Nếu bạn không yêu cầu, hãy bỏ qua email này.');
+    const salt = acc.salt ? String(acc.salt) : Utilities.getUuid();
+    const patch = { code: hash_(code, salt), codeExp: new Date(Date.now() + 15 * 60 * 1000) };
+    if (!acc.salt) patch.salt = salt;
+    saveAccount_(acc, patch);
+    const first = !acc.hash;
+    mail_(email, SITE_NAME + (first ? ': mã đặt mật khẩu' : ': mã đặt lại mật khẩu'),
+      (first ? 'Tài khoản của bạn đang đăng nhập bằng Google. Mã để đặt mật khẩu (dùng cho đăng nhập bằng email và kích hoạt app) là: '
+        : 'Mã đặt lại mật khẩu của bạn là: ') + code +
+      '\n\nMã có hiệu lực trong 15 phút. Nếu bạn không yêu cầu, hãy bỏ qua email này.');
   }
   return { ok: true };
 }
@@ -219,8 +231,34 @@ function resetConfirm_(b) {
     return { ok: false, error: 'Mã không đúng hoặc đã hết hạn.' };
   }
   const salt = Utilities.getUuid();
-  saveAccount_(acc, { salt: salt, hash: hash_(String(b.password), salt), code: '', codeExp: '' });
+  saveAccount_(acc, { salt: salt, hash: hash_(String(b.password), salt), code: '', codeExp: '', via: withPassword_(acc.via) });
   return { ok: true };
+}
+
+/** Trang Tài khoản: đặt mật khẩu (tài khoản Google chưa có) hoặc đổi mật khẩu (phải nhập đúng mật khẩu cũ). */
+function setPassword_(b) {
+  const acc = accountFromToken_(b.token);
+  if (!acc) return { ok: false, error: 'Phiên đăng nhập đã hết hạn.', expired: true };
+  if (!throttle_('setpw:' + acc.email, 8)) return { ok: false, error: 'Thao tác quá nhiều lần, thử lại sau ít phút.' };
+  if (String(b.password || '').length < 8) return { ok: false, error: 'Mật khẩu cần ít nhất 8 ký tự.' };
+  if (acc.hash && hash_(String(b.current || ''), acc.salt) !== acc.hash) return { ok: false, error: 'Mật khẩu hiện tại không đúng.' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const salt = Utilities.getUuid();
+    saveAccount_(acc, { salt: salt, hash: hash_(String(b.password), salt), code: '', codeExp: '', via: withPassword_(acc.via) });
+    log_(acc.email, acc.hash ? 'Đổi mật khẩu' : 'Đặt mật khẩu', '');
+    return session_(findAccount_(acc.email));
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Cột "Cách đăng nhập" có thêm "mật khẩu" (giữ "Google" nếu có). */
+function withPassword_(via) {
+  via = String(via || '');
+  if (/mật khẩu/i.test(via)) return via;
+  return via ? via + ', mật khẩu' : 'Mật khẩu';
 }
 
 /** Menu: gửi email cho người đã được duyệt / từ chối mà chưa được báo. */
@@ -689,7 +727,7 @@ function secret_() {
 /* ======================= Tiện ích ======================= */
 
 function profile_(acc) {
-  return { email: acc.email, name: acc.name, unit: acc.unit, role: acc.role, via: acc.via, admin: isOwner_(acc.email) };
+  return { email: acc.email, name: acc.name, unit: acc.unit, role: acc.role, via: acc.via, admin: isOwner_(acc.email), pw: !!acc.hash };
 }
 
 function accounts_() {

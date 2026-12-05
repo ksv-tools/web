@@ -2,6 +2,14 @@
 
 Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất ở trên). Chi tiết từng thay đổi: `git log`.
 
+## 2026-11-30
+
+- **2026-11-30 — Nhóm "Án lệ" (GroupId/DocType `an-le`) trong Văn bản → Hình sự: 21 án lệ hình sự, xong, đã deploy.**
+  Danh sách theo anle.toaan.gov.vn (lọc lĩnh vực Hình sự): 01, 17–19, 28–30, 45–48, 57–59, 64–66, 73–76; đều còn hiệu lực.
+  File tải từ `anle.toaan.gov.vn/webcenter/ShowProperty?nodeId=/UCMServer/<mã TAND...>`; 01, 17–19 chỉ có .docx → dựng `.html`.
+  Án lệ 01 bản gốc ghi đủ họ tên → đã viết tắt, bỏ tên cha mẹ, số nhà. 86/2026/AL là KDTM (không đưa vào).
+  Chờ công bố: án lệ định tội xâm phạm quyền sở hữu công nghiệp (HĐTP thông qua 24/9/2026) — bổ sung khi có quyết định.
+
 ## 2026-11-29
 
 - **2026-11-29 — Công cụ "Tính thời hạn tố tụng": mới bắt đầu, dừng lại chờ người dùng.** Trên web các công cụ trừ Tách hồ sơ

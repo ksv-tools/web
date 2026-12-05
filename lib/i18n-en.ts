@@ -364,6 +364,23 @@ export const EN: Record<string, string> = {
   "Đang xử lý…": "Processing…",
   "Gửi mã qua email": "Email me a code",
   "Đặt mật khẩu mới": "Set new password",
+  "Tài khoản đăng ký bằng Google chưa có mật khẩu cũng làm ở đây để đặt mật khẩu: mã gửi tới đúng hộp thư Gmail đó.":
+    "Accounts registered with Google that have no password can also use this to set one: the code is sent to that Gmail inbox.",
+  "Đổi mật khẩu": "Change password",
+  "Đặt mật khẩu": "Set password",
+  "Tài khoản đã có mật khẩu: đăng nhập bằng email ở máy khác và kích hoạt app trực tiếp.":
+    "This account has a password: sign in with email on other computers and activate apps directly.",
+  "Tài khoản đang đăng nhập bằng Google, chưa có mật khẩu. Đặt mật khẩu để đăng nhập bằng email và kích hoạt app không cần lấy mã.":
+    "This account signs in with Google and has no password yet. Set one to sign in with email and activate apps without a code.",
+  "Đã đổi mật khẩu.": "Password changed.",
+  "Đã đặt mật khẩu. Từ nay đăng nhập được bằng email và mật khẩu này.":
+    "Password set. You can now sign in with your email and this password.",
+  "Mật khẩu hiện tại": "Current password",
+  "Lưu mật khẩu": "Save password",
+  "Đang lưu…": "Saving…",
+  "Hủy": "Cancel",
+  "Quên mật khẩu hiện tại? Đăng xuất rồi bấm “Quên mật khẩu?” ở trang Đăng nhập.":
+    "Forgot your current password? Sign out, then click “Forgot password?” on the Sign in page.",
   "Đang kiểm tra…": "Checking…",
   "Kiểm tra lại": "Check again",
   "Tiếp tục với Google (thử trên máy)": "Continue with Google (local test)",

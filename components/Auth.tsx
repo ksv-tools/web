@@ -25,6 +25,8 @@ export type User = {
   via?: string;
   /** Chủ Sheet: được tải văn bản nội bộ lên. */
   admin?: boolean;
+  /** Tài khoản đã có mật khẩu (đăng nhập bằng email, kích hoạt app). */
+  hasPassword?: boolean;
   status: string;
   token: string;
   /** Vé hết hạn lúc (ms). */
@@ -38,7 +40,7 @@ type ApiResult = {
   token?: string;
   until?: number;
   status?: string;
-  profile?: { email: string; name: string; unit?: string; role?: string; via?: string; admin?: boolean };
+  profile?: { email: string; name: string; unit?: string; role?: string; via?: string; admin?: boolean; pw?: boolean };
   [k: string]: unknown;
 };
 
@@ -77,6 +79,7 @@ function fromResult(r: ApiResult, picture: string | null): User | null {
     role: r.profile.role,
     via: r.profile.via,
     admin: r.profile.admin,
+    hasPassword: r.profile.pw,
     picture,
     status: r.status ?? STATUS_PENDING,
     token: r.token,
@@ -128,6 +131,8 @@ type Ctx = {
   /** Thông tin đơn vị gửi kèm khi đăng ký bằng Google. */
   setGoogleExtra: (x: Extra) => void;
   refresh: () => Promise<void>;
+  /** Đặt mật khẩu (tài khoản Google) hoặc đổi mật khẩu. Trả về lỗi, hoặc null nếu xong. */
+  setPassword: (current: string, password: string) => Promise<string | null>;
   signOut: () => void;
 };
 
@@ -141,6 +146,7 @@ const AuthCtx = createContext<Ctx>({
   register: async () => null,
   setGoogleExtra: () => {},
   refresh: async () => {},
+  setPassword: async () => null,
   signOut: () => {},
 });
 
@@ -244,6 +250,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     document.head.appendChild(s);
   }, [onGoogle, refresh]);
 
+  const setPassword = useCallback(
+    async (current: string, password: string) => {
+      const cur = readStored();
+      if (!cur) return "Cần đăng nhập lại.";
+      const r = await api("set-password", { token: cur.token, current, password });
+      if (r.expired) {
+        save(null);
+        return r.error ?? "Phiên đăng nhập đã hết hạn.";
+      }
+      const u = fromResult(r, cur.picture);
+      if (!u) return r.error ?? "Không đặt được mật khẩu. Thử lại sau.";
+      save(u);
+      return null;
+    },
+    [save],
+  );
+
   const value: Ctx = {
     user,
     ready,
@@ -256,6 +279,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       extra.current = x;
     },
     refresh,
+    setPassword,
     signOut,
   };
   return (
