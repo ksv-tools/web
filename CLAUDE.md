@@ -96,8 +96,8 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    **Đã làm (05/12, máy chính):** Apps Script thay mã commit e901fbf, đã lưu, triển khai **phiên bản 10** (URL giữ nguyên);
    gọi thử `set-password` không vé → trả "Phiên đăng nhập đã hết hạn" (không còn ghi dòng trống vào "Lượt tải").
    `/tai-khoan` trên ksvtools.io.vn hiện ô "Mật khẩu – Đặt mật khẩu" đúng cho tài khoản Google chưa có mật khẩu.
-   **Chưa thử:** bấm Đặt mật khẩu thật, "Quên mật khẩu" với tài khoản Google — người dùng tự thử.
-   Nhánh `claude/google-account-password-wkxfrt` trên GitHub xóa được.
+   Người dùng đã đặt mật khẩu thật cho tài khoản Google thành công (05/12). **Chưa thử:** "Quên mật khẩu" với tài khoản Google.
+   Nhánh `claude/google-account-password-wkxfrt` đã xóa.
 2. **2026-12-02 — Thiết kế gọn: đã deploy (commit 31aaf39), đã kiểm trên ksvtools.io.vn.** Mục "Cách dùng", "Lưu ý…", các mục Hướng dẫn, Người thực hiện/Lưu ý ở
    Giới thiệu thu gọn bằng `components/Fold.tsx` (details/summary, bấm tiêu đề mới mở; `OpenOnHash` mở mục khi có #id).
    "App làm được gì" → "Tính năng". Ủng hộ gộp vào Giới thiệu (`#ung-ho`, nút mở `DonateBox`), `/ung-ho` chỉ chuyển hướng;
