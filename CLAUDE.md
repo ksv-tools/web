@@ -20,12 +20,14 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Cập nhật Apps Script: sửa `google/ghi-luot-tai.gs` → commit, đẩy lên → mở trình biên tập Apps Script, thay toàn bộ mã
   (dán bằng clipboard không được; dùng `monaco.editor.getModels()[0]` + `executeEdits` với mã lấy từ
   `raw.githubusercontent.com/ksv-tools/web/<sha>/google/ghi-luot-tai.gs`) → Ctrl+S → kiểm tra đã lưu bằng cách tải lại trang →
-  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 10**.
+  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 11**.
 - Lỗi máy chủ trả `Máy chủ gặp lỗi, thử lại sau. (<chi tiết>)` — đọc phần trong ngoặc để biết nguyên nhân.
 
 ### Tài khoản (Hướng A, đã chốt)
 - Đăng ký email + mật khẩu (SHA-256 ×1000 có muối) hoặc Google (GIS, xác minh qua tokeninfo). Người quản trị duyệt.
-- Sheet "Tài khoản", 16 cột (cột 16 = "Văn bản đã lưu", JSON). Trạng thái: Chờ duyệt / Đã duyệt / Từ chối / Khóa.
+- Sheet "Tài khoản", 17 cột (cột 16 = "Văn bản đã lưu", JSON; cột 17 = "Tên đăng nhập").
+- Ô đăng nhập nhận email hoặc tên đăng nhập (có @ là email); app kích hoạt cũng vậy. Tên đặt lúc đăng ký hoặc ở `/tai-khoan`
+  (`UsernamePanel`, action `set-username`). Tên `admin`, `quantri`, `root`… (`RESERVED_USERS`) chỉ người quản trị đặt được. Trạng thái: Chờ duyệt / Đã duyệt / Từ chối / Khóa.
 - Vé đăng nhập ký HMAC; tài khoản đã duyệt hạn 3650 ngày (người dùng yêu cầu "vô thời hạn"), chờ duyệt 30 ngày.
 - Duyệt trên web ở `/quan-tri` (`AdminAccounts`, action `acc-list`/`acc-set`, duyệt/từ chối gửi email ngay) hoặc trong Sheet + menu.
 - Chỉ chặn **dùng app** (kích hoạt trong app) và **văn bản nội bộ**; tải app và văn bản công khai không cần đăng nhập.
@@ -87,7 +89,10 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-1. **2026-12-05 — Mật khẩu cho tài khoản Google, vá đăng ký: web đã deploy; Apps Script đã cập nhật phiên bản 10 (05/12, máy chính).**
+1. **2026-12-05 — Đăng nhập bằng tên đăng nhập, tên "admin" cho quản trị: đã deploy (commit 9d4fa2f), Apps Script phiên bản 11.**
+   Đã kiểm trên ksvtools.io.vn: máy chủ trả đúng lỗi mới, `/tai-khoan` có mục "Tên đăng nhập". **Chưa làm:** người dùng tự đặt
+   tên `admin` cho tài khoản quản trị ở `/tai-khoan` rồi thử đăng nhập bằng `admin` + mật khẩu.
+2. **2026-12-05 — Mật khẩu cho tài khoản Google, vá đăng ký: web đã deploy; Apps Script đã cập nhật phiên bản 10 (05/12, máy chính).**
    `register_` không cho đăng ký đè email đã có tài khoản (trước đây tài khoản Google chưa có mật khẩu bị ai biết email cũng
    đặt được mật khẩu và chiếm tài khoản). Thêm action `set-password` (`setPassword_`: đã đăng nhập; có mật khẩu thì phải nhập
    mật khẩu cũ; ghi Nhật ký), `profile_` trả `pw` (đã có mật khẩu). "Quên mật khẩu" (`reset-request`) nay gửi mã cả cho tài
@@ -98,7 +103,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    `/tai-khoan` trên ksvtools.io.vn hiện ô "Mật khẩu – Đặt mật khẩu" đúng cho tài khoản Google chưa có mật khẩu.
    Người dùng đã đặt mật khẩu thật cho tài khoản Google thành công (05/12). **Chưa thử:** "Quên mật khẩu" với tài khoản Google.
    Nhánh `claude/google-account-password-wkxfrt` đã xóa.
-2. **2026-12-02 — Thiết kế gọn: đã deploy (commit 31aaf39), đã kiểm trên ksvtools.io.vn.** Mục "Cách dùng", "Lưu ý…", các mục Hướng dẫn, Người thực hiện/Lưu ý ở
+3. **2026-12-02 — Thiết kế gọn: đã deploy (commit 31aaf39), đã kiểm trên ksvtools.io.vn.** Mục "Cách dùng", "Lưu ý…", các mục Hướng dẫn, Người thực hiện/Lưu ý ở
    Giới thiệu thu gọn bằng `components/Fold.tsx` (details/summary, bấm tiêu đề mới mở; `OpenOnHash` mở mục khi có #id).
    "App làm được gì" → "Tính năng". Ủng hộ gộp vào Giới thiệu (`#ung-ho`, nút mở `DonateBox`), `/ung-ho` chỉ chuyển hướng;
    menu bỏ Ủng hộ, thêm **CaseWriter** (`/casewriter`, sắp ra mắt). Ảnh tác giả mờ, bấm mới rõ (`AuthorPhoto`). Công cụ
@@ -112,40 +117,14 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    Cùng ngày (2026-12-01): 4 app mở thư mục hiện lên trước (`ksv_explorer.py`), Tách hồ sơ gộp một thư mục mỗi hồ sơ —
    đã phát hành Tách hồ sơ 1.4.0, PDF sang Word 1.2.1, Sơ đồ tư duy 3.2.1, Cảnh sát chính tả 1.7.0 (chi tiết ở CLAUDE.md
    từng app). Câu hỏi cảnh báo Windows (SmartScreen): chỉ hết khi mua chứng thư ký số phần mềm; người dùng chưa quyết.
-3. **2026-11-30 — Công cụ "Cảnh sát chính tả" (`/cong-cu/canh-sat-chinh-ta`, app v1.6.0): đã đăng.** Bản cài ở kho công khai
+4. **2026-11-30 — Công cụ "Cảnh sát chính tả" (`/cong-cu/canh-sat-chinh-ta`, app v1.6.0): đã đăng.** Bản cài ở kho công khai
    `ksv-tools/canh-sat-chinh-ta-ban-cai` (`CanhSatChinhTa.zip` để tải, `CanhSatChinhTa.exe` cho nút cập nhật). App bắt kích hoạt
    bằng tài khoản như các app khác (`ksv_license.py` nay dùng ở 4 app). Ảnh thẻ tạm chép từ `mau-van-ban.jpg`.
 
-4. **2026-11-30 — Kích hoạt app theo tài khoản (chống chia sẻ file app): đã triển khai.** Apps Script phiên bản 7; web:
+5. **2026-11-30 — Kích hoạt app theo tài khoản (chống chia sẻ file app): đã triển khai.** Apps Script phiên bản 7; web:
    tải app không cần đăng nhập, `/tai-khoan` lấy mã kích hoạt, `/quan-tri` có số liệu, gỡ máy, tab "Máy đã kích hoạt" và
    "Nhật ký". Đã phát hành EditPDF 1.3.0, Chuyển PDF sang Word 1.2.0, Sơ đồ tư duy 3.2.0. Người dùng quyết: file ở các bản
    phát hành cũ giữ nguyên ("bản cũ không quan trọng"). Người dùng đã kích hoạt thành công bằng tài khoản quản trị (30/11).
-5. **2026-11-30 — Công cụ "Tính thời hạn tạm giam" (`/cong-cu/thoi-han-tam-giam`): xong, đã deploy.** Làm ở máy phụ
-   (nhánh `tool/thoi-han-tam-giam`), người dùng bảo gộp vào `main` và đẩy lên ngay từ máy phụ. Trang
-   `app/cong-cu/thoi-han-tam-giam/page.tsx`, giao diện `components/DetentionCalc.tsx`, phần tính `lib/thoi-han-tam-giam/calc.ts`,
-   CSS `.tg-*` cuối `app/globals.css`. Hai ô như trang tính cũ người dùng quen dùng: ngày bắt đầu + thời hạn (tháng, ngày) − ngày
-   tạm giữ → ngày kết thúc; ngày bắt đầu + ngày kết thúc → số ngày. Ra câu ghi vào lệnh đúng mẫu + nút Sao chép; hạn đề nghị gia
-   hạn −10 ngày (Đ.173); 1 tháng = 30 ngày, không lùi ngày nghỉ (Đ.134). Ảnh thẻ tạm chép từ `thoi-han-to-tung.jpg`.
-   Công cụ đã đổi tên hiển thị thành **"Tính thời hạn tố tụng"** (slug/đường dẫn vẫn `thoi-han-tam-giam`), bỏ ô "Sắp có" `thoi-han-to-tung`: người dùng sẽ tích hợp dần các thời hạn khác vào công cụ này; quy định BLTTHS đã đối chiếu cho ô đó chuyển sang `docs/history.md` (mục 2026-11-29).
-   `next build` tự sinh `AGENTS.md` ở gốc kho (chưa commit) — xem có cần thêm vào `.gitignore`.
-   **Cùng ngày: thêm mục "Theo dõi bị can"** (`components/TrackPanel.tsx`) giống thẻ cùng tên của app `TinhTamGiam.exe`:
-   lưu localStorage `ksv-theo-doi-tam-giam:<email>`, **riêng tư theo tài khoản** (chưa đăng nhập thì chỉ hiện nút Đăng nhập,
-   đổi tài khoản/đăng xuất là ẩn ngay), không gửi lên máy chủ; Xuất/Nhập file JSON
-   để chuyển máy; nút "Thêm vào theo dõi" ở phần kết quả. Đã bỏ phương án đồng bộ mã hóa qua Apps Script (cột 17, `track-get/set`):
-   người dùng sửa Apps Script nhầm tài khoản Google nhiều lần, rồi chọn làm giống app exe. **Lưu ý:** Sheet "Ghi lượt tải" không
-   thuộc tài khoản ngu…@gmail.com; lúc thử có ghi 3–4 dòng trống vào trang "Lượt tải" (người dùng tự xóa).
-   **Giao diện (30/11, theo yêu cầu):** "Theo dõi bị can" gọn thành một nút gập/mở (`.tg-toggle`, có số bị can ở huy hiệu, tự mở khi bấm
-   "Thêm vào theo dõi"); chữ trang này dùng `--ink` (đậm), không dùng `--ink-2/--ink-3` vì mờ trên nền trắng; thêm ảnh bìa
-   (`PageHead image`, ảnh `thoi-han-tam-giam.jpg` 800×500 tạm, nên thay ảnh lớn hơn nếu người dùng muốn).
-   **Khung "Tuổi bị can" (01/12, theo yêu cầu):** nhập ngày sinh (+ ngày phạm tội, + ngày tính tuổi): tuổi, ngày đủ 14/16/18, thông báo
-   nổi bật nếu dưới 18 tuổi; ghi chú đỏ ở phần Kết quả khi bị can dưới 18 tuổi tại ngày bắt đầu tạm giam (`minorNote` trong
-   `DetentionCalc.tsx`, hàm tuổi trong `lib/thoi-han-tam-giam/calc.ts`: `ageOn`, `birthdayOf`, `ageGroup`). Căn cứ đã đối chiếu với
-   `blhs-hop-nhat.pdf` và `luat-tp-nctn-hop-nhat.pdf`: Đ.12 BLHS; **Luật Tư pháp người chưa thành niên 59/2024/QH15 (hiệu lực 01/01/2026,
-   thay Chương XXVIII BLTTHS cũ)**: Đ.3, 15, 25, Đ.35 khoản 5, **Đ.138** (tạm giam người chưa thành niên: 14–<16 chỉ tội ĐBNT/RNT; 16–<18 tội
-   NT do cố ý/RNT/ĐBNT; thời hạn tạm giam **không quá 1/2** thời hạn trong BLTTHS, khoản 5; sau tuyên án xem Đ.151 khoản 8). Tuổi: đủ tuổi vào
-   đúng ngày sinh nhật (sinh 29/02 → 01/03 năm không nhuận) — cách tính thông dụng, Đ.25 không quy định; khi phạm tội <18 mà tạm giam lúc đã
-   ≥18 chỉ cảnh báo "đối chiếu Luật". App `TinhTamGiam.exe` (máy phụ, thư mục "Tính tạm giam") có thẻ "Tuổi bị can" tương tự, làm trước.
-   **Việc có thể làm tiếp:** tự tính thời hạn tối đa một phần hai theo loại tội cho người chưa thành niên (hiện chỉ nhắc, chưa tính).
 Việc treo, chưa quyết: xóa hẳn commit cũ còn chứa 4 PDF nội bộ (lịch sử đã viết lại và force-push, nhưng commit cũ vẫn mở được
 bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; đã đề xuất, người dùng chưa chọn.
 
