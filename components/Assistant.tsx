@@ -13,7 +13,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { api, STATUS_OK, useAuth } from "@/components/Auth";
 import { DEFAULT_TIPS, PAGE_TIPS, type Entry } from "@/lib/tro-ly/kien-thuc";
 import { relatedContext } from "@/lib/tro-ly/loc";
-import { byId, MAYBE, search, SURE } from "@/lib/tro-ly/tim";
+import { byId, MAYBE, norm, search, SURE } from "@/lib/tro-ly/tim";
 
 type Msg =
   | { from: "me"; text: string }
@@ -29,6 +29,11 @@ type Msg =
       /** Đang chờ AI trả lời. */
       wait?: boolean;
     };
+
+/** Câu hỏi nhắc tới văn bản pháp luật (đã bỏ dấu). */
+const DOC_WORDS = / (van ban|thong tu|ttlt|nghi quyet|nghi dinh|bo luat|cong van|quy che|quy dinh|dieu \d+) /;
+/** Mục kho câu hỏi nói về cách dùng mục Văn bản: vẫn trả lời bằng kho. */
+const DOC_HOWTO = ["tim-van-ban", "luu-van-ban", "van-ban-noi-bo", "tai-van-ban", "de-xuat-van-ban"];
 
 const HELLO =
   "Chào anh/chị! Tôi là **Trợ lý KSV Tools**, hướng dẫn dùng trang web và các công cụ. Gõ câu hỏi hoặc bấm một gợi ý.";
@@ -217,7 +222,9 @@ export function Assistant() {
       (h) => h.score >= SURE || (h.score >= MAYBE && !["chao", "cam-on"].includes(h.e.id)),
     );
     const mine: Msg = { from: "me", text: question };
-    if (hits.length && hits[0].score >= SURE) {
+    // Hỏi tìm một văn bản cụ thể (không phải hỏi cách tìm): để AI chọn trong danh sách văn bản, kho câu hỏi hay khớp nhầm.
+    const findDoc = canAi && DOC_WORDS.test(` ${norm(question)} `) && !DOC_HOWTO.includes(hits[0]?.e.id ?? "");
+    if (hits.length && hits[0].score >= SURE && !findDoc) {
       setMsgs((m) => [...m, mine, { from: "bot", text: hits[0].e.a, entry: hits[0].e, ask: question }]);
       return;
     }
