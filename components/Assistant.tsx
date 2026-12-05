@@ -114,14 +114,15 @@ function InlineLink({ part }: { part: string }) {
 
 /** Chữ đơn giản: **đậm**, *nghiêng*, [liên kết](/đường-dẫn), dòng "- " thành gạch đầu dòng. */
 function Rich({ text }: { text: string }) {
-  const inline = (s: string) =>
+  // Chữ đậm/nghiêng có thể bọc liên kết (AI hay viết **[tên](/van-ban/xem?id=…)**) → xử lý lại phần bên trong.
+  const inline = (s: string): React.ReactNode[] =>
     s.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)\s]+\))/g).map((part, i) =>
       part.startsWith("[") && part.endsWith(")") ? (
         <InlineLink key={i} part={part} />
       ) : part.startsWith("**") ? (
-        <b key={i}>{part.slice(2, -2)}</b>
+        <b key={i}>{inline(part.slice(2, -2))}</b>
       ) : part.startsWith("*") && part.length > 2 ? (
-        <em key={i}>{part.slice(1, -1)}</em>
+        <em key={i}>{inline(part.slice(1, -1))}</em>
       ) : (
         <Fragment key={i}>{part}</Fragment>
       ),

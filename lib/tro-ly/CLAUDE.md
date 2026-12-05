@@ -17,8 +17,9 @@ CLAUDE.md gốc chỉ giữ một dòng trỏ về đây. Kho công khai: không
 ## Giai đoạn
 1. **Tra cứu, không AI** (đã deploy 05/12, commit 2007072, 366707e; Apps Script v12). Câu chưa trả lời được và nút
    "Chưa đúng ý?" ghi vào Sheet **"Hỏi trợ lý"** (không ghi ai hỏi).
-2. **AI trả lời tự do — đã deploy 05/12 (commit 182cf5e, 94732fb + chặn liên kết bịa), Apps Script phiên bản 14.** Chỉ tài khoản **đã duyệt**. Khi kho câu hỏi không có câu trả lời
-   chắc chắn, web gọi `tro-ly-ai` với câu hỏi + tối đa 6 lượt trước + `ctx` (đã lọc). Apps Script (`askAi_`) gọi
+2. **AI trả lời tự do — đã deploy 05/12 (commit 182cf5e … ad1d0b3), Apps Script phiên bản 16.** Chỉ tài khoản **đã duyệt**. Khi kho câu hỏi không có câu trả lời
+   chắc chắn — hoặc câu hỏi **tìm văn bản cụ thể** (`DOC_WORDS`: văn bản, thông tư, nghị quyết, điều N…; trừ các mục hướng dẫn
+   cách tìm/lưu/tải văn bản) — web gọi `tro-ly-ai` với câu hỏi + tối đa 6 lượt trước + `ctx` (đã lọc). Apps Script (`askAi_`) gọi
    **Gemini** (`callGemini_`, generateContent, `thinkingLevel: low`, an toàn `BLOCK_ONLY_HIGH`) hoặc **Claude**
    (`callClaude_`, Messages API), UrlFetchApp, không cần cấp quyền mới. Câu hỏi AI ghi vào "Hỏi trợ lý" loại "hỏi AI"
    (không ghi ai hỏi). Người dùng chọn **Gemini miễn phí trước**, Claude Haiku trả trước sau.
@@ -45,5 +46,12 @@ CLAUDE.md gốc chỉ giữ một dòng trỏ về đây. Kho công khai: không
 ## Luật
 - AI chỉ nói về trang và pháp luật chung; không bịa số điều, phải nhắc đối chiếu văn bản gốc; không tư vấn vụ án cụ thể.
 - Web chỉ cho bấm liên kết tới trang có thật (`PAGES` trong `Assistant.tsx`); liên kết khác AI viết ra chỉ hiện chữ.
-  Khung trợ lý thôi chờ sau 90 giây.
+  Liên kết nằm trong chữ đậm/nghiêng vẫn được nhận (`Rich` xử lý đệ quy).
+- Hỏi cách dùng trang/app: AI chỉ nói điều có trong mục "Hướng dẫn" gửi kèm, không bịa thông số; không có thì nói
+  "hướng dẫn trên trang chưa nói về việc này" (`AI_RULES` trong Apps Script).
+- Thời gian (`askServer` trong `Assistant.tsx`): quá **10 giây** gửi thêm yêu cầu `fast:true` (Apps Script dùng
+  `AI_MODEL_FALLBACK`, không trừ thêm lượt nhờ khóa cache `ai-wait-…` 60 giây), bản nào xong trước dùng bản đó; quá
+  **30 giây** báo "chưa trả lời được". Máy chủ trả `retry:true` (Gemini bận) thì chuyển mẫu nhẹ ngay.
+- Đo trên ksvtools.io.vn 05/12 (v16): hỏi cách dùng app 4,6 giây, đúng hướng dẫn; tìm văn bản tha tù trước thời hạn:
+  mẫu chính quá 10 giây → mẫu nhẹ trả lời ở giây 13,8, đúng 3 văn bản có thật.
 - Thêm chữ giao diện mới thì thêm dòng dịch ở `lib/i18n-en.ts`.
