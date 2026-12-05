@@ -47,7 +47,7 @@ export const ENTRIES: Entry[] = [
   {
     id: "chao",
     q: "Xin chào",
-    keys: ["xin chao", "chao", "hello", "hi", "alo", "chao ban", "chao tro ly"],
+    keys: ["xin chao", "chao", "hello", "hi", "alo", "chao ban"],
     a: "Chào anh/chị! Tôi là Trợ lý KSV Tools: hướng dẫn dùng trang web và các công cụ. Anh/chị gõ câu hỏi, hoặc bấm một gợi ý bên dưới.",
   },
   {

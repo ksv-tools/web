@@ -101,7 +101,9 @@ export function Assistant() {
     const question = q.trim();
     if (!question) return;
     setText("");
-    const hits = search(question, path).filter((h) => h.score >= MAYBE);
+    const hits = search(question, path).filter(
+      (h) => h.score >= SURE || (h.score >= MAYBE && !["chao", "cam-on"].includes(h.e.id)),
+    );
     let reply: Msg;
     if (hits.length && hits[0].score >= SURE) {
       reply = { from: "bot", text: hits[0].e.a, entry: hits[0].e, ask: question };
