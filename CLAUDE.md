@@ -89,15 +89,9 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-1. **2026-12-05 — Trợ lý KSV giai đoạn 1 (tra cứu, không AI): đã deploy (commit 2007072, 366707e), Apps Script phiên bản 12.**
-   Nút "Hỏi trợ lý" góc phải dưới mọi trang (`components/Assistant.tsx`, gắn ở `app/layout.tsx`, CSS `.ast-*` cuối `globals.css`).
-   Kho câu hỏi `lib/tro-ly/kien-thuc.ts` (~50 mục: câu hỏi, từ khóa không dấu, trả lời, link, trang; `PAGE_TIPS` = gợi ý theo
-   trang), bộ tìm `lib/tro-ly/tim.ts` (bỏ dấu, viết tắt mk/tk/vb…, chấm điểm; `SURE`=3 trả lời thẳng, `MAYBE`=2 đưa 3 câu gần đúng).
-   Câu chưa trả lời được và nút "Chưa đúng ý?" gửi action `tro-ly-log` → Sheet **"Hỏi trợ lý"** (không ghi ai hỏi) để bổ sung kho.
-   Apps Script (`askLog_`; `logDownload_` từ chối action lạ để không ghi dòng trống vào "Lượt tải") đã kiểm trên máy chủ thật;
-   Sheet "Hỏi trợ lý" có dòng thử "(thử máy chủ – có thể xóa dòng này)". Sửa nội dung trang/công cụ thì sửa mục tương ứng trong kho câu hỏi.
-   Giai đoạn 2 (AI trả lời tự do qua Apps Script, Gemini hoặc Claude Haiku, chỉ người đăng nhập, ~20 câu/ngày) và 3 (hỏi văn bản
-   pháp luật) chưa làm, người dùng chưa chọn AI.
+1. **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) đã deploy,
+   Apps Script v12. Giai đoạn 2 (AI qua Apps Script: Gemini miễn phí trước, sau đổi Claude; web lọc trước) đã viết mã, **chưa deploy**: chờ người dùng
+   tạo khóa Gemini, dán vào Thuộc tính tập lệnh `GEMINI_API_KEY`. Giai đoạn 3 (hỏi nội dung văn bản) chưa làm.
 2. **2026-12-05 — Đăng nhập bằng tên đăng nhập, tên "admin" cho quản trị: đã deploy (commit 9d4fa2f), Apps Script phiên bản 11.**
    Đã kiểm trên ksvtools.io.vn: máy chủ trả đúng lỗi mới, `/tai-khoan` có mục "Tên đăng nhập". **Chưa làm:** người dùng tự đặt
    tên `admin` cho tài khoản quản trị ở `/tai-khoan` rồi thử đăng nhập bằng `admin` + mật khẩu.

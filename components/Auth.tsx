@@ -69,6 +69,16 @@ async function demoApi(action: string, body: Record<string, unknown>): Promise<A
   const email = String(body.email ?? "nguoidung@vidu.test");
   const profile = { email, name: String(body.name ?? "Người dùng thử"), unit: String(body.unit ?? ""), via: "Thử", admin: true };
   if (action === "doc") return { ok: false, error: "Chạy thử trên máy: chưa có máy chủ văn bản nội bộ." };
+  if (action === "tro-ly-ai") {
+    return {
+      ok: true,
+      left: 3,
+      answer:
+        `(Chạy thử, không gọi AI thật) Câu hỏi: **${String(body.q).slice(0, 80)}**\nMục lọc được gửi kèm ` +
+        `(${String(body.ctx ?? "").length} ký tự):\n` +
+        (String(body.ctx ?? "").match(/^## .+$/gm) ?? ["(không có)"]).map((h) => `- ${h.slice(3)}`).join("\n"),
+    };
+  }
   return { ok: true, token: "demo." + Date.now(), until: Date.now() + 3650 * 864e5, status: STATUS_OK, profile };
 }
 

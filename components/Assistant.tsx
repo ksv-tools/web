@@ -2,24 +2,39 @@
 
 /**
  * Trợ lý KSV: nút tròn góc phải dưới, mở khung hỏi đáp về cách dùng trang và công cụ.
- * Giai đoạn 1: tra trong kho kiến thức lib/tro-ly/kien-thuc.ts, không dùng AI, không gửi câu hỏi đi đâu —
- * trừ câu trợ lý chưa trả lời được (hoặc người dùng báo "chưa đúng ý"), ghi vào Sheet "Hỏi trợ lý" để bổ sung.
+ * Giai đoạn 1: tra trong kho kiến thức lib/tro-ly/kien-thuc.ts, không dùng AI. Câu chưa trả lời được (hoặc người dùng
+ * báo "chưa đúng ý") ghi vào Sheet "Hỏi trợ lý" để bổ sung.
+ * Giai đoạn 2: tài khoản đã duyệt hỏi được AI (action tro-ly-ai) khi kho không có câu trả lời chắc chắn.
+ * Ghi chú đầy đủ: lib/tro-ly/CLAUDE.md.
  */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { api } from "@/components/Auth";
+import { api, STATUS_OK, useAuth } from "@/components/Auth";
 import { DEFAULT_TIPS, PAGE_TIPS, type Entry } from "@/lib/tro-ly/kien-thuc";
+import { relatedContext } from "@/lib/tro-ly/loc";
 import { byId, MAYBE, search, SURE } from "@/lib/tro-ly/tim";
 
 type Msg =
   | { from: "me"; text: string }
-  | { from: "bot"; text: string; entry?: Entry; choices?: Entry[]; ask?: string; rated?: boolean };
+  | {
+      from: "bot";
+      text: string;
+      entry?: Entry;
+      choices?: Entry[];
+      ask?: string;
+      rated?: boolean;
+      /** Câu trả lời do AI viết. */
+      ai?: boolean;
+      /** Đang chờ AI trả lời. */
+      wait?: boolean;
+    };
 
 const HELLO =
   "Chào anh/chị! Tôi là **Trợ lý KSV Tools**, hướng dẫn dùng trang web và các công cụ. Gõ câu hỏi hoặc bấm một gợi ý.";
 const NOT_FOUND =
   "Tôi chưa có câu trả lời cho câu này. Câu hỏi đã được ghi lại để bổ sung. Anh/chị thử hỏi cách khác, xem trang Hướng dẫn, hoặc liên hệ người quản trị.";
+const AI_HINT = "\n*Đăng nhập bằng tài khoản đã duyệt để hỏi Trợ lý AI (cả câu hỏi pháp luật).*";
 
 function tipsFor(path: string): Entry[] {
   const ids = PAGE_TIPS.find((t) => path.startsWith(t.prefix))?.ids ?? DEFAULT_TIPS;
@@ -31,11 +46,26 @@ function logQuestion(q: string, path: string, kind: string, matched = "") {
   void api("tro-ly-log", { q: q.slice(0, 300), path, kind, matched }).catch(() => undefined);
 }
 
-/** Chữ đơn giản: **đậm**, *nghiêng*, dòng "- " thành gạch đầu dòng. */
+/** Liên kết [tên](đường dẫn): chỉ đường dẫn nội bộ ("/...", không "//") mới bấm được, còn lại hiện chữ. */
+function InlineLink({ part }: { part: string }) {
+  const m = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part)!;
+  const internal = m[2].startsWith("/") && !m[2].startsWith("//");
+  return internal ? (
+    <Link href={m[2]} className="ast-inline-link">
+      {m[1]}
+    </Link>
+  ) : (
+    <>{m[1]}</>
+  );
+}
+
+/** Chữ đơn giản: **đậm**, *nghiêng*, [liên kết](/đường-dẫn), dòng "- " thành gạch đầu dòng. */
 function Rich({ text }: { text: string }) {
   const inline = (s: string) =>
-    s.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) =>
-      part.startsWith("**") ? (
+    s.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)\s]+\))/g).map((part, i) =>
+      part.startsWith("[") && part.endsWith(")") ? (
+        <InlineLink key={i} part={part} />
+      ) : part.startsWith("**") ? (
         <b key={i}>{part.slice(2, -2)}</b>
       ) : part.startsWith("*") && part.length > 2 ? (
         <em key={i}>{part.slice(1, -1)}</em>
@@ -58,8 +88,10 @@ function Rich({ text }: { text: string }) {
       list = [];
     }
   };
-  for (const l of lines) {
+  for (const raw of lines) {
+    const l = raw.replace(/^\s*[*•]\s+/, "- ").replace(/^#+\s*/, "");
     if (l.startsWith("- ")) list.push(l.slice(2));
+    else if (!l.trim()) flush();
     else {
       flush();
       out.push(<p key={`p${out.length}`}>{inline(l)}</p>);
@@ -71,6 +103,8 @@ function Rich({ text }: { text: string }) {
 
 export function Assistant() {
   const path = usePathname() || "/";
+  const { user } = useAuth();
+  const canAi = !!user && user.status === STATUS_OK;
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", text: HELLO }]);
   const [text, setText] = useState("");
@@ -97,24 +131,61 @@ export function Assistant() {
 
   const answer = (e: Entry): Msg => ({ from: "bot" as const, text: e.a, entry: e });
 
+  /** Hỏi AI: thêm ô "đang trả lời", gửi kèm vài lượt trước, rồi thay bằng câu trả lời. */
+  const askAi = async (question: string, before: Msg[]) => {
+    if (!user) return;
+    const history = before
+      .slice(1)
+      .filter((m) => !(m.from === "bot" && (m.wait || m.choices)))
+      .slice(-6)
+      .map((m) => ({ role: m.from === "me" ? "user" : "assistant", text: m.text }));
+    setMsgs((m) => [...m, { from: "bot", text: "Đang suy nghĩ…", wait: true }]);
+    let reply: Msg;
+    try {
+      const prev = [...before].reverse().find((m) => m.from === "me" && m.text !== question)?.text ?? "";
+      const ctx = await relatedContext(question, prev);
+      const r = await api("tro-ly-ai", { token: user.token, q: question, path, history, ctx });
+      if (r.ok && typeof r.answer === "string") {
+        const left = typeof r.left === "number" && r.left <= 5 ? `\n*Còn ${r.left} câu hỏi AI hôm nay.*` : "";
+        reply = { from: "bot", text: r.answer + left, ai: true, ask: question };
+      } else {
+        reply = { from: "bot", text: r.error || "Trợ lý AI gặp lỗi, thử lại sau." };
+      }
+    } catch {
+      reply = { from: "bot", text: "Không kết nối được máy chủ, thử lại sau." };
+    }
+    setMsgs((m) => [...m.filter((x) => !(x.from === "bot" && x.wait)), reply]);
+  };
+
+  const busy = msgs.some((m) => m.from === "bot" && m.wait);
+
   const ask = (q: string) => {
     const question = q.trim();
-    if (!question) return;
+    if (!question || busy) return;
     setText("");
     const hits = search(question, path).filter(
       (h) => h.score >= SURE || (h.score >= MAYBE && !["chao", "cam-on"].includes(h.e.id)),
     );
-    let reply: Msg;
+    const mine: Msg = { from: "me", text: question };
     if (hits.length && hits[0].score >= SURE) {
-      reply = { from: "bot", text: hits[0].e.a, entry: hits[0].e, ask: question };
-    } else if (hits.length) {
+      setMsgs((m) => [...m, mine, { from: "bot", text: hits[0].e.a, entry: hits[0].e, ask: question }]);
+      return;
+    }
+    if (canAi) {
+      const before = [...msgs, mine];
+      setMsgs(before);
+      void askAi(question, before);
+      return;
+    }
+    let reply: Msg;
+    if (hits.length) {
       reply = { from: "bot", text: "Có phải anh/chị muốn hỏi:", choices: hits.slice(0, 3).map((h) => h.e), ask: question };
       logQuestion(question, path, "gần đúng", hits[0].e.id);
     } else {
-      reply = { from: "bot", text: NOT_FOUND };
+      reply = { from: "bot", text: NOT_FOUND + AI_HINT };
       logQuestion(question, path, "không có");
     }
-    setMsgs((m) => [...m, { from: "me", text: question }, reply]);
+    setMsgs((m) => [...m, mine, reply]);
   };
 
   const pick = (e: Entry) => setMsgs((m) => [...m, { from: "me", text: e.q }, answer(e)]);
@@ -123,6 +194,12 @@ export function Assistant() {
     const m = msgs[i];
     if (m.from !== "bot" || m.rated) return;
     logQuestion(m.ask || m.entry?.q || "", path, "chưa đúng ý", m.entry?.id);
+    if (canAi && m.ask && !m.ai && !busy) {
+      const before = msgs.map((x, j) => (j === i ? { ...x, rated: true } : x));
+      setMsgs(before);
+      void askAi(m.ask, before);
+      return;
+    }
     setMsgs((all) => [
       ...all.map((x, j) => (j === i ? { ...x, rated: true } : x)),
       { from: "bot", text: "Cảm ơn anh/chị, câu hỏi đã được ghi lại để bổ sung. Anh/chị thử hỏi cách khác, hoặc chọn một gợi ý:" },
@@ -143,7 +220,7 @@ export function Assistant() {
             </span>
             <div>
               <b>Trợ lý KSV</b>
-              <span>Hướng dẫn dùng trang và công cụ</span>
+              <span>{canAi ? "Hướng dẫn dùng trang, hỏi đáp pháp luật (AI)" : "Hướng dẫn dùng trang và công cụ"}</span>
             </div>
             <button type="button" className="ast-x" onClick={() => setOpen(false)} aria-label="Đóng trợ lý">
               ×
@@ -157,8 +234,9 @@ export function Assistant() {
                   {m.text}
                 </div>
               ) : (
-                <div key={i} className="ast-msg ast-bot">
+                <div key={i} className={`ast-msg ast-bot${m.wait ? " ast-wait" : ""}`}>
                   <Rich text={m.text} />
+                  {m.ai && <p className="ast-ai-note">Trả lời bởi AI, có thể sai — đối chiếu văn bản gốc trước khi dùng.</p>}
                   {m.choices && (
                     <div className="ast-chips">
                       {m.choices.map((c) => (
@@ -185,8 +263,8 @@ export function Assistant() {
                     </div>
                   )}
                   {m.entry && !["chao", "cam-on"].includes(m.entry.id) && (
-                    <button type="button" className="ast-rate" disabled={m.rated} onClick={() => notRight(i)}>
-                      {m.rated ? "Đã ghi nhận" : "Chưa đúng ý?"}
+                    <button type="button" className="ast-rate" disabled={m.rated || busy} onClick={() => notRight(i)}>
+                      {m.rated ? "Đã ghi nhận" : canAi && m.ask ? "Chưa đúng ý? Hỏi AI" : "Chưa đúng ý?"}
                     </button>
                   )}
                 </div>
@@ -216,10 +294,10 @@ export function Assistant() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Gõ câu hỏi…"
-              maxLength={300}
+              maxLength={canAi ? 1000 : 300}
               aria-label="Câu hỏi cho trợ lý"
             />
-            <button type="submit" className="btn btn-primary btn-sm" disabled={!text.trim()}>
+            <button type="submit" className="btn btn-primary btn-sm" disabled={!text.trim() || busy}>
               Gửi
             </button>
           </form>

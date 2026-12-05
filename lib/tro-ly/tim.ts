@@ -38,13 +38,13 @@ const SHORT: Record<string, string> = {
   ud: "ung dung",
   win: "windows",
 };
-const expand = (s: string) =>
+export const expand = (s: string) =>
   norm(s)
     .split(" ")
     .map((w) => SHORT[w] ?? w)
     .join(" ");
 
-const words = (s: string) => norm(s).split(" ").filter((w) => w.length > 1 && !STOP.has(w));
+export const words = (s: string) => norm(s).split(" ").filter((w) => w.length > 1 && !STOP.has(w));
 
 type Prepared = { e: Entry; phrases: string[]; tokens: Set<string> };
 
