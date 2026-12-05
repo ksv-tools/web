@@ -8,7 +8,7 @@ import { Avatar } from "./Avatar";
 import { DevicesPanel } from "./DevicesPanel";
 import { Icon } from "./Icon";
 import { PendingNotice } from "./LoginBox";
-import { PasswordPanel } from "./PasswordPanel";
+import { PasswordPanel, UsernamePanel } from "./PasswordPanel";
 import { SavedDocsPanel } from "./SavedDocsPanel";
 
 export function AccountView() {
@@ -23,6 +23,7 @@ export function AccountView() {
       <>
         <PendingNotice />
         <PasswordPanel />
+        <UsernamePanel />
         <SavedDocsPanel />
       </>
     );
@@ -47,6 +48,7 @@ export function AccountView() {
       <SavedDocsPanel />
       <DevicesPanel />
       <PasswordPanel />
+      <UsernamePanel />
       <div className="panel">
         <h3>Tài khoản</h3>
         <dl className="kv">

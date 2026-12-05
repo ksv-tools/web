@@ -390,6 +390,27 @@ export const EN: Record<string, string> = {
   "Không đăng nhập được.": "Could not sign in.",
   "Không đăng ký được.": "Could not register.",
   "Email hoặc mật khẩu không đúng.": "Incorrect email or password.",
+  "Email/tên đăng nhập hoặc mật khẩu không đúng.": "Incorrect email/username or password.",
+  "Email hoặc tên đăng nhập": "Email or username",
+  "Tên đăng nhập (không bắt buộc)": "Username (optional)",
+  "Tên đăng nhập": "Username",
+  "Đặt tên đăng nhập": "Set username",
+  "Đổi tên đăng nhập": "Change username",
+  "Lưu tên đăng nhập": "Save username",
+  "Bỏ tên đăng nhập": "Remove username",
+  "Đã bỏ tên đăng nhập.": "Username removed.",
+  "Đang dùng:": "Current:",
+  ". Ở ô đăng nhập gõ tên này hoặc email, cùng mật khẩu.": ". On the sign-in form, type this name or your email, with your password.",
+  "Chưa đặt. Đặt tên ngắn (ví dụ nguyenvana) để đăng nhập thay cho email; vẫn cần mật khẩu.":
+    "Not set. Choose a short name (e.g. nguyenvana) to sign in instead of your email; a password is still required.",
+  "Tài khoản chưa có mật khẩu: đặt mật khẩu ở mục Mật khẩu thì mới đăng nhập bằng tên này được.":
+    "This account has no password yet: set one under Password to sign in with this name.",
+  "3–30 ký tự: chữ không dấu, số, dấu chấm, gạch ngang, gạch dưới; không phân biệt hoa thường.":
+    "3–30 characters: unaccented letters, digits, dot, hyphen, underscore; not case-sensitive.",
+  "Tên đăng nhập này dành riêng, hãy chọn tên khác.": "This username is reserved, please choose another.",
+  "Tên đăng nhập đã có người dùng, hãy chọn tên khác.": "This username is taken, please choose another.",
+  "Tên đăng nhập 3–30 ký tự: chữ không dấu, số, dấu chấm, gạch ngang, gạch dưới; không có khoảng trắng, không có @.":
+    "Username: 3–30 characters, unaccented letters, digits, dot, hyphen, underscore; no spaces, no @.",
   "Đang tải…": "Loading…",
   "Trạng thái": "Status",
   "Đăng nhập bằng": "Signed in with",

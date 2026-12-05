@@ -91,3 +91,98 @@ export function PasswordPanel() {
     </div>
   );
 }
+
+/**
+ * Trang Tài khoản: tên đăng nhập, dùng thay email ở ô đăng nhập và khi kích hoạt app (vẫn cần mật khẩu).
+ * Tên "admin" và vài tên tương tự chỉ người quản trị đặt được.
+ */
+export function UsernamePanel() {
+  const { user, setUsername } = useAuth();
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [done, setDone] = useState("");
+  if (!user) return null;
+  const cur = user.username ?? "";
+
+  const save = async (name: string) => {
+    setBusy(true);
+    setErr("");
+    const r = await setUsername(name);
+    setBusy(false);
+    if (r) return setErr(r);
+    setOpen(false);
+    setDone(name ? `Đã lưu. Từ nay đăng nhập được bằng tên “${name.toLowerCase()}”.` : "Đã bỏ tên đăng nhập.");
+  };
+
+  return (
+    <div className="panel">
+      <div className="acc-head">
+        <h3>Tên đăng nhập</h3>
+        {!open && (
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={() => {
+              setOpen(true);
+              setDone("");
+              setErr("");
+            }}
+          >
+            {cur ? "Đổi tên đăng nhập" : "Đặt tên đăng nhập"}
+          </button>
+        )}
+      </div>
+      <p className="muted" style={{ margin: "4px 0 12px" }}>
+        {cur ? (
+          <>
+            Đang dùng: <b>{cur}</b>. Ở ô đăng nhập gõ tên này hoặc email, cùng mật khẩu.
+          </>
+        ) : (
+          "Chưa đặt. Đặt tên ngắn (ví dụ nguyenvana) để đăng nhập thay cho email; vẫn cần mật khẩu."
+        )}
+      </p>
+      {cur && !user.hasPassword && (
+        <p className="auth-note">Tài khoản chưa có mật khẩu: đặt mật khẩu ở mục Mật khẩu thì mới đăng nhập bằng tên này được.</p>
+      )}
+      {done && <p className="alert alert-ok">{done}</p>}
+      {open && (
+        <form
+          className="form auth-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void save(String(new FormData(e.currentTarget).get("username") ?? "").trim());
+          }}
+        >
+          <label>
+            Tên đăng nhập
+            <input
+              name="username"
+              defaultValue={cur}
+              autoCapitalize="none"
+              spellCheck={false}
+              pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,29}"
+              title="3–30 ký tự: chữ không dấu, số, dấu chấm, gạch ngang, gạch dưới"
+              required
+            />
+          </label>
+          <p className="auth-note">3–30 ký tự: chữ không dấu, số, dấu chấm, gạch ngang, gạch dưới; không phân biệt hoa thường.</p>
+          {err && <p className="alert alert-err">{err}</p>}
+          <div className="row-actions">
+            <button type="submit" className="btn btn-primary btn-sm" disabled={busy}>
+              {busy ? "Đang lưu…" : "Lưu tên đăng nhập"}
+            </button>
+            {cur && (
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => void save("")} disabled={busy}>
+                Bỏ tên đăng nhập
+              </button>
+            )}
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setOpen(false)} disabled={busy}>
+              Hủy
+            </button>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+}

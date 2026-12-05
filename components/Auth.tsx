@@ -27,6 +27,8 @@ export type User = {
   admin?: boolean;
   /** Tài khoản đã có mật khẩu (đăng nhập bằng email, kích hoạt app). */
   hasPassword?: boolean;
+  /** Tên đăng nhập (dùng thay email khi đăng nhập), "" nếu chưa đặt. */
+  username?: string;
   status: string;
   token: string;
   /** Vé hết hạn lúc (ms). */
@@ -40,7 +42,7 @@ type ApiResult = {
   token?: string;
   until?: number;
   status?: string;
-  profile?: { email: string; name: string; unit?: string; role?: string; via?: string; admin?: boolean; pw?: boolean };
+  profile?: { email: string; name: string; unit?: string; role?: string; via?: string; admin?: boolean; pw?: boolean; user?: string };
   [k: string]: unknown;
 };
 
@@ -80,6 +82,7 @@ function fromResult(r: ApiResult, picture: string | null): User | null {
     via: r.profile.via,
     admin: r.profile.admin,
     hasPassword: r.profile.pw,
+    username: r.profile.user ?? "",
     picture,
     status: r.status ?? STATUS_PENDING,
     token: r.token,
@@ -127,12 +130,14 @@ type Ctx = {
   /** Lỗi của lần đăng nhập Google gần nhất. */
   googleError: string;
   loginPassword: (email: string, password: string) => Promise<string | null>;
-  register: (data: Extra & { email: string; password: string }) => Promise<string | null>;
+  register: (data: Extra & { email: string; password: string; username?: string }) => Promise<string | null>;
   /** Thông tin đơn vị gửi kèm khi đăng ký bằng Google. */
   setGoogleExtra: (x: Extra) => void;
   refresh: () => Promise<void>;
   /** Đặt mật khẩu (tài khoản Google) hoặc đổi mật khẩu. Trả về lỗi, hoặc null nếu xong. */
   setPassword: (current: string, password: string) => Promise<string | null>;
+  /** Đặt / đổi / bỏ ("") tên đăng nhập. Trả về lỗi, hoặc null nếu xong. */
+  setUsername: (username: string) => Promise<string | null>;
   signOut: () => void;
 };
 
@@ -147,6 +152,7 @@ const AuthCtx = createContext<Ctx>({
   setGoogleExtra: () => {},
   refresh: async () => {},
   setPassword: async () => null,
+  setUsername: async () => null,
   signOut: () => {},
 });
 
@@ -203,7 +209,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   const register = useCallback(
-    async (data: Extra & { email: string; password: string }) => {
+    async (data: Extra & { email: string; password: string; username?: string }) => {
       const r = await api("register", data);
       if (!r.ok) return r.error ?? "Không đăng ký được.";
       // Đăng ký xong thì đăng nhập luôn (tài khoản ở trạng thái chờ duyệt).
@@ -267,6 +273,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [save],
   );
 
+  const setUsername = useCallback(
+    async (username: string) => {
+      const cur = readStored();
+      if (!cur) return "Cần đăng nhập lại.";
+      const r = await api("set-username", { token: cur.token, username });
+      if (r.expired) {
+        save(null);
+        return r.error ?? "Phiên đăng nhập đã hết hạn.";
+      }
+      const u = fromResult(r, cur.picture);
+      if (!u) return r.error ?? "Không lưu được tên đăng nhập. Thử lại sau.";
+      save(u);
+      return null;
+    },
+    [save],
+  );
+
   const value: Ctx = {
     user,
     ready,
@@ -280,6 +303,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     },
     refresh,
     setPassword,
+    setUsername,
     signOut,
   };
   return (

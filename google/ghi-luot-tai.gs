@@ -3,7 +3,7 @@
  * (Dòng trên giới hạn quyền: script chỉ đọc/ghi được đúng bảng tính chứa nó, không đụng tới bảng tính khác hay Google Drive.)
  *
  * KSV Tools – máy chủ nhỏ chạy bằng Apps Script trong Google Sheet:
- *  - Tài khoản: đăng ký (email + mật khẩu hoặc Google), người quản trị duyệt trong trang "Tài khoản", đăng nhập, quên mật khẩu.
+ *  - Tài khoản: đăng ký (email + mật khẩu hoặc Google; đặt thêm tên đăng nhập để đăng nhập thay email), người quản trị duyệt trong trang "Tài khoản", đăng nhập, quên mật khẩu.
  *  - Ghi lượt tải công cụ (trang "Lượt tải"), nhận đề xuất tài liệu (trang "Đề xuất").
  *  - Lưu và phát văn bản nội bộ (trang "Văn bản nội bộ") — chỉ cho tài khoản đã duyệt.
  *  - Kích hoạt app cài trên máy (trang "Thiết bị"): chỉ tài khoản đã duyệt, tối đa MAX_DEVICES máy mỗi tài khoản.
@@ -47,9 +47,11 @@ const ST_LOCK = 'Khóa';
 
 // Cột của trang "Tài khoản" (đếm từ 1).
 const ACC_HEAD = ['Email', 'Họ tên', 'Đơn vị', 'Chức vụ', 'Điện thoại', 'Cách đăng nhập', 'Trạng thái', 'Ngày đăng ký',
-  'Ngày duyệt', 'Ghi chú', 'Đã báo kết quả', 'Muối', 'Mã băm', 'Mã khôi phục', 'Hạn mã', 'Văn bản đã lưu'];
+  'Ngày duyệt', 'Ghi chú', 'Đã báo kết quả', 'Muối', 'Mã băm', 'Mã khôi phục', 'Hạn mã', 'Văn bản đã lưu', 'Tên đăng nhập'];
 const C = { email: 1, name: 2, unit: 3, role: 4, phone: 5, via: 6, status: 7, created: 8, approved: 9, note: 10,
-  notified: 11, salt: 12, hash: 13, code: 14, codeExp: 15, saved: 16 };
+  notified: 11, salt: 12, hash: 13, code: 14, codeExp: 15, saved: 16, user: 17 };
+// Tên đăng nhập dành riêng cho người quản trị (OWNER_EMAIL): người khác không đặt được, tránh giả danh quản trị.
+const RESERVED_USERS = ['admin', 'administrator', 'quantri', 'quan-tri', 'quan_tri', 'root', 'ksvtools', 'ksv-tools'];
 
 /* ======================= Điểm vào ======================= */
 
@@ -69,6 +71,7 @@ function doPost(e) {
       case 'reset-request': return json_(resetRequest_(body));
       case 'reset-confirm': return json_(resetConfirm_(body));
       case 'set-password': return json_(setPassword_(body));
+      case 'set-username': return json_(setUsername_(body));
       case 'doc': return json_(getDoc_(body));
       case 'doc-upload': return json_(uploadDoc_(body));
       case 'doc-list': return json_(listDocs_(body));
@@ -131,12 +134,18 @@ function register_(b) {
     if (found) {
       return { ok: false, error: 'Email này đã đăng ký bằng Google. Đăng nhập bằng Google rồi đặt mật khẩu ở trang Tài khoản, hoặc dùng "Quên mật khẩu" để nhận mã qua email.' };
     }
+    const user = normUser_(b.username);
+    if (user) {
+      const bad = userError_(user, email);
+      if (bad) return { ok: false, error: bad };
+    }
     const salt = Utilities.getUuid();
     const hash = hash_(String(b.password), salt);
     const owner = isOwner_(email);
     const values = {
       email: email, name: clean_(b.name, 100), unit: clean_(b.unit, 150), role: clean_(b.role, 100), phone: clean_(b.phone, 30),
       via: 'Mật khẩu', status: owner ? ST_OK : ST_PENDING, created: new Date(), approved: owner ? new Date() : '', salt: salt, hash: hash,
+      user: user,
     };
     saveAccount_(null, values);
     if (!owner) notifyOwnerNew_(values);
@@ -146,14 +155,43 @@ function register_(b) {
   }
 }
 
+/** Đăng nhập bằng email hoặc tên đăng nhập (ô `email` nhận cả hai: có @ là email). */
 function login_(b) {
-  const email = normEmail_(b.email);
-  if (!throttle_('login:' + email, 10)) return { ok: false, error: 'Đăng nhập sai quá nhiều lần, thử lại sau ít phút.' };
-  const acc = findAccount_(email);
-  if (!acc || !acc.hash || hash_(String(b.password || ''), acc.salt) !== acc.hash) {
-    return { ok: false, error: 'Email hoặc mật khẩu không đúng.' };
-  }
+  const id = normUser_(b.email);
+  const acc = checkLogin_(id, b.password);
+  if (acc === false) return { ok: false, error: 'Đăng nhập sai quá nhiều lần, thử lại sau ít phút.' };
+  if (!acc) return { ok: false, error: 'Email/tên đăng nhập hoặc mật khẩu không đúng.' };
   return session_(acc);
+}
+
+/** Kiểm tra email/tên đăng nhập + mật khẩu. Trả tài khoản, null nếu sai, false nếu thử quá nhiều lần. */
+function checkLogin_(id, password) {
+  if (!throttle_('login-id:' + id, 10)) return false;
+  const acc = findLogin_(id);
+  if (acc && !throttle_('login:' + acc.email, 10)) return false; // chặn cả khi xen kẽ email và tên đăng nhập
+  if (!acc || !acc.hash || hash_(String(password || ''), acc.salt) !== acc.hash) return null;
+  return acc;
+}
+
+/** Trang Tài khoản: đặt / đổi / bỏ tên đăng nhập (dùng thay email khi đăng nhập, kích hoạt app). */
+function setUsername_(b) {
+  const acc = accountFromToken_(b.token);
+  if (!acc) return { ok: false, error: 'Phiên đăng nhập đã hết hạn.', expired: true };
+  if (!throttle_('setuser:' + acc.email, 10)) return { ok: false, error: 'Thao tác quá nhiều lần, thử lại sau ít phút.' };
+  const user = normUser_(b.username);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    if (user) {
+      const bad = userError_(user, acc.email);
+      if (bad) return { ok: false, error: bad };
+    }
+    saveAccount_(acc, { user: user });
+    log_(acc.email, user ? 'Đặt tên đăng nhập' : 'Bỏ tên đăng nhập', user);
+    return session_(findAccount_(acc.email));
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /** Đăng nhập Google: lần đầu thì tạo tài khoản chờ duyệt (kèm thông tin đơn vị nếu người dùng điền). */
@@ -306,7 +344,7 @@ function listAccounts_(b) {
       email: String(r[C.email - 1]), name: String(r[C.name - 1]), unit: String(r[C.unit - 1]), role: String(r[C.role - 1]),
       phone: String(r[C.phone - 1]), via: String(r[C.via - 1]), status: String(r[C.status - 1] || ST_PENDING),
       created: iso(r[C.created - 1]), approved: iso(r[C.approved - 1]), note: String(r[C.note - 1]),
-      notified: iso(r[C.notified - 1]), owner: isOwner_(r[C.email - 1]),
+      notified: iso(r[C.notified - 1]), owner: isOwner_(r[C.email - 1]), user: String(r[C.user - 1] || ''),
       devices: !gh ? undefined : devices.filter(function (d) { return d.email === normEmail_(r[C.email - 1]); }).map(deviceView_),
     });
   }
@@ -492,11 +530,10 @@ function appActivate_(b) {
       acc = email ? findAccount_(email) : null;
       if (!acc) return { ok: false, error: 'Mã kích hoạt không đúng hoặc đã hết hạn.' };
     } else {
-      const email = normEmail_(b.email);
-      if (!throttle_('login:' + email, 10)) return { ok: false, error: 'Đăng nhập sai quá nhiều lần, thử lại sau ít phút.' };
-      acc = findAccount_(email);
-      if (!acc || !acc.hash || hash_(String(b.password || ''), acc.salt) !== acc.hash) {
-        return { ok: false, error: 'Email hoặc mật khẩu không đúng. Nếu bạn đăng nhập web bằng Google, hãy dùng mã kích hoạt.' };
+      acc = checkLogin_(normUser_(b.email), b.password);
+      if (acc === false) return { ok: false, error: 'Đăng nhập sai quá nhiều lần, thử lại sau ít phút.' };
+      if (!acc) {
+        return { ok: false, error: 'Email/tên đăng nhập hoặc mật khẩu không đúng. Nếu bạn đăng nhập web bằng Google, hãy dùng mã kích hoạt.' };
       }
     }
     if (acc.status !== ST_OK) {
@@ -727,7 +764,10 @@ function secret_() {
 /* ======================= Tiện ích ======================= */
 
 function profile_(acc) {
-  return { email: acc.email, name: acc.name, unit: acc.unit, role: acc.role, via: acc.via, admin: isOwner_(acc.email), pw: !!acc.hash };
+  return {
+    email: acc.email, name: acc.name, unit: acc.unit, role: acc.role, via: acc.via, admin: isOwner_(acc.email), pw: !!acc.hash,
+    user: String(acc.user || ''),
+  };
 }
 
 function accounts_() {
@@ -758,6 +798,38 @@ function findAccount_(email) {
     }
   }
   return null;
+}
+
+function normUser_(v) {
+  return String(v == null ? '' : v).trim().toLowerCase();
+}
+
+/** Tìm tài khoản theo tên đăng nhập (cột "Tên đăng nhập", không phân biệt hoa thường). */
+function findByUser_(user) {
+  user = normUser_(user);
+  if (!user) return null;
+  const rows = accounts_().getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    if (normUser_(rows[i][C.user - 1]) === user) return findAccount_(rows[i][C.email - 1]);
+  }
+  return null;
+}
+
+/** Ô đăng nhập: có @ là email, không có là tên đăng nhập. */
+function findLogin_(id) {
+  id = normUser_(id);
+  return id.indexOf('@') >= 0 ? findAccount_(id) : findByUser_(id);
+}
+
+/** Lỗi của tên đăng nhập định đặt cho tài khoản `email`, hoặc '' nếu dùng được. */
+function userError_(user, email) {
+  if (!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(user)) {
+    return 'Tên đăng nhập 3–30 ký tự: chữ không dấu, số, dấu chấm, gạch ngang, gạch dưới; không có khoảng trắng, không có @.';
+  }
+  if (RESERVED_USERS.indexOf(user) >= 0 && !isOwner_(email)) return 'Tên đăng nhập này dành riêng, hãy chọn tên khác.';
+  const other = findByUser_(user);
+  if (other && other.email !== normEmail_(email)) return 'Tên đăng nhập đã có người dùng, hãy chọn tên khác.';
+  return '';
 }
 
 /** Ghi tài khoản: `found` = null thì thêm dòng mới; ngược lại sửa các cột có trong `values`. */
@@ -870,6 +942,11 @@ function sheetOf_(name, header) {
     const text = name === ACCOUNT_SHEET || name === DEVICE_SHEET;
     if (name !== DOC_SHEET) sh.getRange('A:A').setNumberFormat(text ? '@' : 'dd/MM/yyyy HH:mm:ss');
     if (name === DEVICE_SHEET) sh.getRange('B:C').setNumberFormat('@');
+  }
+  if (name === ACCOUNT_SHEET && sh.getLastColumn() < header.length) {
+    // Bảng cũ thiếu cột mới (ví dụ "Tên đăng nhập"): ghi thêm tiêu đề, cột tên đăng nhập để dạng chữ.
+    sh.getRange(1, 1, 1, header.length).setValues([header]);
+    sh.getRange(1, C.user, sh.getMaxRows(), 1).setNumberFormat('@');
   }
   return sh;
 }

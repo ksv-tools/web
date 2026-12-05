@@ -61,8 +61,8 @@ function LoginForm({ onForgot }: { onForgot: () => void }) {
         }}
       >
         <label>
-          Email
-          <input name="email" type="email" autoComplete="email" required />
+          Email hoặc tên đăng nhập
+          <input name="email" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} required />
         </label>
         <label>
           Mật khẩu
@@ -113,7 +113,12 @@ function RegisterForm() {
           if (f.get("password") !== f.get("password2")) return setErr("Hai lần nhập mật khẩu không khớp.");
           setBusy(true);
           setErr(
-            (await register({ ...extra, email: String(f.get("email")), password: String(f.get("password")) })) ?? "",
+            (await register({
+              ...extra,
+              email: String(f.get("email")),
+              password: String(f.get("password")),
+              username: String(f.get("username") ?? "").trim(),
+            })) ?? "",
           );
           setBusy(false);
         }}
@@ -139,6 +144,18 @@ function RegisterForm() {
         <label>
           <span>Email <b className="req">*</b></span>
           <input name="email" type="email" autoComplete="email" required />
+        </label>
+        <label>
+          Tên đăng nhập (không bắt buộc)
+          <input
+            name="username"
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
+            pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,29}"
+            title="3–30 ký tự: chữ không dấu, số, dấu chấm, gạch ngang, gạch dưới"
+            placeholder="Ví dụ: nguyenvana – dùng thay email khi đăng nhập"
+          />
         </label>
         <div className="form-row">
           <label>
