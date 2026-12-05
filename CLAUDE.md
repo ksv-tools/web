@@ -20,7 +20,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Cập nhật Apps Script: sửa `google/ghi-luot-tai.gs` → commit, đẩy lên → mở trình biên tập Apps Script, thay toàn bộ mã
   (dán bằng clipboard không được; dùng `monaco.editor.getModels()[0]` + `executeEdits` với mã lấy từ
   `raw.githubusercontent.com/ksv-tools/web/<sha>/google/ghi-luot-tai.gs`) → Ctrl+S → kiểm tra đã lưu bằng cách tải lại trang →
-  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 9**.
+  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 10**.
 - Lỗi máy chủ trả `Máy chủ gặp lỗi, thử lại sau. (<chi tiết>)` — đọc phần trong ngoặc để biết nguyên nhân.
 
 ### Tài khoản (Hướng A, đã chốt)
@@ -87,19 +87,17 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-1. **2026-12-05 — Mật khẩu cho tài khoản Google, vá đăng ký: web đã deploy; Apps Script CHƯA cập nhật (cần phiên bản 10).**
+1. **2026-12-05 — Mật khẩu cho tài khoản Google, vá đăng ký: web đã deploy; Apps Script đã cập nhật phiên bản 10 (05/12, máy chính).**
    `register_` không cho đăng ký đè email đã có tài khoản (trước đây tài khoản Google chưa có mật khẩu bị ai biết email cũng
    đặt được mật khẩu và chiếm tài khoản). Thêm action `set-password` (`setPassword_`: đã đăng nhập; có mật khẩu thì phải nhập
    mật khẩu cũ; ghi Nhật ký), `profile_` trả `pw` (đã có mật khẩu). "Quên mật khẩu" (`reset-request`) nay gửi mã cả cho tài
    khoản Google (tạo muối nếu thiếu); đặt xong cột "Cách đăng nhập" thêm "mật khẩu" (`withPassword_`). Web: `components/PasswordPanel.tsx`
    ở `/tai-khoan` (Đặt / Đổi mật khẩu), `setPassword` trong `Auth.tsx`, ghi chú ở màn Quên mật khẩu.
-   **Việc còn lại:** người dùng cập nhật Apps Script theo quy trình ở mục Kiến trúc → phiên bản 10. Trước khi cập nhật, nút
-   Lưu mật khẩu báo lỗi và mỗi lần bấm ghi 1 dòng trống vào trang "Lượt tải" (action lạ rơi vào `logDownload_`).
-   Chưa thử với máy chủ thật.
-   **Bàn giao từ phiên đám mây (05/12):** commit e901fbf đã đẩy lên `main`, GitHub Actions dựng xong (thành công); phiên đám mây
-   không mở được ksvtools.io.vn nên **chưa kiểm trang thật** — máy chính: `git pull`, mở `/tai-khoan` (Ctrl+F5) xem ô "Mật khẩu",
-   rồi cùng người dùng cập nhật Apps Script phiên bản 10 và thử đặt mật khẩu bằng một tài khoản Google chưa có mật khẩu.
-   Xong thì sửa "Hiện ở **phiên bản 9**" ở mục Kiến trúc thành 10. Nhánh `claude/google-account-password-wkxfrt` trên GitHub xóa được.
+   **Đã làm (05/12, máy chính):** Apps Script thay mã commit e901fbf, đã lưu, triển khai **phiên bản 10** (URL giữ nguyên);
+   gọi thử `set-password` không vé → trả "Phiên đăng nhập đã hết hạn" (không còn ghi dòng trống vào "Lượt tải").
+   `/tai-khoan` trên ksvtools.io.vn hiện ô "Mật khẩu – Đặt mật khẩu" đúng cho tài khoản Google chưa có mật khẩu.
+   **Chưa thử:** bấm Đặt mật khẩu thật, "Quên mật khẩu" với tài khoản Google — người dùng tự thử.
+   Nhánh `claude/google-account-password-wkxfrt` trên GitHub xóa được.
 2. **2026-12-02 — Thiết kế gọn: đã deploy (commit 31aaf39), đã kiểm trên ksvtools.io.vn.** Mục "Cách dùng", "Lưu ý…", các mục Hướng dẫn, Người thực hiện/Lưu ý ở
    Giới thiệu thu gọn bằng `components/Fold.tsx` (details/summary, bấm tiêu đề mới mở; `OpenOnHash` mở mục khi có #id).
    "App làm được gì" → "Tính năng". Ủng hộ gộp vào Giới thiệu (`#ung-ho`, nút mở `DonateBox`), `/ung-ho` chỉ chuyển hướng;
