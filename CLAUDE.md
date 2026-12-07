@@ -99,7 +99,10 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    **Đợt 3 (commit bc73c6c): 133 văn bản hình sự còn lại 1996–2026** (không có PDF thì dựng bản .html từ file Word;
    7 văn bản có họ tên dùng bản che; văn bản trước 2016 ghi chú "theo bộ luật cũ – chỉ tham khảo"). Hết nhóm "công khai"
    trong danh mục nvks. Giữ lại chưa đăng: 321/QĐ-VKSTC (an toàn hệ thống thông tin), 240/QĐ-VKSTC, 09 và 39/TB-VKSTC,
-   449/V14 (chỉ đạo, góp ý nội bộ). Chưa đăng, chưa quyết: rút kinh nghiệm, liên ngành của đơn vị khác (nhóm nội bộ).
+   449/V14 (chỉ đạo, góp ý nội bộ).
+   **Đợt 4 (commit ed88bb0): 285 rút kinh nghiệm, liên ngành của đơn vị khác vào vùng nội bộ**, bản .html che tên (không dùng
+   PDF vì Sheet không chứa nổi). File ở `danh-sach-van-ban/tai-len-noi-bo/`; `/quan-tri` có nút "Tải nhiều file một lần"
+   (tên file = mã văn bản). **Chưa xong cho tới khi file được tải lên Sheet** — kiểm cột "Trên máy chủ" ở `/quan-tri`.
    **Việc tiếp:** các văn bản mới chưa có "Nội dung chính" (đã đặt tên sát để dễ tìm); kho văn bản 547 MB (GitHub Pages
    tối đa 1 GB, gần 800 MB thì tính chuyển Cloudflare R2), chỉ mục tìm kiếm 13 MB; báo văn bản mới hằng ngày chưa làm.
 1. **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) và
