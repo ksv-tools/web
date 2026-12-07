@@ -7,6 +7,35 @@ import type { DocTypeId, Effect, FieldId, GroupId, IssuerId, LegalDoc } from "./
 
 /** Văn bản đã có file toàn văn và nguồn của file. */
 const FILES: Record<string, string> = {
+  "hd-6-2025-vkstc": "File do người quản trị cung cấp",
+  "ct-3-2025-vkstc": "File do người quản trị cung cấp",
+  "cv-2766-2025-vkstc": "File do người quản trị cung cấp",
+  "hd-19-2025-vkstc": "File do người quản trị cung cấp",
+  "qc-13-2025-vkstc": "File do người quản trị cung cấp",
+  "qc-7-2025-vkstc": "File do người quản trị cung cấp",
+  "qc-6-2025-vkstc": "File do người quản trị cung cấp",
+  "qc-4-2025-vkstc": "File do người quản trị cung cấp",
+  "qc-3-2025-vkstc": "File do người quản trị cung cấp",
+  "qc-2-2025-vkstc": "File do người quản trị cung cấp",
+  "qd-337-2025-vkstc": "File do người quản trị cung cấp",
+  "ttlt-8-2025-vksndtc": "File do người quản trị cung cấp",
+  "hd-35-2025-vkstc": "File do người quản trị cung cấp",
+  "hd-40-2025-vkstc": "File do người quản trị cung cấp",
+  "hd-43-2025-vkstc": "File do người quản trị cung cấp",
+  "cv-92-2026-tandtc": "File do người quản trị cung cấp",
+  "cv-851-2026-vkstc": "File do người quản trị cung cấp",
+  "hd-8-2026-vkstc": "File do người quản trị cung cấp",
+  "tb-102-2026-vkstc": "File do người quản trị cung cấp",
+  "qc-9-2026-vkstc": "File do người quản trị cung cấp",
+  "tt-9-2026-vkstc": "File do người quản trị cung cấp",
+  "ttlt-6-2026-bca": "File do người quản trị cung cấp",
+  "cv-3620-2026-vkstc": "File do người quản trị cung cấp",
+  "ttlt-12-2026-vksndtc": "File do người quản trị cung cấp",
+  "tb-243-2026-vkstc": "File do người quản trị cung cấp",
+  "tt-14-2026-vkstc": "File do người quản trị cung cấp",
+  "cv-5479-2026-vkstc": "File do người quản trị cung cấp",
+  "kh-178-2026-vkstc": "File do người quản trị cung cấp",
+  "cv-732-2026-tandtc": "File do người quản trị cung cấp",
   "cv-662-2026-tandtc": "Bản scan đăng tại fdvn.vn (có logo FDVN)",
   "cv-163-2024-tandtc": "Bản scan đăng tại fdvn.vn (có logo FDVN)",
   "cv-4688-2020-vkstc": "Bản scan đăng tại fdvn.vn (có logo FDVN)",
@@ -493,6 +522,31 @@ const ROWS: Row[] = [
   ["an-le-76-2025", "an-le", "Án lệ số 76/2025/AL – Tịch thu công cụ, phương tiện phạm tội chưa sang tên", "76/2025/AL",
     "Về việc tịch thu sung vào ngân sách Nhà nước công cụ, phương tiện dùng vào việc phạm tội chưa sang tên", "2025-12-25", "hdtp", "an-le", "con",
     "Công bố theo Quyết định số 339a/QĐ-CA ngày 25/12/2025 của Chánh án TANDTC. Nguồn án lệ: Bản án hình sự phúc thẩm số 282/2021/HS-PT ngày 06/12/2021 của Tòa án nhân dân tỉnh Đồng Nai về vụ án “Cướp tài sản”, “Bắt giữ người trái pháp luật”."],
+  ["cv-732-2026-tandtc", "huong-dan", "Công văn TANDTC áp dụng một số quy định BLHS, BLTTHS 2026 từ ngày 03/12/2026 (732/TANDTC-PC)", "732/TANDTC-PC", "Áp dụng một số quy định của Bộ luật Hình sự năm 2026 và Bộ luật Tố tụng hình sự năm 2026 từ ngày 03/12/2026", "2026-12-03", "tandtc", "giai-dap", undefined, "", "Tòa án nhân dân tối cao"],
+  ["kh-178-2026-vkstc", "khac", "Kế hoạch ngành Kiểm sát thực hiện Nghị quyết 34/2026/QH16 về phòng, chống tội phạm, thi hành án (178/KH-VKSTC)", "178/KH-VKSTC", "Triển khai thực hiện Nghị quyết số 34/2026/QH16 ngày 24/8/2026 của Quốc hội về công tác phòng, chống tội phạm và vi phạm pháp luật, công tác của Viện kiểm sát nhân dân, của Tòa án nhân dân và công tác thi hành án", "2026-10-05", "vksndtc", "khac", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["cv-5479-2026-vkstc", "huong-dan", "Giải đáp Điều 311 BLHS: vật phạm pháp có số lượng lớn, rất lớn, đặc biệt lớn (5479/VKSTC-V14)", "5479/VKSTC-V14", "Giải đáp khó khăn, vướng mắc quy định tại Điều 311 của Bộ luật Hình sự", "2026-09-25", "vksndtc", "giai-dap", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["tb-243-2026-vkstc", "huong-dan", "Kết luận của Viện trưởng VKSNDTC: sơ kết 5 năm Chỉ thị 05 về tăng cường trách nhiệm công tố (243/TB-VKSTC)", "243/TB-VKSTC", "Kết luận của Viện trưởng VKSND tối cao tại Hội nghị “Sơ kết 5 năm thực hiện Chỉ thị số 05/CT-VKSTC ngày 27/4/2020 của Viện trưởng VKSND tối cao về tăng cường trách nhiệm công tố trong giải quyết các vụ án hình sự, đáp ứng yêu cầu đấu tranh phòng, chống tội phạm”", "2026-07-03", "vksndtc", "khac", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["ttlt-12-2026-vksndtc", "thong-tu", "TTLT hướng dẫn Luật Tương trợ tư pháp về hình sự; yêu cầu truy cứu trách nhiệm hình sự của nước ngoài (12/2026/TTLT)", "12/2026/TTLT-VKSNDTC-TANDTC-BCA-BQP-BTP-BNG", "Quy định chi tiết một số điều của Luật Tương trợ tư pháp về hình sự và việc phối hợp giữa các cơ quan có thẩm quyền trong xử lý yêu cầu của nước ngoài về truy cứu trách nhiệm hình sự", "2026-06-29", "lien-nganh", "ttlt", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["cv-3620-2026-vkstc", "huong-dan", "Giải đáp khoản 2 Điều 155 Luật Tư pháp người chưa thành niên (3620/VKSTC-V14)", "3620/VKSTC-V14", "Giải đáp khó khăn, vướng mắc trong áp dụng khoản 2 Điều 155 Luật Tư pháp người chưa thành niên", "2026-06-26", "vksndtc", "giai-dap", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["ttlt-6-2026-bca", "thong-tu", "TTLT quy định chi tiết một số điều của Luật Dẫn độ (06/2026/TTLT)", "06/2026/TTLT-BCA-BQP-BNG-BTP-TANDTC-VKSNDTC", "Quy định chi tiết một số điều của Luật Dẫn độ", "2026-06-22", "lien-nganh", "ttlt", undefined, "", "Bộ Công an"],
+  ["tt-9-2026-vkstc", "thong-tu", "Thông tư biểu mẫu nghiệp vụ trong hoạt động tương trợ tư pháp về hình sự (09/2026/TT-VKSTC)", "09/2026/TT-VKSTC", "Quy định biểu mẫu văn bản nghiệp vụ thực hiện trong hoạt động tương trợ tư pháp về hình sự", "2026-05-15", "vksndtc", "thong-tu", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["qc-9-2026-vkstc", "khac", "Quy chế công tác thực hành quyền công tố, kiểm sát xét xử vụ án hình sự (09/QĐ-VKSTC, 2026)", "09/QĐ-VKSTC", "Ban hành Quy chế công tác thực hành quyền công tố, kiểm sát xét xử vụ án hình sự", "2026-05-05", "vksndtc", "quy-che", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["cv-851-2026-vkstc", "huong-dan", "Giải đáp, hướng dẫn giải quyết vụ án đánh bạc, tổ chức đánh bạc, gá bạc (851/VKSTC-V2)", "851/VKSTC-V2", "Giải đáp, hướng dẫn nghiệp vụ giải quyết các vụ án đánh bạc, tổ chức đánh bạc, gá bạc", "2026-02-23", "vksndtc", "giai-dap", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["cv-92-2026-tandtc", "huong-dan", "Công văn TANDTC áp dụng thống nhất Luật Tư pháp người chưa thành niên, xử lý chuyển hướng (92/TANDTC-PC)", "92/TANDTC-PC", "Hướng dẫn áp dụng thống nhất một số quy định của Luật Tư pháp người chưa thành niên", "2026-02-12", "tandtc", "giai-dap", undefined, "", "Tòa án nhân dân tối cao"],
+  ["hd-43-2025-vkstc", "huong-dan", "Hướng dẫn công tác kiến nghị trong giải quyết vụ việc, vụ án hình sự (43/HD-VKSTC)", "43/HD-VKSTC", "Thực hiện Chuyên đề “Công tác kiến nghị trong giải quyết các vụ việc, vụ án hình sự”", "2025-11-28", "vksndtc", "huong-dan", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["hd-40-2025-vkstc", "huong-dan", "Hướng dẫn quản lý, theo dõi, đánh giá trả hồ sơ để điều tra bổ sung (40/HD-VKSTC)", "40/HD-VKSTC", "Công tác quản lý, theo dõi và báo cáo đánh giá chuyên đề Trả hồ sơ để điều tra bổ sung giữa các cơ quan tiến hành tố tụng", "2025-11-10", "vksndtc", "huong-dan", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["hd-35-2025-vkstc", "huong-dan", "Hướng dẫn quản lý, giải quyết vụ việc, vụ án hình sự tạm đình chỉ (35/HD-VKSTC)", "35/HD-VKSTC", "Công tác quản lý, giải quyết các vụ việc, vụ án hình sự tạm đình chỉ", "2025-10-30", "vksndtc", "huong-dan", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["ttlt-8-2025-vksndtc", "thong-tu", "TTLT bãi bỏ TTLT 06/2018 về tố tụng hình sự đối với người dưới 18 tuổi (08/2025/TTLT)", "08/2025/TTLT-VKSNDTC-TANDTC-BCA-BTP-BYT", "Bãi bỏ Thông tư liên tịch số 06/2018/TTLT-VKSNDTC-TANDTC-BCA-BTP-BLĐTBXH ngày 21/12/2018 của Viện kiểm sát nhân dân tối cao, Tòa án nhân dân tối cao, Bộ Công an, Bộ Tư pháp, Bộ Lao động - Thương binh và Xã hội về phối hợp thực hiện một số quy định của Bộ luật tố tụng hình sự về thủ tục tố tụng đối với người dưới 18 tuổi", "2025-10-28", "lien-nganh", "ttlt", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["qc-2-2025-vkstc", "khac", "Quy chế tổ chức, hoạt động của Vụ 2 – kiểm sát điều tra án trật tự xã hội (02/QĐ-VKSTC, 2025)", "02/QĐ-VKSTC", "Ban hành Quy chế tổ chức và hoạt động của Vụ Công tố và Kiểm sát điều tra án trật tự xã hội", "2025-07-26", "vksndtc", "quy-che", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["qc-3-2025-vkstc", "khac", "Quy chế tổ chức, hoạt động của Vụ 3 – kiểm sát điều tra án kinh tế, tham nhũng (03/QĐ-VKSTC, 2025)", "03/QĐ-VKSTC", "Ban hành Quy chế tổ chức và hoạt động của Vụ Công tố và Kiểm sát điều tra án kinh tế, tham nhũng", "2025-07-26", "vksndtc", "quy-che", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["qc-4-2025-vkstc", "khac", "Quy chế tổ chức, hoạt động của Vụ 4 – kiểm sát điều tra án ma túy (04/QĐ-VKSTC, 2025)", "04/QĐ-VKSTC", "Tổ chức và hoạt động của Vụ Công tố và kiểm sát điều tra án ma túy", "2025-07-26", "vksndtc", "quy-che", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["qc-6-2025-vkstc", "khac", "Quy chế tổ chức, hoạt động của Vụ 6 – kiểm sát điều tra án tư pháp (06/QĐ-VKSTC, 2025)", "06/QĐ-VKSTC", "Tổ chức và hoạt động của Vụ Công tố và Kiểm sát điều tra án tư pháp", "2025-07-26", "vksndtc", "quy-che", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["qc-7-2025-vkstc", "khac", "Quy chế tổ chức, hoạt động của Vụ 7 – kiểm sát xét xử hình sự (07/QĐ-VKSTC, 2025)", "07/QĐ-VKSTC", "Tổ chức và hoạt động của Vụ Công tố và Kiểm sát xét xử hình sự", "2025-07-26", "vksndtc", "quy-che", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["qc-13-2025-vkstc", "khac", "Quy chế tổ chức, hoạt động của Vụ 13 – hợp tác quốc tế và tương trợ tư pháp về hình sự (13/QĐ-VKSTC, 2025)", "13/QĐ-VKSTC", "Tổ chức và hoạt động của Vụ Hợp tác quốc tế và Tương trợ tư pháp về hình sự", "2025-07-26", "vksndtc", "quy-che", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["hd-19-2025-vkstc", "huong-dan", "Hướng dẫn quản lý, kiểm tra đình chỉ do không phạm tội, miễn trách nhiệm hình sự (19/HD-VKSTC)", "19/HD-VKSTC", "Công tác quản lý, kiểm tra và báo cáo đánh giá việc đình chỉ điều tra, đình chỉ vụ án, bị can do không phạm tội và đình chỉ miễn trách nhiệm hình sự theo Điều 29 Bộ luật Hình sự", "2025-07-08", "vksndtc", "huong-dan", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["cv-2766-2025-vkstc", "huong-dan", "Giải đáp vướng mắc án trật tự xã hội 6 tháng đầu năm 2025 (2766/VKSTC-V2)", "2766/VKSTC-V2", "Giải đáp khó khăn, vướng mắc của VKS địa phương về lĩnh vực trật tự xã hội kỳ sơ kết 6 tháng đầu năm 2025", "2025-06-18", "vksndtc", "giai-dap", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["ct-3-2025-vkstc", "khac", "Chỉ thị triển khai Luật Tư pháp người chưa thành niên trong ngành Kiểm sát (03/CT-VKSTC, 2025)", "03/CT-VKSTC", "Triển khai thi hành Luật Tư pháp người chưa thành niên trong ngành Kiểm sát nhân dân", "2025-03-17", "vksndtc", "khac", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["hd-6-2025-vkstc", "huong-dan", "Hướng dẫn xây dựng báo cáo chuyên đề công tác kiến nghị trong giải quyết án hình sự (06/HD-VKSTC)", "06/HD-VKSTC", "Xây dựng Báo cáo chuyên đề về công tác kiến nghị trong giải quyết các vụ việc, vụ án hình sự", "2025-02-10", "vksndtc", "huong-dan", undefined, "", "Viện kiểm sát nhân dân tối cao"],
 ];
 
 /** Lĩnh vực Thi hành án hình sự: thi hành án, tạm giữ, tạm giam, tha tù, đặc xá... */
@@ -560,11 +614,15 @@ const ROWS_THA: Row[] = [
   ["nq-01-2018-hdtp", "huong-dan", "Nghị quyết HĐTP hướng dẫn tha tù trước thời hạn có điều kiện (Điều 66, 106 BLHS)", "01/2018/NQ-HĐTP",
     "Hướng dẫn áp dụng Điều 66 và Điều 106 của Bộ luật Hình sự về tha tù trước thời hạn có điều kiện", "2018-04-24", "hdtp", "nghi-quyet",
     "con", "Hiệu lực 09/6/2018."],
+  ["hd-8-2026-vkstc", "huong-dan", "Hướng dẫn kiểm sát phòng, chống, xử lý vi phạm, tội phạm ma túy trong cơ sở giam giữ (08/HD-VKSTC)", "08/HD-VKSTC", "Tăng cường công tác kiểm sát việc phòng, chống và xử lý vi phạm, tội phạm về ma túy trong các cơ sở giam giữ", "2026-03-31", "vksndtc", "huong-dan", undefined, "", "Viện kiểm sát nhân dân tối cao"],
 ];
 
 /** Văn bản không thuộc lĩnh vực hình sự (mục "Văn bản khác"). */
 const ROWS_KHAC: Row[] = [
   ["nd-282-2025-xlvphc-an-ninh", "thong-tu", "Nghị định xử phạt vi phạm hành chính về an ninh, trật tự, an toàn xã hội; phòng, chống tệ nạn xã hội; phòng, chống bạo lực gia đình (2025)", "282/2025/NĐ-CP", "Quy định xử phạt vi phạm hành chính trong lĩnh vực an ninh, trật tự, an toàn xã hội; phòng, chống tệ nạn xã hội; phòng, chống bạo lực gia đình", "2025-10-30", "chinh-phu", "nghi-dinh", "con", "Hiệu lực 15/12/2025 (Điều 14 từ 01/01/2026); thay Nghị định 144/2021/NĐ-CP."],
+  ["tt-14-2026-vkstc", "thong-tu", "Thông tư quy định thời hạn lưu trữ hồ sơ, tài liệu trong Viện kiểm sát nhân dân (14/2026/TT-VKSTC)", "14/2026/TT-VKSTC", "Quy định thời hạn lưu trữ hồ sơ, tài liệu trong Viện kiểm sát nhân dân", "2026-09-18", "vksndtc", "thong-tu", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["tb-102-2026-vkstc", "khac", "Kết luận của Viện trưởng VKSNDTC tại Hội nghị sơ kết 6 tháng đầu năm 2026 (102/TB-VKSTC)", "102/TB-VKSTC", "Ý kiến chỉ đạo của Viện trưởng VKSND tối cao tại Hội nghị sơ kết công tác 6 tháng đầu năm 2026 ngành Kiểm sát nhân dân", "2026-04-24", "vksndtc", "khac", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["qd-337-2025-vkstc", "khac", "Quy định tạm thời phân công giải quyết đơn đề nghị giám đốc thẩm, tái thẩm tại VKSNDTC (337/QĐ-VKSTC)", "337/QĐ-VKSTC", "Ban hành Quy định tạm thời về việc phân công giải quyết đơn đề nghị, văn bản yêu cầu, kiến nghị, thông báo đối với bản án, quyết định của Tòa án đã có hiệu lực pháp luật theo thủ tục giám đốc thẩm, tái thẩm tại Viện kiểm sát nhân dân tối cao", "2025-09-04", "vksndtc", "khac", undefined, "", "Viện kiểm sát nhân dân tối cao"],
 ];
 
 const toDocs = (field: FieldId, rows: Row[]): LegalDoc[] =>
