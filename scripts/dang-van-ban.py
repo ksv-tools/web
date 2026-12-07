@@ -251,12 +251,14 @@ def main():
                 f'"{number}"' in l and iso_date(it.get("ngayBanHanh"))[:4] in l for l in docs_src.splitlines()):
             skipped.append((it, "đã có trên web (trùng số hiệu " + number + ")"))
             continue
-        if not it["_path"].lower().endswith(".pdf"):
+        if not it["_path"].lower().endswith((".pdf", ".html")):
             skipped.append((it, "chỉ có file Word, chưa tự đăng được – xử lý tay"))
             continue
         c = classify(it)
         if it.get("nhom"):  # danh sách đã duyệt tay: dùng nhóm, lĩnh vực ghi sẵn
             c.update(group=it["nhom"], field=it.get("linhVuc", c["field"]), unsure=False)
+            if it.get("congKhai"):
+                c["internal"] = False
         doc_id = make_id(it, c, taken)
         taken.add(doc_id)
         plan.append((it, c, doc_id))
@@ -296,13 +298,17 @@ def main():
             if c["unsure"]:
                 note = f"Chưa phân loại (nhập tự động {iso_date(it.get('ngayBanHanh'))}); người quản trị sẽ duyệt lại."
             row = "  [" + ", ".join([
-                tsl(doc_id), tsl(c["group"]), tsl(it.get("ten") or it["tieuDe"]), tsl(it.get("soHieu", "")), tsl(about(it["tieuDe"])),
+                tsl(doc_id), tsl(c["group"]), tsl(it.get("ten") or it["tieuDe"]), tsl(it.get("soHieu", "")), tsl(it.get("trichYeu") or about(it["tieuDe"])),
                 tsl(iso_date(it.get("ngayBanHanh"))), tsl(c["issuer"]), tsl(c["type"]), "undefined", tsl(note),
                 tsl(it.get("coQuan", "")),
             ]) + "],"
             header = {"hs": "const ROWS: Row[] = [", "tha": "const ROWS_THA: Row[] = [", "khac": "const ROWS_KHAC: Row[] = ["}[c["field"]]
             docs_src = insert_in_array(docs_src, header, row)
-            docs_src = insert_after(docs_src, "const FILES: Record<string, string> = {", f"  {tsl(doc_id)}: {tsl(FILE_SOURCE)},")
+            ext = os.path.splitext(it["_path"])[1].lower()
+            docs_src = insert_after(docs_src, "const FILES: Record<string, string> = {",
+                                    f"  {tsl(doc_id)}: {tsl(it.get('nguon') or FILE_SOURCE)},")
+            if ext == ".html":
+                docs_src = docs_src.replace("const HTML_FILES = new Set([", f"const HTML_FILES = new Set([{tsl(doc_id)}, ", 1)
             if it.get("nguoiKy"):
                 extra_src = insert_after(extra_src, "export const SIGNERS: Record<string, string[]> = {",
                                          f"  {tsl(doc_id)}: {tsl([s.strip() for s in re.split(r'[;,]', it['nguoiKy']) if s.strip()])},")
@@ -314,12 +320,13 @@ def main():
                 new_internal.append(doc_id)
             else:
                 os.makedirs(PUBLIC_DIR, exist_ok=True)
-                shutil.copyfile(it["_path"], os.path.join(PUBLIC_DIR, doc_id + ".pdf"))
-                new_public.append(doc_id)
+                shutil.copyfile(it["_path"], os.path.join(PUBLIC_DIR, doc_id + ext))
+                new_public.append(doc_id + ext)
         open(DOCS_TS, "w", encoding="utf-8").write(docs_src)
         open(EXTRA_TS, "w", encoding="utf-8").write(extra_src)
         json.dump(internal_ids, open(INTERNAL_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         open(INTERNAL_JSON, "a", encoding="utf-8").write("\n")
+        write_da_co()
 
         print("\nĐang dựng chỉ mục tìm kiếm…")
         r = run([sys.executable, os.path.join("scripts", "build-search-index.py")], env={**os.environ, "PYTHONIOENCODING": "utf-8"})
@@ -334,7 +341,7 @@ def main():
         for p, s in backup.items():
             open(p, "w", encoding="utf-8").write(s)
         for d in new_public:
-            for f in (os.path.join(PUBLIC_DIR, d + ".pdf"),):
+            for f in (os.path.join(PUBLIC_DIR, d),):
                 if os.path.exists(f):
                     os.remove(f)
         run("git checkout -- public/tim-kiem")
@@ -342,7 +349,7 @@ def main():
 
     # đưa lên web
     branch = run("git branch --show-current").stdout.strip()
-    paths = [os.path.relpath(p, ROOT) for p in changed] + ["public/tim-kiem", "public/da-co.json"] + [f"public/van-ban-goc/{d}.pdf" for d in new_public]
+    paths = [os.path.relpath(p, ROOT) for p in changed] + ["public/tim-kiem", "public/da-co.json"] + [f"public/van-ban-goc/{d}" for d in new_public]
     run(["git", "add", "--"] + paths)
     msg = f"Thêm {len(plan)} văn bản mới (nhập từ danh sách tải về)" + os.environ.get("KSV_GHI_CHU", "")
     r = run(["git", "commit", "-m", msg])
