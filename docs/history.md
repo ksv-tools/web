@@ -4,6 +4,10 @@ Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất 
 
 ## 2026-11-30
 
+- **2026-11-30 — Công cụ "Cảnh sát chính tả" (`/cong-cu/canh-sat-chinh-ta`, app v1.6.0): đã đăng.** Bản cài ở kho công khai
+   `ksv-tools/canh-sat-chinh-ta-ban-cai` (`CanhSatChinhTa.zip` để tải, `CanhSatChinhTa.exe` cho nút cập nhật). App bắt kích hoạt
+   bằng tài khoản như các app khác (`ksv_license.py` nay dùng ở 4 app). Ảnh thẻ tạm chép từ `mau-van-ban.jpg`.
+
 - **2026-11-30 — Kích hoạt app theo tài khoản (chống chia sẻ file app): đã triển khai.** Apps Script phiên bản 7; web:
    tải app không cần đăng nhập, `/tai-khoan` lấy mã kích hoạt, `/quan-tri` có số liệu, gỡ máy, tab "Máy đã kích hoạt" và
    "Nhật ký". Đã phát hành EditPDF 1.3.0, Chuyển PDF sang Word 1.2.0, Sơ đồ tư duy 3.2.0. Người dùng quyết: file ở các bản

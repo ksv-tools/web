@@ -89,23 +89,19 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-0. **2026-12-07 — Nhập văn bản từ nvks.vksndtc.gov.vn: đã đăng đợt 1 (29 văn bản hình sự 2025–2026, commit d40a5d0)
-   và đợt 2 (121 rút kinh nghiệm hình sự của VKSND tối cao 2014–2026 + KN 22/KN-VKSTC, commit 578f2cc).**
-   Đợt 2 là **bản web .html từ chữ nhận dạng, họ tên viết tắt tự động** (`scripts/che_ten.py`: `read_docx` → `paragraphs`
-   → `mask` → `to_html`; rà lại bằng `leftovers`), không đăng bản scan gốc. Có thể còn lỗi nhận dạng hoặc sót/che nhầm chữ.
-   Công cụ: `public/nvks-dau-trang.js` (nút kéo ở `/quan-tri`), `Dang-van-ban.bat` → `scripts/dang-van-ban.py`, `public/da-co.json`
-   để đối chiếu. Danh mục toàn bộ nvks nằm ở `/data/catalog.json` của trang đó; bảng lọc trên máy `danh-sach-van-ban/nvks-danh-muc.xlsx`.
-   Người dùng quyết: **rút kinh nghiệm của VKSND tối cao được đăng công khai** (chỉ khi không lộ họ tên người trong vụ án).
-   **Đợt 3 (commit bc73c6c): 133 văn bản hình sự còn lại 1996–2026** (không có PDF thì dựng bản .html từ file Word;
-   7 văn bản có họ tên dùng bản che; văn bản trước 2016 ghi chú "theo bộ luật cũ – chỉ tham khảo"). Hết nhóm "công khai"
-   trong danh mục nvks. Giữ lại chưa đăng: 321/QĐ-VKSTC (an toàn hệ thống thông tin), 240/QĐ-VKSTC, 09 và 39/TB-VKSTC,
-   449/V14 (chỉ đạo, góp ý nội bộ).
-   **Đợt 4 (commit ed88bb0): 285 rút kinh nghiệm, liên ngành của đơn vị khác vào vùng nội bộ**, bản .html che tên (không dùng
-   PDF vì Sheet không chứa nổi). **Đã tải đủ lên Sheet** (298/298 văn bản nội bộ), bản trên máy ở
-   `danh-sach-van-ban/van-ban-noi-bo/`. `/quan-tri` có "Tải nhiều file một lần" (tên file = mã văn bản, hoặc gói
-   `.json` {tên file: nội dung html}); mỗi file mất khoảng 5 giây.
-   **Việc tiếp:** các văn bản mới chưa có "Nội dung chính" (đã đặt tên sát để dễ tìm); kho văn bản 547 MB (GitHub Pages
-   tối đa 1 GB, gần 800 MB thì tính chuyển Cloudflare R2), chỉ mục tìm kiếm 13 MB; báo văn bản mới hằng ngày chưa làm.
+0. **2026-12-07 — Nhập văn bản từ nvks.vksndtc.gov.vn: XONG phần hình sự** (đợt 1–3 công khai: 29 + 122 + 133;
+   đợt 4 nội bộ: 285, đã tải đủ lên Sheet, 298/298 văn bản nội bộ có file). Commit d40a5d0, 578f2cc, bc73c6c, ed88bb0.
+   - **Cách làm lần sau:** dấu trang ở `/quan-tri` (`public/nvks-dau-trang.js`) hoặc Claude tự tải → `Dang-van-ban.bat`
+     (`scripts/dang-van-ban.py`; `public/da-co.json` để đối chiếu). Danh mục nvks ở `/data/catalog.json` của trang đó, mỗi
+     trang văn bản có PDF gốc và bản chữ `.docx`; bảng lọc trên máy `danh-sach-van-ban/nvks-danh-muc.xlsx`.
+   - **Có họ tên người trong vụ án** thì đăng bản `.html` che tên (`scripts/che_ten.py`: `read_docx` → `paragraphs` →
+     `mask` → `to_html`; rà lại bằng `leftovers` và đọc mẫu). Che tự động, có thể sót hoặc viết tắt nhầm chữ.
+   - Người dùng quyết: rút kinh nghiệm của VKSND tối cao đăng công khai; của đơn vị khác, liên ngành vào nội bộ.
+     Nội bộ chỉ dùng `.html` (Sheet không chứa nổi PDF), tải lên bằng "Tải nhiều file một lần" ở `/quan-tri`
+     (nhiều file hoặc gói `.json` {tên file: nội dung}), khoảng 5 giây mỗi file.
+   - Giữ lại chưa đăng: 321/QĐ, 240/QĐ, 09 và 39/TB-VKSTC, 449/V14. Chưa đăng: văn bản ngoài hình sự (khoảng 660).
+   - **Còn treo:** văn bản mới chưa có "Nội dung chính"; báo văn bản mới hằng ngày chưa làm; kho văn bản 547 MB
+     (GitHub Pages tối đa 1 GB, gần 800 MB thì tính chuyển Cloudflare R2), chỉ mục tìm kiếm 13 MB.
 1. **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) và
    giai đoạn 2 (AI Gemini miễn phí, mẫu `gemini-3.6-flash`, web lọc trước, quá 10 giây đổi mẫu nhẹ, quá 30 giây báo không trả lời được) **đã deploy**, Apps Script **phiên bản 16**.
    Đã thử thật trên ksvtools.io.vn: trả lời ~6 giây nhưng còn sai chi tiết luật → giai đoạn 3 (cho AI đọc nguyên văn điều luật) chưa làm.
@@ -137,9 +133,6 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    Cùng ngày (2026-12-01): 4 app mở thư mục hiện lên trước (`ksv_explorer.py`), Tách hồ sơ gộp một thư mục mỗi hồ sơ —
    đã phát hành Tách hồ sơ 1.4.0, PDF sang Word 1.2.1, Sơ đồ tư duy 3.2.1, Cảnh sát chính tả 1.7.0 (chi tiết ở CLAUDE.md
    từng app). Câu hỏi cảnh báo Windows (SmartScreen): chỉ hết khi mua chứng thư ký số phần mềm; người dùng chưa quyết.
-5. **2026-11-30 — Công cụ "Cảnh sát chính tả" (`/cong-cu/canh-sat-chinh-ta`, app v1.6.0): đã đăng.** Bản cài ở kho công khai
-   `ksv-tools/canh-sat-chinh-ta-ban-cai` (`CanhSatChinhTa.zip` để tải, `CanhSatChinhTa.exe` cho nút cập nhật). App bắt kích hoạt
-   bằng tài khoản như các app khác (`ksv_license.py` nay dùng ở 4 app). Ảnh thẻ tạm chép từ `mau-van-ban.jpg`.
 
 Việc treo, chưa quyết: xóa hẳn commit cũ còn chứa 4 PDF nội bộ (lịch sử đã viết lại và force-push, nhưng commit cũ vẫn mở được
 bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; đã đề xuất, người dùng chưa chọn.
