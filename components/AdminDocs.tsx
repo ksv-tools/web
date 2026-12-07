@@ -21,6 +21,7 @@ export function AdminDocs() {
   const { user, ready } = useAuth();
   const [uploaded, setUploaded] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<Record<string, string>>({});
+  const [bulk, setBulk] = useState("");
   const internal = DOCUMENTS.filter((d) => d.internal);
 
   const load = useCallback(async () => {
@@ -33,6 +34,36 @@ export function AdminDocs() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  /** Tải nhiều file một lần: tên file (bỏ đuôi) phải trùng mã văn bản. Gửi lần lượt để máy chủ không quá tải. */
+  const uploadMany = async (files: File[]) => {
+    if (!user) return;
+    const ids = new Set(internal.map((d) => d.id));
+    let done = 0;
+    const failed: string[] = [];
+    for (const [i, file] of files.entries()) {
+      setBulk(`Đang tải ${i + 1}/${files.length}: ${file.name}`);
+      const id = file.name.replace(/\.(pdf|html)$/i, "");
+      if (!ids.has(id) || file.size > MAX) {
+        failed.push(file.name);
+        continue;
+      }
+      const r = await api("doc-upload", {
+        token: user.token,
+        id,
+        name: file.name,
+        type: file.type || "application/pdf",
+        data: await toBase64(file),
+      }).catch(() => ({ ok: false }));
+      if (r.ok) done++;
+      else failed.push(file.name);
+    }
+    setBulk(
+      `Xong: đã tải lên ${done}/${files.length} file.` +
+        (failed.length ? ` Chưa được ${failed.length}: ${failed.slice(0, 10).join(", ")}` : ""),
+    );
+    void load();
+  };
 
   if (!ready) return <p className="muted">Đang tải…</p>;
   if (!user?.admin)
@@ -52,6 +83,20 @@ export function AdminDocs() {
         File chỉ lưu trong Google Sheet của bạn, không đưa lên web công khai. Chọn file PDF cho từng văn bản; tải lại sẽ thay
         file cũ. Danh sách văn bản nội bộ nằm ở <code>data/van-ban-noi-bo.json</code>.
       </p>
+      <div style={{ marginBottom: 16 }}>
+        <b>Tải nhiều file một lần</b> (tên file trùng mã văn bản):{" "}
+        <input
+          type="file"
+          multiple
+          accept="application/pdf,text/html"
+          onChange={(e) => {
+            const files = Array.from(e.target.files ?? []);
+            e.target.value = "";
+            if (files.length) void uploadMany(files);
+          }}
+        />
+        {bulk && <p className="muted">{bulk}</p>}
+      </div>
       <table className="admin-table">
         <thead>
           <tr>
@@ -72,7 +117,7 @@ export function AdminDocs() {
               <td>
                 <input
                   type="file"
-                  accept="application/pdf"
+                  accept="application/pdf,text/html"
                   onChange={async (e) => {
                     const file = e.target.files?.[0];
                     if (!file) return;

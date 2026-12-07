@@ -50,6 +50,7 @@ export function InternalViewer({ d }: { d: LegalDoc }) {
   const { user, ready, approved } = useAuth();
   const [url, setUrl] = useState("");
   const [err, setErr] = useState("");
+  const [ext, setExt] = useState("pdf");
 
   useEffect(() => {
     if (!user || !approved) return;
@@ -57,8 +58,10 @@ export function InternalViewer({ d }: { d: LegalDoc }) {
     let made = "";
     fetchInternal(user.token, d.id).then(({ blob, error }) => {
       if (!live) return;
-      if (blob) setUrl((made = URL.createObjectURL(blob)));
-      else setErr(error ?? "");
+      if (blob) {
+        setExt(blob.type === "text/html" ? "html" : "pdf");
+        setUrl((made = URL.createObjectURL(blob)));
+      } else setErr(error ?? "");
     });
     return () => {
       live = false;
@@ -74,7 +77,7 @@ export function InternalViewer({ d }: { d: LegalDoc }) {
     <>
       <iframe src={`${url}#view=FitH`} title={`Toàn văn ${d.number}`} />
       <p className="doc-mobile-hint">
-        <a href={url} download={`${d.id}.pdf`} className="link">
+        <a href={url} download={`${d.id}.${ext}`} className="link">
           Tải văn bản
         </a>
       </p>
@@ -103,7 +106,7 @@ export function InternalDownload({ d }: { d: LegalDoc }) {
         if (!blob) return alert(error);
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = `${d.id}.pdf`;
+        a.download = `${d.id}.${blob.type === "text/html" ? "html" : "pdf"}`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 5000);
       }}

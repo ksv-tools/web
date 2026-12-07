@@ -110,17 +110,23 @@ WATERMARK = re.compile(
     r"\S{0,3}\s*(?:LUẬT SƯ )?FDVN(?: L[ÀA]W FIRM(?: Tải)?)?(?:\s+(?=\S*(?:[&é^\[]|gu|vg|êy))\S+){0,3}"
     r"(?:\s+[Ww]eb:(?:\s+(?:-|s|m|va|\S*(?:vn|fd|Íd|dy|rm)\S*)){0,6})?")
 # lỗi nhận dạng làm sót họ tên
-OCR_FIX = {"JJa Thị Phần": "Hứa Thị Phấn", "bị cáo Định V": "bị cáo V", "Chị Dân phô tô": "Chị D phô tô", "Hạ Ngọc Vì": "H.N.V", "VI Sơn La": "V.S.L"}
+OCR_FIX = {"JJa Thị Phần": "Hứa Thị Phấn", "bị cáo Định V": "bị cáo V", "Chị Dân phô tô": "Chị D phô tô", "Hạ Ngọc Vì": "H.N.V", "VI Sơn La": "V.S.L",
+           "Đảo Duy Hiển": "Đ.D.H", "Đảo Long": "Đ.L", "Nguyễn ĐứcViệt": "N.Đ.V", "bị cáo Lê Công": "bị cáo L.C",
+           "Định Công Nhật": "Đ.C.N", "Định Thị Chung": "Đ.T.C"}
 
 
 def paragraphs(lines, full=False):
     """Gộp các dòng nhận dạng bị ngắt giữa câu thành đoạn."""
     out = []
     skip = False  # full=True: văn bản có quy chế, phụ lục đính kèm sau mục "Nơi nhận"
-    for raw in lines:
+    total = sum(map(len, lines))
+    for i, raw in enumerate(lines):
         if raw.strip().startswith("Nơi nhận"):
             if not full:
-                break
+                # bản nhận dạng có khi xếp "Nơi nhận" lên giữa: chỉ dừng khi phía sau còn rất ít chữ
+                if sum(map(len, lines[i:])) < 0.2 * total:
+                    break
+                continue
             skip = True
         if skip:
             if not re.match(r"\s*(?:QUY CHẾ|QUY ĐỊNH|QUY TRÌNH|PHỤ LỤC|DANH MỤC|Chương I\b|Điều 1\b)", raw):
@@ -159,7 +165,9 @@ def _mask_left(m, keep_words):
     """Tên đứng sau "bị cáo, anh, chị…" mà không có họ tên đầy đủ trong văn bản."""
     w = m.group(1)
     first = w.split()[0]
-    if w in PLACES or first in NOT_NAME or first in TRAIL or any(x in keep_words for x in w.split()) or len(first) < 2:
+    person = len(w.split()) >= 3 and first not in ("Tòa", "Viện", "Hội", "Bộ", "Cơ", "Công", "Ủy", "Chánh", "Phó")
+    if w in PLACES or (not person and (first in NOT_NAME or first in TRAIL or any(x in keep_words for x in w.split()))) \
+            or len(first) < 2:
         return m.group(0)
     return m.group(0)[: m.start(1) - m.start(0)] + initials(w)
 
@@ -176,7 +184,7 @@ def mask(texts, keep=()):
         if len(words) < 2 or words[1] in NOT_WORD or words[1] in TRAIL:
             continue
         name = " ".join(words)
-        if words[0].isupper() and not name.isupper():
+        if words[0].isupper() and len(words[0]) > 1 and not name.isupper():
             continue  # chữ tiêu đề dính chữ thường ("TỐI CAO Số"), không phải tên
         if name.isupper() and not re.search(r" (?:VĂN|THỊ) ", name):
             continue  # tiêu đề viết hoa, không phải tên
@@ -193,6 +201,13 @@ def mask(texts, keep=()):
         n = m.group(1)
         w = n.split()
         if len(w) >= 3 and w[1] in ("Văn", "Thị") and w[-1] not in TRAIL and n.lower() not in keep_set:
+            names.setdefault(n, initials(n))
+    # "X Văn/Thị Y" là người dù họ lạ hoặc bị nhận dạng sai (Tàng, Cháng, Trân…)
+    for m in re.finditer(rf"(?<![{UP}{LOW}])([{UP}][{LOW}]+ (?:Văn|Thị)(?: [{UP}][{LOW}]*){{1,3}})(?![{LOW}{UP}])", joined):
+        n = m.group(1)
+        w = n.split()
+        if w[0] not in NOT_NAME | TRAIL | {"Phòng", "Sở", "Chợ", "Cục", "Trường"} and w[-1] not in TRAIL \
+                and n.lower() not in keep_set:
             names.setdefault(n, initials(n))
     out = []
     given = {}

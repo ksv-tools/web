@@ -259,6 +259,8 @@ def main():
             c.update(group=it["nhom"], field=it.get("linhVuc", c["field"]), unsure=False)
             if it.get("congKhai"):
                 c["internal"] = False
+            if it.get("noiBo"):
+                c["internal"] = True
         doc_id = make_id(it, c, taken)
         taken.add(doc_id)
         plan.append((it, c, doc_id))
@@ -308,14 +310,14 @@ def main():
             ext = os.path.splitext(it["_path"])[1].lower()
             docs_src = insert_after(docs_src, "const FILES: Record<string, string> = {",
                                     f"  {tsl(doc_id)}: {tsl(it.get('nguon') or FILE_SOURCE)},")
-            if ext == ".html":
+            if ext == ".html" and not c["internal"]:
                 docs_src = docs_src.replace("const HTML_FILES = new Set([", f"const HTML_FILES = new Set([{tsl(doc_id)}, ", 1)
             if it.get("nguoiKy"):
                 extra_src = insert_after(extra_src, "export const SIGNERS: Record<string, string[]> = {",
                                          f"  {tsl(doc_id)}: {tsl([s.strip() for s in re.split(r'[;,]', it['nguoiKy']) if s.strip()])},")
             if c["internal"]:
                 os.makedirs(INTERNAL_DIR, exist_ok=True)
-                shutil.copyfile(it["_path"], os.path.join(INTERNAL_DIR, doc_id + ".pdf"))
+                shutil.copyfile(it["_path"], os.path.join(INTERNAL_DIR, doc_id + ext))
                 if doc_id not in internal_ids:
                     internal_ids.append(doc_id)
                 new_internal.append(doc_id)
@@ -368,7 +370,7 @@ def main():
         print("   Vào ksvtools.io.vn/quan-tri → mục văn bản nội bộ → chọn file trong")
         print("   danh-sach-van-ban\\van-ban-noi-bo\\ có tên:")
         for d in new_internal:
-            print("   -", d + ".pdf")
+            print("   -", d)
     return 0
 
 

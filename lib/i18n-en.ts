@@ -419,6 +419,8 @@ export const EN: Record<string, string> = {
     "does not expire in this browser; on shared computers remember to sign out",
   "Duyệt tài khoản đăng ký mới, tải văn bản nội bộ lên máy chủ.": "Approve new accounts and upload internal documents to the server.",
   "Vào trang Quản trị": "Go to Admin",
+  "Tải nhiều file một lần": "Upload many files at once",
+  "(tên file trùng mã văn bản):": "(file name must match the document id):",
   "Xem công cụ": "View tools",
   "Bạn đã có thể kích hoạt mọi app và xem văn bản nội bộ.":
     "You can now activate every app and view internal documents.",
