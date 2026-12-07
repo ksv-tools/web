@@ -96,11 +96,12 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    Công cụ: `public/nvks-dau-trang.js` (nút kéo ở `/quan-tri`), `Dang-van-ban.bat` → `scripts/dang-van-ban.py`, `public/da-co.json`
    để đối chiếu. Danh mục toàn bộ nvks nằm ở `/data/catalog.json` của trang đó; bảng lọc trên máy `danh-sach-van-ban/nvks-danh-muc.xlsx`.
    Người dùng quyết: **rút kinh nghiệm của VKSND tối cao được đăng công khai** (chỉ khi không lộ họ tên người trong vụ án).
-   Giữ lại chưa đăng: 321/QĐ-VKSTC (an toàn hệ thống thông tin), 240/QĐ-VKSTC, 09 và 39/TB-VKSTC
-   (chỉ đạo nội bộ); lỗi tải: 01, 05/QĐ-VKSTC (404), 1278/VKSTC-V14 (chỉ có .doc).
-   **Việc tiếp:** văn bản hình sự khác trước 2025; đợt 1, 2 chưa có "Nội dung chính" (đã đặt tên sát để dễ tìm); kho văn bản
-   341 MB (GitHub Pages tối đa 1 GB, gần 800 MB thì tính chuyển Cloudflare R2), chỉ mục tìm kiếm 10 MB; báo văn bản mới
-   hằng ngày chưa làm.
+   **Đợt 3 (commit bc73c6c): 133 văn bản hình sự còn lại 1996–2026** (không có PDF thì dựng bản .html từ file Word;
+   7 văn bản có họ tên dùng bản che; văn bản trước 2016 ghi chú "theo bộ luật cũ – chỉ tham khảo"). Hết nhóm "công khai"
+   trong danh mục nvks. Giữ lại chưa đăng: 321/QĐ-VKSTC (an toàn hệ thống thông tin), 240/QĐ-VKSTC, 09 và 39/TB-VKSTC,
+   449/V14 (chỉ đạo, góp ý nội bộ). Chưa đăng, chưa quyết: rút kinh nghiệm, liên ngành của đơn vị khác (nhóm nội bộ).
+   **Việc tiếp:** các văn bản mới chưa có "Nội dung chính" (đã đặt tên sát để dễ tìm); kho văn bản 547 MB (GitHub Pages
+   tối đa 1 GB, gần 800 MB thì tính chuyển Cloudflare R2), chỉ mục tìm kiếm 13 MB; báo văn bản mới hằng ngày chưa làm.
 1. **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) và
    giai đoạn 2 (AI Gemini miễn phí, mẫu `gemini-3.6-flash`, web lọc trước, quá 10 giây đổi mẫu nhẹ, quá 30 giây báo không trả lời được) **đã deploy**, Apps Script **phiên bản 16**.
    Đã thử thật trên ksvtools.io.vn: trả lời ~6 giây nhưng còn sai chi tiết luật → giai đoạn 3 (cho AI đọc nguyên văn điều luật) chưa làm.
