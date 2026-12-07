@@ -101,8 +101,9 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    trong danh mục nvks. Giữ lại chưa đăng: 321/QĐ-VKSTC (an toàn hệ thống thông tin), 240/QĐ-VKSTC, 09 và 39/TB-VKSTC,
    449/V14 (chỉ đạo, góp ý nội bộ).
    **Đợt 4 (commit ed88bb0): 285 rút kinh nghiệm, liên ngành của đơn vị khác vào vùng nội bộ**, bản .html che tên (không dùng
-   PDF vì Sheet không chứa nổi). File ở `danh-sach-van-ban/tai-len-noi-bo/`; `/quan-tri` có nút "Tải nhiều file một lần"
-   (tên file = mã văn bản). **Chưa xong cho tới khi file được tải lên Sheet** — kiểm cột "Trên máy chủ" ở `/quan-tri`.
+   PDF vì Sheet không chứa nổi). **Đã tải đủ lên Sheet** (298/298 văn bản nội bộ), bản trên máy ở
+   `danh-sach-van-ban/van-ban-noi-bo/`. `/quan-tri` có "Tải nhiều file một lần" (tên file = mã văn bản, hoặc gói
+   `.json` {tên file: nội dung html}); mỗi file mất khoảng 5 giây.
    **Việc tiếp:** các văn bản mới chưa có "Nội dung chính" (đã đặt tên sát để dễ tìm); kho văn bản 547 MB (GitHub Pages
    tối đa 1 GB, gần 800 MB thì tính chuyển Cloudflare R2), chỉ mục tìm kiếm 13 MB; báo văn bản mới hằng ngày chưa làm.
 1. **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) và
