@@ -299,7 +299,8 @@ def main():
                 note = f"Chưa phân loại (nhập tự động {iso_date(it.get('ngayBanHanh'))}); người quản trị sẽ duyệt lại."
             row = "  [" + ", ".join([
                 tsl(doc_id), tsl(c["group"]), tsl(it.get("ten") or it["tieuDe"]), tsl(it.get("soHieu", "")), tsl(it.get("trichYeu") or about(it["tieuDe"])),
-                tsl(iso_date(it.get("ngayBanHanh"))), tsl(c["issuer"]), tsl(c["type"]), "undefined", tsl(note),
+                tsl(iso_date(it.get("ngayBanHanh"))), tsl(c["issuer"]), tsl(it.get("kieu") or c["type"]),
+                tsl(it["hieuLuc"]) if it.get("hieuLuc") else "undefined", tsl(it.get("ghiChu") or note),
                 tsl(it.get("coQuan", "")),
             ]) + "],"
             header = {"hs": "const ROWS: Row[] = [", "tha": "const ROWS_THA: Row[] = [", "khac": "const ROWS_KHAC: Row[] = ["}[c["field"]]

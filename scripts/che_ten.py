@@ -110,15 +110,22 @@ WATERMARK = re.compile(
     r"\S{0,3}\s*(?:LUẬT SƯ )?FDVN(?: L[ÀA]W FIRM(?: Tải)?)?(?:\s+(?=\S*(?:[&é^\[]|gu|vg|êy))\S+){0,3}"
     r"(?:\s+[Ww]eb:(?:\s+(?:-|s|m|va|\S*(?:vn|fd|Íd|dy|rm)\S*)){0,6})?")
 # lỗi nhận dạng làm sót họ tên
-OCR_FIX = {"JJa Thị Phần": "Hứa Thị Phấn", "bị cáo Định V": "bị cáo V", "Chị Dân phô tô": "Chị D phô tô"}
+OCR_FIX = {"JJa Thị Phần": "Hứa Thị Phấn", "bị cáo Định V": "bị cáo V", "Chị Dân phô tô": "Chị D phô tô", "Hạ Ngọc Vì": "H.N.V", "VI Sơn La": "V.S.L"}
 
 
-def paragraphs(lines):
+def paragraphs(lines, full=False):
     """Gộp các dòng nhận dạng bị ngắt giữa câu thành đoạn."""
     out = []
+    skip = False  # full=True: văn bản có quy chế, phụ lục đính kèm sau mục "Nơi nhận"
     for raw in lines:
         if raw.strip().startswith("Nơi nhận"):
-            break
+            if not full:
+                break
+            skip = True
+        if skip:
+            if not re.match(r"\s*(?:QUY CHẾ|QUY ĐỊNH|QUY TRÌNH|PHỤ LỤC|DANH MỤC|Chương I\b|Điều 1\b)", raw):
+                continue
+            skip = False
         if is_junk(raw):
             continue
         t = " ".join(raw.split())
@@ -169,6 +176,8 @@ def mask(texts, keep=()):
         if len(words) < 2 or words[1] in NOT_WORD or words[1] in TRAIL:
             continue
         name = " ".join(words)
+        if words[0].isupper() and not name.isupper():
+            continue  # chữ tiêu đề dính chữ thường ("TỐI CAO Số"), không phải tên
         if name.isupper() and not re.search(r" (?:VĂN|THỊ) ", name):
             continue  # tiêu đề viết hoa, không phải tên
         low = name.lower()
@@ -248,11 +257,12 @@ p.c {{ text-align: center; font-weight: 700; }}
 """
 
 
-def to_html(title, texts, signer=""):
+def to_html(title, texts, signer="", masked=True):
     body = []
     for t in texts:
         centered = len(t) < 90 and t.isupper()
         body.append(f'<p class="c">{html.escape(t)}</p>' if centered else f"<p>{html.escape(t)}</p>")
     if signer:
         body.append(f"<p><b>Người ký:</b> {html.escape(signer)}</p>")
-    return TEMPLATE.format(title=html.escape(title), body="\n".join(body))
+    page = TEMPLATE.format(title=html.escape(title), body="\n".join(body))
+    return page if masked else page.replace(" Họ tên người trong vụ án đã được viết tắt.", "")
