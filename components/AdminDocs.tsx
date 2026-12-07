@@ -36,8 +36,16 @@ export function AdminDocs() {
   }, [load]);
 
   /** Tải nhiều file một lần: tên file (bỏ đuôi) phải trùng mã văn bản. Gửi lần lượt để máy chủ không quá tải. */
-  const uploadMany = async (files: File[]) => {
+  const uploadMany = async (picked: File[]) => {
     if (!user) return;
+    // file gói .json {"<tên file>": "<nội dung html>"}: tách thành từng văn bản
+    const files: File[] = [];
+    for (const f of picked) {
+      if (!f.name.endsWith(".json")) files.push(f);
+      else
+        for (const [name, text] of Object.entries(JSON.parse(await f.text()) as Record<string, string>))
+          files.push(new File([text], name, { type: "text/html" }));
+    }
     const ids = new Set(internal.map((d) => d.id));
     let done = 0;
     const failed: string[] = [];
@@ -88,7 +96,7 @@ export function AdminDocs() {
         <input
           type="file"
           multiple
-          accept="application/pdf,text/html"
+          accept="application/pdf,text/html,.json"
           onChange={(e) => {
             const files = Array.from(e.target.files ?? []);
             e.target.value = "";
