@@ -86,19 +86,41 @@ TYPE_PREFIX = [
 ]
 
 
+_UP = "A-ZÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬĐÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ"
+_LOW = "a-zàáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ"
+FULL_NAME = re.compile(
+    rf"(?:[Bb]ị can|[Bb]ị cáo|[Đđ]ối tượng|[Bb]ị án|[Pp]hạm nhân|[Bb]ị hại|[Nn]guyên đơn|[Bb]ị đơn|[Aa]nh|[Cc]hị|[Ôô]ng|[Bb]à|vụ án:?)\s+"
+    rf"(?:[{_UP}][{_LOW}]+\s+){{1,3}}[{_UP}][{_LOW}]+")
+
+
+def no_full_names(it):
+    """Chỉ True khi file có lớp chữ đủ dài và không thấy mẫu họ tên đầy đủ (bản scan -> False cho an toàn)."""
+    try:
+        import pymupdf
+        with pymupdf.open(it["_path"]) as d:
+            pages = len(d)
+            text = " ".join(" ".join(p.get_text() for p in d).split())
+    except Exception:  # noqa: BLE001
+        return False
+    return len(text) > 600 * pages and not FULL_NAME.search(text + " " + it.get("tieuDe", ""))
+
+
 def classify(it):
     loai = norm(it.get("loai", ""))
     title = norm(it.get("tieuDe", ""))
     both = loai + " " + title
     number = it.get("soHieu", "")
     tail = norm(number.split("/")[-1]).split() if "/" in number else norm(number).split()
-    kinds = {"qd", "tb", "ct", "cv", "hd", "kh", "tt", "nq", "nd", "ql", "tbrkn"}
+    kinds = {"qd", "tb", "ct", "cv", "hd", "kh", "tt", "ttlt", "nq", "nd", "ql", "tbrkn"}
     suffix = (tail[1] if len(tail) > 1 and tail[0] in kinds and tail[0] != "tbrkn" else (tail[0] if tail else ""))
     # nơi đăng
     internal = False
     group = None
     if "rut kinh nghiem" in both or "tbrkn" in norm(number):
-        internal, group = True, "quy-che"
+        # Rút kinh nghiệm của VKSND tối cao được đăng công khai, NẾU đọc được chữ và không thấy họ tên người
+        # trong vụ án; còn lại (đơn vị khác, bản scan, có họ tên) vào vùng nội bộ.
+        vkstc = "vkstc" in norm(number).split() or "vksndtc" in norm(number).split()
+        internal, group = not (vkstc and no_full_names(it)), "quy-che"
     elif "lien nganh" in both and "thong tu lien tich" not in loai:
         internal, group = True, "dia-phuong"
     typ, unsure = "khac", False
@@ -176,7 +198,7 @@ def iso_date(d):
 
 
 def about(title):
-    m = re.search(r"\bvề\b\s+(.+)$", title or "")
+    m = re.search(r"ngày \d{1,2}/\d{1,2}/\d{4}\s*(?:của \S+ )?(?:về việc|về|v/v)?\s*(.+)$", title or "")
     t = (m.group(1) if m else title or "").strip()
     return t[:1].upper() + t[1:]
 
@@ -233,6 +255,8 @@ def main():
             skipped.append((it, "chỉ có file Word, chưa tự đăng được – xử lý tay"))
             continue
         c = classify(it)
+        if it.get("nhom"):  # danh sách đã duyệt tay: dùng nhóm, lĩnh vực ghi sẵn
+            c.update(group=it["nhom"], field=it.get("linhVuc", c["field"]), unsure=False)
         doc_id = make_id(it, c, taken)
         taken.add(doc_id)
         plan.append((it, c, doc_id))
@@ -272,7 +296,7 @@ def main():
             if c["unsure"]:
                 note = f"Chưa phân loại (nhập tự động {iso_date(it.get('ngayBanHanh'))}); người quản trị sẽ duyệt lại."
             row = "  [" + ", ".join([
-                tsl(doc_id), tsl(c["group"]), tsl(it["tieuDe"]), tsl(it.get("soHieu", "")), tsl(about(it["tieuDe"])),
+                tsl(doc_id), tsl(c["group"]), tsl(it.get("ten") or it["tieuDe"]), tsl(it.get("soHieu", "")), tsl(about(it["tieuDe"])),
                 tsl(iso_date(it.get("ngayBanHanh"))), tsl(c["issuer"]), tsl(c["type"]), "undefined", tsl(note),
                 tsl(it.get("coQuan", "")),
             ]) + "],"
@@ -320,7 +344,7 @@ def main():
     branch = run("git branch --show-current").stdout.strip()
     paths = [os.path.relpath(p, ROOT) for p in changed] + ["public/tim-kiem", "public/da-co.json"] + [f"public/van-ban-goc/{d}.pdf" for d in new_public]
     run(["git", "add", "--"] + paths)
-    msg = f"Thêm {len(plan)} văn bản mới (nhập từ danh sách tải về)"
+    msg = f"Thêm {len(plan)} văn bản mới (nhập từ danh sách tải về)" + os.environ.get("KSV_GHI_CHU", "")
     r = run(["git", "commit", "-m", msg])
     if r.returncode != 0:
         print("Không commit được:", (r.stdout + r.stderr)[-300:])
