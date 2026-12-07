@@ -89,6 +89,14 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
+0. **2026-12-07 — Nhập văn bản từ nvks.vksndtc.gov.vn: đã đăng đợt 1 (29 văn bản hình sự 2025–2026, commit d40a5d0).**
+   Công cụ: `public/nvks-dau-trang.js` (nút kéo ở `/quan-tri`), `Dang-van-ban.bat` → `scripts/dang-van-ban.py`, `public/da-co.json`
+   để đối chiếu. Danh mục toàn bộ nvks nằm ở `/data/catalog.json` của trang đó; bảng lọc trên máy `danh-sach-van-ban/nvks-danh-muc.xlsx`.
+   Người dùng quyết: **rút kinh nghiệm của VKSND tối cao được đăng công khai** (chỉ khi không lộ họ tên người trong vụ án).
+   Giữ lại chưa đăng: 22/KN-VKSTC (có họ tên), 321/QĐ-VKSTC (an toàn hệ thống thông tin), 240/QĐ-VKSTC, 09 và 39/TB-VKSTC
+   (chỉ đạo nội bộ); lỗi tải: 01, 05/QĐ-VKSTC (404), 1278/VKSTC-V14 (chỉ có .doc).
+   **Việc tiếp:** phần hình sự trước 2025, rút kinh nghiệm; 29 văn bản mới chưa có "Nội dung chính"; kho PDF 339 MB
+   (GitHub Pages tối đa 1 GB, gần 800 MB thì tính chuyển Cloudflare R2); báo văn bản mới hằng ngày chưa làm.
 1. **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) và
    giai đoạn 2 (AI Gemini miễn phí, mẫu `gemini-3.6-flash`, web lọc trước, quá 10 giây đổi mẫu nhẹ, quá 30 giây báo không trả lời được) **đã deploy**, Apps Script **phiên bản 16**.
    Đã thử thật trên ksvtools.io.vn: trả lời ~6 giây nhưng còn sai chi tiết luật → giai đoạn 3 (cho AI đọc nguyên văn điều luật) chưa làm.
