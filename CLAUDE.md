@@ -104,7 +104,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    - Người dùng quyết: rút kinh nghiệm của VKSND tối cao đăng công khai; của đơn vị khác, liên ngành vào nội bộ.
      Nội bộ chỉ dùng `.html` (Sheet không chứa nổi PDF), tải lên bằng "Tải nhiều file một lần" ở `/quan-tri`
      (nhiều file hoặc gói `.json` {tên file: nội dung}), khoảng 5 giây mỗi file.
-   - **Chờ bản chính thức (kiểm 08/12/2026):** Bộ luật TTHS 50/2026/QH16 chưa lên Công báo (web vẫn dùng bản trình ký); chưa có toàn văn Luật Tổ chức CQĐTHS (sửa đổi) thông qua 20/11/2026 (web vẫn dùng VBHN 163).
+   - **Chờ bản chính thức (kiểm 08/12/2026):** Bộ luật TTHS 50/2026/QH16 đã thay bằng bản scan có chữ ký (người dùng gửi); chưa có toàn văn Luật Tổ chức CQĐTHS (sửa đổi) thông qua 20/11/2026 (web vẫn dùng VBHN 163).
    - Giữ lại chưa đăng: 321/QĐ, 240/QĐ, 09 và 39/TB-VKSTC, 449/V14. Chưa đăng: văn bản ngoài hình sự (khoảng 660).
    - **Còn treo:** văn bản mới chưa có "Nội dung chính"; báo văn bản mới hằng ngày chưa làm; kho văn bản 547 MB
      (GitHub Pages tối đa 1 GB, gần 800 MB thì tính chuyển Cloudflare R2), chỉ mục tìm kiếm 13 MB.
