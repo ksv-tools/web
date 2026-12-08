@@ -415,8 +415,6 @@ export const SIGNERS: Record<string, string[]> = {
   "hd-18-2024-vkstc": ["Lê Minh Long"],
   "cv-1278-2025-vkstc": ["Hoàng Thị Quỳnh Chi"],
   "ttlt-1-2025-tandtc": ["Trần Hải Quân", "Nguyễn Văn Tiến", "Võ Minh Lương", "Lê Văn Tuyến"],
-  "qc-5-2025-vkstc": ["Nguyễn Huy Tiến"],
-  "qc-1-2025-vkstc": ["Nguyễn Huy Tiến"],
   "ttlt-2-2025-tandtc": ["Nguyễn Trí Tuệ", "Nguyễn Đức Thái", "Lê Quốc Hùng", "Võ Minh Lương"],
   "qc-14-2026-vkstc": ["Nguyễn Huy Tiến"],
   "qd-333-2026-vkstc": ["Nguyễn Huy Tiến"],
@@ -546,8 +544,6 @@ export const SIGNERS: Record<string, string[]> = {
   "ct-3-2025-vkstc": ["Nguyễn Huy Tiến"],
   "cv-2766-2025-vkstc": ["Lê Minh Long"],
   "hd-19-2025-vkstc": ["Hồ Đức Anh"],
-  "qc-3-2025-vkstc": ["Nguyễn Huy Tiến"],
-  "qc-2-2025-vkstc": ["Nguyễn Huy Tiến"],
   "qd-337-2025-vkstc": ["Nguyễn Huy Tiến"],
   "ttlt-8-2025-vksndtc": ["Nguyễn Quang Dũng", "Nguyễn Trí Tuệ", "Lê Quốc Hùng", "Đặng Hoàng Oanh", "Nguyễn Tri Thức"],
   "hd-35-2025-vkstc": ["Phùng Đức Tiến"],
@@ -656,7 +652,7 @@ export const SIGNERS: Record<string, string[]> = {
 /** Văn bản liên quan: mỗi cụm là các văn bản cùng vấn đề; văn bản trong cùng cụm hiện là liên quan của nhau. */
 export const RELATED_CLUSTERS: { topic: string; ids: string[] }[] = [
   { topic: "Tiếp nhận, giải quyết nguồn tin về tội phạm", ids: ["ttlt-01-2017-nguon-tin", "ttlt-01-2021-nguon-tin", "tt-28-2020-bca", "hd-14-2022-lua-dao-mang", "ttlt-14-2026-dat-dai"] },
-  { topic: "Bộ luật Hình sự và hướng dẫn thi hành", ids: ["blhs-hop-nhat", "blhs-2026-36-qh16", "nq-54-2026-qh16", "nq-41-2017-qh14", "nq-08-2021-ubtvqh15"] },
+  { topic: "Bộ luật Hình sự và hướng dẫn thi hành", ids: ["blhs-hop-nhat", "blhs-2026-36-qh16", "nq-54-2026-qh16", "cv-732-2026-tandtc", "nq-41-2017-qh14", "nq-08-2021-ubtvqh15"] },
   { topic: "Dao có tính sát thương cao, vũ khí", ids: ["luat-vu-khi-hop-nhat", "tt-75-2024-bca", "bb-ln-ninh-binh-06-02-2026", "cv-01-2026-tandtc", "cv-250-2026-tandtc", "nq-03-2022-hdtp", "kl-ln-ninh-binh-q3-2026", "tb-01-2026-ln-ninh-binh"] },
   { topic: "Tội phạm ma túy", ids: ["luat-pcmt-hop-nhat", "nd-19-2018-ma-tuy", "nd-28-2026-ma-tuy", "cv-3933-2025-vkstc", "cv-2667-2025-vkstc", "cv-89-2020-tandtc", "cv-02-2021-tandtc"] },
   { topic: "Giám định tư pháp trong tố tụng hình sự", ids: ["ttlt-01-2025-giam-dinh", "ttlt-02-2026-giam-dinh", "ttlt-13-2026-thong-ke-giam-dinh", "ttlt-01-2017-giam-dinh-tham-nhung"] },
@@ -676,5 +672,5 @@ export const RELATED_CLUSTERS: { topic: string; ids: string[] }[] = [
   { topic: "Thông báo rút kinh nghiệm", ids: ["tb-149-2025-rkn-ninh-binh", "tb-26-2026-vkstc-hang-gia-thuoc", "tb-60-2026-vkstc-huy-hoai", "tb-01-2025-vpt1-tien-tam-giu", "tb-2699-2026-p2-cao-trang", "tb-512-2026-p2-gay-roi", "tb-116-2025-p3-hoa-don"] },
   { topic: "Xử phạt vi phạm hành chính", ids: ["luat-xlvphc-hop-nhat", "nd-282-2025-xlvphc-an-ninh"] },
   { topic: "Phiên tòa hình sự", ids: ["hd-21-2026-vkstc-trinh-chieu", "ttlt-05-2025-vang-mat", "ttlt-03-2025-tham-quyen"] },
-  { topic: "Tố tụng hình sự", ids: ["bltths-hop-nhat", "bltths-2026-50-qh16", "nq-60-2026-qh16", "ttlt-04-2026-chi-tiet-bltths", "ttlt-02-2017-tra-ho-so", "ttlt-03-2018-ghi-am"] },
+  { topic: "Tố tụng hình sự", ids: ["bltths-hop-nhat", "bltths-2026-50-qh16", "nq-60-2026-qh16", "cv-732-2026-tandtc", "ttlt-04-2026-chi-tiet-bltths", "ttlt-02-2017-tra-ho-so", "ttlt-03-2018-ghi-am"] },
 ];

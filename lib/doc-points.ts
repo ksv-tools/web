@@ -371,6 +371,13 @@ export const POINTS: Record<string, string[]> = {
     "Chiếm đoạt cá thể, bộ phận cơ thể, sản phẩm",
     "Thu giữ nhiều loài động vật; xử lý vật chứng",
   ],
+  "cv-732-2026-tandtc": [
+    "Từ 03/12/2026 không áp dụng tử hình với 5 tội: bạo loạn, hiếp dâm người dưới 16 tuổi, mua bán trái phép chất ma túy, chống loài người, phạm tội chiến tranh",
+    "Án tử hình đã tuyên về 5 tội này mà chưa thi hành thì không thi hành, Chánh án TANDTC xét chuyển thành tù chung thân",
+    "Không xử lý hình sự hành vi mà Bộ luật 2026 không còn coi là tội phạm; đang xét xử thì đình chỉ (phụ lục I, II liệt kê)",
+    "Người đang chấp hành án về các hành vi đó được xét miễn chấp hành; người đã chấp hành xong được coi là không có án tích",
+    "Biện pháp xử lý sớm vật chứng, tài sản theo Bộ luật TTHS 2026 thực hiện ngay; Nghị quyết 164/2024/QH15 hết hiệu lực từ 03/12/2026",
+  ],
   "nq-04-2026-hdtp": [
     "Cơ chế đặc thù khi xét xử vi phạm pháp luật đất đai",
     "Miễn TNHS; đình chỉ, tạm đình chỉ vụ án",
