@@ -89,7 +89,12 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-0. **2026-12-07 — Nhập văn bản từ nvks.vksndtc.gov.vn: XONG phần hình sự** (đợt 1–3 công khai: 29 + 122 + 133;
+0. **2026-12-08 — Góp ý về công cụ: web đã đẩy (commit 20afbef), Apps Script CHƯA cập nhật (đang là phiên bản 16).**
+   Nút "Góp ý" ở `/cong-cu` và cuối mỗi trang công cụ (`components/Feedback.tsx`, `app/cong-cu/layout.tsx`); đọc, đánh dấu
+   đã xử lý ở `/quan-tri` (`components/AdminFeedback.tsx`, chỉ cần tài khoản quản trị, không cần mã GitHub). Sheet "Góp ý"
+   tự tạo; action `gop-y`, `gop-y-list`, `gop-y-set`. **Còn:** thay mã Apps Script, triển khai phiên bản 17, gửi thử một góp ý
+   trên ksvtools.io.vn và xem ở `/quan-tri`. Trước khi xong bước này, bấm gửi sẽ báo "Máy chủ chưa hỗ trợ thao tác này".
+1. **2026-12-07 — Nhập văn bản từ nvks.vksndtc.gov.vn: XONG phần hình sự** (đợt 1–3 công khai: 29 + 122 + 133;
    đợt 4 nội bộ: 285, đã tải đủ lên Sheet, 298/298 văn bản nội bộ có file). Commit d40a5d0, 578f2cc, bc73c6c, ed88bb0.
    - **Cách làm lần sau:** dấu trang ở `/quan-tri` (`public/nvks-dau-trang.js`) hoặc Claude tự tải → `Dang-van-ban.bat`
      (`scripts/dang-van-ban.py`; `public/da-co.json` để đối chiếu). Danh mục nvks ở `/data/catalog.json` của trang đó, mỗi
@@ -103,13 +108,13 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    - Giữ lại chưa đăng: 321/QĐ, 240/QĐ, 09 và 39/TB-VKSTC, 449/V14. Chưa đăng: văn bản ngoài hình sự (khoảng 660).
    - **Còn treo:** văn bản mới chưa có "Nội dung chính"; báo văn bản mới hằng ngày chưa làm; kho văn bản 547 MB
      (GitHub Pages tối đa 1 GB, gần 800 MB thì tính chuyển Cloudflare R2), chỉ mục tìm kiếm 13 MB.
-1. **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) và
+2. **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) và
    giai đoạn 2 (AI Gemini miễn phí, mẫu `gemini-3.6-flash`, web lọc trước, quá 10 giây đổi mẫu nhẹ, quá 30 giây báo không trả lời được) **đã deploy**, Apps Script **phiên bản 16**.
    Đã thử thật trên ksvtools.io.vn: trả lời ~6 giây nhưng còn sai chi tiết luật → giai đoạn 3 (cho AI đọc nguyên văn điều luật) chưa làm.
-2. **2026-12-05 — Đăng nhập bằng tên đăng nhập, tên "admin" cho quản trị: đã deploy (commit 9d4fa2f), Apps Script phiên bản 11.**
+3. **2026-12-05 — Đăng nhập bằng tên đăng nhập, tên "admin" cho quản trị: đã deploy (commit 9d4fa2f), Apps Script phiên bản 11.**
    Đã kiểm trên ksvtools.io.vn: máy chủ trả đúng lỗi mới, `/tai-khoan` có mục "Tên đăng nhập". **Chưa làm:** người dùng tự đặt
    tên `admin` cho tài khoản quản trị ở `/tai-khoan` rồi thử đăng nhập bằng `admin` + mật khẩu.
-3. **2026-12-05 — Mật khẩu cho tài khoản Google, vá đăng ký: web đã deploy; Apps Script đã cập nhật phiên bản 10 (05/12, máy chính).**
+4. **2026-12-05 — Mật khẩu cho tài khoản Google, vá đăng ký: web đã deploy; Apps Script đã cập nhật phiên bản 10 (05/12, máy chính).**
    `register_` không cho đăng ký đè email đã có tài khoản (trước đây tài khoản Google chưa có mật khẩu bị ai biết email cũng
    đặt được mật khẩu và chiếm tài khoản). Thêm action `set-password` (`setPassword_`: đã đăng nhập; có mật khẩu thì phải nhập
    mật khẩu cũ; ghi Nhật ký), `profile_` trả `pw` (đã có mật khẩu). "Quên mật khẩu" (`reset-request`) nay gửi mã cả cho tài
@@ -120,20 +125,6 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    `/tai-khoan` trên ksvtools.io.vn hiện ô "Mật khẩu – Đặt mật khẩu" đúng cho tài khoản Google chưa có mật khẩu.
    Người dùng đã đặt mật khẩu thật cho tài khoản Google thành công (05/12). **Chưa thử:** "Quên mật khẩu" với tài khoản Google.
    Nhánh `claude/google-account-password-wkxfrt` đã xóa.
-4. **2026-12-02 — Thiết kế gọn: đã deploy (commit 31aaf39), đã kiểm trên ksvtools.io.vn.** Mục "Cách dùng", "Lưu ý…", các mục Hướng dẫn, Người thực hiện/Lưu ý ở
-   Giới thiệu thu gọn bằng `components/Fold.tsx` (details/summary, bấm tiêu đề mới mở; `OpenOnHash` mở mục khi có #id).
-   "App làm được gì" → "Tính năng". Ủng hộ gộp vào Giới thiệu (`#ung-ho`, nút mở `DonateBox`), `/ung-ho` chỉ chuyển hướng;
-   menu bỏ Ủng hộ, thêm **CaseWriter** (`/casewriter`, sắp ra mắt). Ảnh tác giả mờ, bấm mới rõ (`AuthorPhoto`). Công cụ
-   thời hạn đổi tên **"Tính thời hạn, tính tuổi"** (slug giữ nguyên), Theo dõi bị can xuống cuối trang. Bản tải về của công
-   cụ này: mã ở `E:\Bộ công cụ KS\tinh-thoi-han`, **v1.0.0 đã phát hành** ở kho công khai `ksv-tools/tinh-thoi-han-ban-cai`
-   (`TinhThoiHan.zip` để tải, `TinhThoiHan.exe` cho nút cập nhật), web có khung tải. Nút Cập nhật đã kiểm (giả bản 0.9.0
-   thấy v1.0.0, tải đúng exe; bước thay exe thật chờ bản 1.0.1). **Chưa kiểm:** kích hoạt trên máy chưa từng kích hoạt —
-   người dùng tự kiểm.
-   **Cùng ngày: trang Quản trị khóa bằng mã GitHub** (commit 58efc5c, 199d067; Apps Script phiên bản 9; xem mục Tài khoản).
-   Chưa thử với mã GitHub thật — người dùng tự tạo mã và dán ở `/quan-tri`.
-   Cùng ngày (2026-12-01): 4 app mở thư mục hiện lên trước (`ksv_explorer.py`), Tách hồ sơ gộp một thư mục mỗi hồ sơ —
-   đã phát hành Tách hồ sơ 1.4.0, PDF sang Word 1.2.1, Sơ đồ tư duy 3.2.1, Cảnh sát chính tả 1.7.0 (chi tiết ở CLAUDE.md
-   từng app). Câu hỏi cảnh báo Windows (SmartScreen): chỉ hết khi mua chứng thư ký số phần mềm; người dùng chưa quyết.
 
 Việc treo, chưa quyết: xóa hẳn commit cũ còn chứa 4 PDF nội bộ (lịch sử đã viết lại và force-push, nhưng commit cũ vẫn mở được
 bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; đã đề xuất, người dùng chưa chọn.

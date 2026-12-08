@@ -2,6 +2,23 @@
 
 Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất ở trên). Chi tiết từng thay đổi: `git log`.
 
+## 2026-12-02
+
+- **2026-12-02 — Thiết kế gọn: đã deploy (commit 31aaf39), đã kiểm trên ksvtools.io.vn.** Mục "Cách dùng", "Lưu ý…", các mục Hướng dẫn, Người thực hiện/Lưu ý ở
+   Giới thiệu thu gọn bằng `components/Fold.tsx` (details/summary, bấm tiêu đề mới mở; `OpenOnHash` mở mục khi có #id).
+   "App làm được gì" → "Tính năng". Ủng hộ gộp vào Giới thiệu (`#ung-ho`, nút mở `DonateBox`), `/ung-ho` chỉ chuyển hướng;
+   menu bỏ Ủng hộ, thêm **CaseWriter** (`/casewriter`, sắp ra mắt). Ảnh tác giả mờ, bấm mới rõ (`AuthorPhoto`). Công cụ
+   thời hạn đổi tên **"Tính thời hạn, tính tuổi"** (slug giữ nguyên), Theo dõi bị can xuống cuối trang. Bản tải về của công
+   cụ này: mã ở `E:\Bộ công cụ KS\tinh-thoi-han`, **v1.0.0 đã phát hành** ở kho công khai `ksv-tools/tinh-thoi-han-ban-cai`
+   (`TinhThoiHan.zip` để tải, `TinhThoiHan.exe` cho nút cập nhật), web có khung tải. Nút Cập nhật đã kiểm (giả bản 0.9.0
+   thấy v1.0.0, tải đúng exe; bước thay exe thật chờ bản 1.0.1). **Chưa kiểm:** kích hoạt trên máy chưa từng kích hoạt —
+   người dùng tự kiểm.
+   **Cùng ngày: trang Quản trị khóa bằng mã GitHub** (commit 58efc5c, 199d067; Apps Script phiên bản 9; xem mục Tài khoản).
+   Chưa thử với mã GitHub thật — người dùng tự tạo mã và dán ở `/quan-tri`.
+   Cùng ngày (2026-12-01): 4 app mở thư mục hiện lên trước (`ksv_explorer.py`), Tách hồ sơ gộp một thư mục mỗi hồ sơ —
+   đã phát hành Tách hồ sơ 1.4.0, PDF sang Word 1.2.1, Sơ đồ tư duy 3.2.1, Cảnh sát chính tả 1.7.0 (chi tiết ở CLAUDE.md
+   từng app). Câu hỏi cảnh báo Windows (SmartScreen): chỉ hết khi mua chứng thư ký số phần mềm; người dùng chưa quyết.
+
 ## 2026-11-30
 
 - **2026-11-30 — Công cụ "Cảnh sát chính tả" (`/cong-cu/canh-sat-chinh-ta`, app v1.6.0): đã đăng.** Bản cài ở kho công khai
