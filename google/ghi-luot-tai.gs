@@ -8,6 +8,7 @@
  *  - Lưu và phát văn bản nội bộ (trang "Văn bản nội bộ") — chỉ cho tài khoản đã duyệt.
  *  - Kích hoạt app cài trên máy (trang "Thiết bị"): chỉ tài khoản đã duyệt, tối đa MAX_DEVICES máy mỗi tài khoản.
  *  - Nhật ký duyệt, khóa, kích hoạt, gỡ máy (trang "Nhật ký"), xem ở trang Quản trị trên web.
+ *  - Góp ý về công cụ (trang "Góp ý"): ai cũng gửi được, người quản trị đọc ở trang Quản trị trên web.
  *  - Trợ lý KSV: ghi câu hỏi chưa trả lời được (trang "Hỏi trợ lý"); hỏi AI cho tài khoản đã duyệt
  *    (Gemini miễn phí hoặc Claude, xem askAi_).
  *
@@ -37,6 +38,9 @@ const ACCOUNT_SHEET = 'Tài khoản';
 const DOC_SHEET = 'Văn bản nội bộ';
 const DEVICE_SHEET = 'Thiết bị';
 const LOG_SHEET = 'Nhật ký';
+const FEEDBACK_SHEET = 'Góp ý'; // người dùng đề nghị sửa / thêm tính năng, đọc ở trang Quản trị
+const FEEDBACK_HEAD = ['Thời gian', 'Công cụ', 'Nội dung', 'Họ tên', 'Email / liên hệ', 'Xác minh', 'Đã xử lý', 'Mã'];
+const FEEDBACK_ANON_PER_DAY = 100; // trần góp ý không đăng nhập mỗi ngày
 const SITE_NAME = 'KSV Tools';
 const MAX_DEVICES = 2; // số máy tối đa mỗi tài khoản được kích hoạt (tài khoản quản trị không giới hạn)
 const CODE_MINUTES = 10; // hạn của mã kích hoạt lấy trên web
@@ -87,6 +91,9 @@ function doPost(e) {
       case 'app-check': return json_(appCheck_(body));
       case 'dev-mine': return json_(myDevices_(body));
       case 'dev-remove': return json_(removeDevice_(body));
+      case 'gop-y': return json_(feedback_(body));
+      case 'gop-y-list': return json_(listFeedback_(body));
+      case 'gop-y-set': return json_(setFeedback_(body));
       case 'tro-ly-log': return json_(askLog_(body));
       case 'tro-ly-ai': return json_(askAi_(body));
       default: break;
@@ -728,6 +735,80 @@ function suggest_(body) {
   return { ok: true };
 }
 
+/* ======================= Góp ý về công cụ ======================= */
+
+function feedbackSheet_() {
+  return sheetOf_(FEEDBACK_SHEET, FEEDBACK_HEAD);
+}
+
+/** Gửi góp ý. Không bắt đăng nhập; đã đăng nhập thì ghi theo tài khoản. */
+function feedback_(b) {
+  const message = String(b.message || '').trim();
+  if (message.length < 5) return { ok: false, error: 'Vui lòng ghi rõ cần sửa hoặc thêm gì.' };
+  if (message.length > 2000) return { ok: false, error: 'Nội dung dài quá 2000 ký tự.' };
+  const acc = b.token ? accountFromToken_(b.token) : null;
+  const busy = { ok: false, error: 'Thao tác quá nhiều lần, thử lại sau ít phút.' };
+  if (!(acc ? throttle_('gop-y:' + acc.email, 5) : throttle_('gop-y', 20))) return busy;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    if (!acc) {
+      // Apps Script không biết địa chỉ người gửi, nên người chưa đăng nhập chung một trần theo ngày.
+      const props = PropertiesService.getScriptProperties();
+      const today = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+      const c = parseJson_(props.getProperty('FEEDBACK_COUNT') || '{}');
+      const n = c.d === today ? c.n : 0;
+      if (n >= FEEDBACK_ANON_PER_DAY) return { ok: false, error: 'Hôm nay đã nhận quá nhiều góp ý. Đăng nhập rồi gửi, hoặc gửi lại vào ngày mai.' };
+      props.setProperty('FEEDBACK_COUNT', JSON.stringify({ d: today, n: n + 1 }));
+    }
+    feedbackSheet_().appendRow([
+      new Date(), clean_(b.tool, 100), clean_(message, 2000), clean_(acc ? acc.name : String(b.name || '').trim(), 100),
+      clean_(acc ? acc.email : String(b.contact || '').trim(), 120), acc ? 'Có' : 'Không', '', Utilities.getUuid(),
+    ]);
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Trang Quản trị: các góp ý, mới đứng trước. */
+function listFeedback_(b) {
+  const me = accountFromToken_(b.token);
+  if (!me || !isOwner_(me.email)) return { ok: false, error: 'Chỉ người quản trị.' };
+  const rows = feedbackSheet_().getDataRange().getValues().slice(1).filter(function (r) { return r[2]; });
+  return {
+    ok: true,
+    items: rows.slice(-300).reverse().map(function (r) {
+      return {
+        at: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), tool: String(r[1]), message: String(r[2]), name: String(r[3]),
+        contact: String(r[4]), verified: r[5] === 'Có', done: !!r[6], id: String(r[7]),
+      };
+    }),
+  };
+}
+
+/** Trang Quản trị: đánh dấu một góp ý đã xử lý / chưa xử lý. */
+function setFeedback_(b) {
+  const me = accountFromToken_(b.token);
+  if (!me || !isOwner_(me.email)) return { ok: false, error: 'Chỉ người quản trị.' };
+  const id = String(b.id || '');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = feedbackSheet_();
+    const rows = sh.getDataRange().getValues();
+    for (let i = 1; i < rows.length; i++) {
+      if (id && String(rows[i][7]) === id) {
+        sh.getRange(i + 1, 7).setValue(b.done ? new Date() : '');
+        return { ok: true };
+      }
+    }
+    return { ok: false, error: 'Không tìm thấy góp ý này.' };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 /* ======================= Trợ lý KSV ======================= */
 
 /** Ghi câu hỏi Trợ lý KSV chưa trả lời được (hoặc người dùng báo chưa đúng ý). Không ghi ai hỏi. */
@@ -1182,6 +1263,7 @@ function sheetOf_(name, header) {
     const text = name === ACCOUNT_SHEET || name === DEVICE_SHEET;
     if (name !== DOC_SHEET) sh.getRange('A:A').setNumberFormat(text ? '@' : 'dd/MM/yyyy HH:mm:ss');
     if (name === DEVICE_SHEET) sh.getRange('B:C').setNumberFormat('@');
+    if (name === FEEDBACK_SHEET) sh.getRange('B:F').setNumberFormat('@'); // chữ người dùng gõ giữ nguyên dạng chữ
   }
   if (name === ACCOUNT_SHEET && sh.getLastColumn() < header.length) {
     // Bảng cũ thiếu cột mới (ví dụ "Tên đăng nhập"): ghi thêm tiêu đề, cột tên đăng nhập để dạng chữ.

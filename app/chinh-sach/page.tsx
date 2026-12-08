@@ -38,6 +38,10 @@ export default function PolicyPage() {
               gửi tài liệu chứa bí mật nhà nước hoặc hồ sơ vụ án.
             </p>
             <p>
+              Khi bạn gửi góp ý về công cụ, trang ghi lại nội dung, công cụ được góp ý và thời điểm gửi; nếu đang đăng nhập
+              thì kèm họ tên, email, nếu không thì chỉ kèm tên và cách liên hệ bạn tự điền.
+            </p>
+            <p>
               Trang <strong>không</strong> nhận mật khẩu Google của bạn, không đọc thư, danh bạ hay tệp trong tài khoản
               Google, và không nhận file hồ sơ. Các công cụ xử lý hồ sơ chạy trên máy của bạn.
             </p>

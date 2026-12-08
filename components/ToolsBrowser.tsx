@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AREAS, type AreaId, TOOLS } from "@/lib/tools";
+import { FeedbackButton } from "./Feedback";
 import { PageHead } from "./PageHead";
 import { ToolCard } from "./ToolCard";
 
@@ -31,6 +32,10 @@ export function ToolsView({ area }: { area?: AreaId }) {
               {a.name}
             </Link>
           ))}
+        </div>
+        <div className="fb-head-btn">
+          <FeedbackButton className="btn btn-primary" />
+          <span>Cần sửa hoặc thêm tính năng gì, cứ gửi.</span>
         </div>
       </PageHead>
       <section className="section" style={{ paddingTop: 56 }}>

@@ -4284,3 +4284,55 @@ a.tool-card:hover .tool-name {
     display: none;
   }
 }
+
+/* ---------- Góp ý ---------- */
+.fb-head-btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.fb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-bottom: 48px;
+}
+.fb-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+}
+.fb-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+.fb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.fb-head h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--ink);
+}
+.fb-note {
+  margin: 0;
+  font-size: 13.5px;
+}
+.fb-text {
+  margin: 4px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
