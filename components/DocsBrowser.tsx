@@ -145,16 +145,10 @@ function FieldDocs({ field, view }: { field: FieldId; view: View }) {
   const pass = (d: LegalDoc, skip?: keyof Filters) =>
     (skip === "issuer" || !f.issuer || d.issuer === f.issuer) &&
     (skip === "type" || !f.type || d.type === f.type);
-  // Luật giữ thứ tự sắp sẵn; nhóm khác xếp mới nhất trước.
+  // Mọi nhóm xếp mới ký trước (kể cả chưa có hiệu lực); mục đã lưu giữ thứ tự lưu.
   const list = base
     .filter((d) => pass(d))
-    .sort((a, b) =>
-      view === "luat"
-        ? DOCUMENTS.indexOf(a) - DOCUMENTS.indexOf(b)
-        : view === SAVED
-          ? 0
-          : byDateDesc(a, b),
-    );
+    .sort((a, b) => (view === SAVED ? 0 : byDateDesc(a, b)));
   const count = (k: keyof Filters, v: string) =>
     base.filter((d) => pass(d, k) && d[k] === v).length;
   const toggle = <K extends keyof Filters>(k: K, v: Filters[K]) =>
