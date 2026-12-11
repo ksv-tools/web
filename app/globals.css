@@ -263,7 +263,7 @@ button {
   opacity: 0.75;
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1360px) {
   .header .logo-sub,
   .header .logo-bar {
     display: none;
@@ -300,7 +300,7 @@ button {
 
 /* Mục menu đang xem được tô nền khối màu. */
 .nav a {
-  padding: 0 14px;
+  padding: 0 12px;
   height: 40px;
   display: flex;
   align-items: center;
@@ -361,7 +361,7 @@ button {
   display: none;
 }
 
-@media (max-width: 1140px) {
+@media (max-width: 1200px) {
   .header-in {
     gap: 12px;
   }
@@ -3067,7 +3067,7 @@ a.tool-card:hover .tool-name {
 }
 
 /* Màn hình vừa: cột phải xuống dưới */
-@media (max-width: 1240px) {
+@media (max-width: 1360px) {
   .vb-layout {
     grid-template-columns: 240px minmax(0, 1fr);
   }

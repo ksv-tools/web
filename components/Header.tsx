@@ -10,6 +10,7 @@ const ITEMS: NavItem[] = [
   { href: "/casewriter", label: "CaseWriter" },
   { href: "/van-ban", label: "Tra cứu văn bản" },
   { href: "/bieu-mau", label: "Biểu mẫu tố tụng hình sự" },
+  { href: "/gioi-thieu", label: "Giới thiệu" },
 ];
 
 export function Header() {
