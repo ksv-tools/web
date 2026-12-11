@@ -20,7 +20,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Cập nhật Apps Script: sửa `google/ghi-luot-tai.gs` → commit, đẩy lên → mở trình biên tập Apps Script, thay toàn bộ mã
   (dán bằng clipboard không được; dùng `monaco.editor.getModels()[0]` + `executeEdits` với mã lấy từ
   `raw.githubusercontent.com/ksv-tools/web/<sha>/google/ghi-luot-tai.gs`) → Ctrl+S → kiểm tra đã lưu bằng cách tải lại trang →
-  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 17**.
+  Triển khai → Quản lý tùy chọn triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. URL giữ nguyên. Hiện ở **phiên bản 18**.
 - Lỗi máy chủ trả `Máy chủ gặp lỗi, thử lại sau. (<chi tiết>)` — đọc phần trong ngoặc để biết nguyên nhân.
 
 ### Tài khoản (Hướng A, đã chốt)
@@ -89,12 +89,15 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-0. **2026-12-09 — Góp ý về công cụ: XONG, Apps Script phiên bản 17** (web commit 20afbef). Nút "Góp ý" ở `/cong-cu` và cuối
+0. **2026-12-11 — Lượt xem công cụ, lượt truy cập web: XONG, Apps Script phiên bản 18** (commit 39e2cb9). Thẻ công cụ hiện
+   "N lượt xem", chân trang hiện "Lượt truy cập: N" (`components/Views.tsx`, action `luot-xem`, số lưu ở Thuộc tính tập lệnh
+   `VIEW_COUNT`, đếm từ 0 ngày 11/12/2026). Mỗi phiên trình duyệt tính 1 lượt truy cập và 1 lượt xem mỗi công cụ. Đã thử thật trên ksvtools.io.vn.
+1. **2026-12-09 — Góp ý về công cụ: XONG, Apps Script phiên bản 17** (web commit 20afbef). Nút "Góp ý" ở `/cong-cu` và cuối
    mỗi trang công cụ (`components/Feedback.tsx`, `app/cong-cu/layout.tsx`); đọc, đánh dấu đã xử lý ở `/quan-tri`
    (`components/AdminFeedback.tsx`, chỉ cần tài khoản quản trị, không cần mã GitHub). Sheet "Góp ý"; action `gop-y`,
    `gop-y-list`, `gop-y-set`. Đã thử thật trên ksvtools.io.vn: gửi, thấy ở Quản trị, đánh dấu đã xử lý (góp ý thử nằm ở
    mục đã xử lý). Có góp ý mới thì không gửi email báo, phải vào Quản trị xem.
-1. **2026-12-07 — Nhập văn bản từ nvks.vksndtc.gov.vn: XONG phần hình sự** (đợt 1–3 công khai: 29 + 122 + 133;
+2. **2026-12-07 — Nhập văn bản từ nvks.vksndtc.gov.vn: XONG phần hình sự** (đợt 1–3 công khai: 29 + 122 + 133;
    đợt 4 nội bộ: 285, đã tải đủ lên Sheet, 298/298 văn bản nội bộ có file). Commit d40a5d0, 578f2cc, bc73c6c, ed88bb0.
    - **Cách làm lần sau:** dấu trang ở `/quan-tri` (`public/nvks-dau-trang.js`) hoặc Claude tự tải → `Dang-van-ban.bat`
      (`scripts/dang-van-ban.py`; `public/da-co.json` để đối chiếu). Danh mục nvks ở `/data/catalog.json` của trang đó, mỗi
@@ -108,24 +111,12 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    - Giữ lại chưa đăng: 321/QĐ, 240/QĐ, 09 và 39/TB-VKSTC, 449/V14. Chưa đăng: văn bản ngoài hình sự (khoảng 660).
    - **Còn treo:** văn bản mới chưa có "Nội dung chính"; báo văn bản mới hằng ngày chưa làm; kho văn bản 547 MB
      (GitHub Pages tối đa 1 GB, gần 800 MB thì tính chuyển Cloudflare R2), chỉ mục tìm kiếm 13 MB.
-2. **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) và
+3. **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) và
    giai đoạn 2 (AI Gemini miễn phí, mẫu `gemini-3.6-flash`, web lọc trước, quá 10 giây đổi mẫu nhẹ, quá 30 giây báo không trả lời được) **đã deploy**, Apps Script **phiên bản 16**.
    Đã thử thật trên ksvtools.io.vn: trả lời ~6 giây nhưng còn sai chi tiết luật → giai đoạn 3 (cho AI đọc nguyên văn điều luật) chưa làm.
-3. **2026-12-05 — Đăng nhập bằng tên đăng nhập, tên "admin" cho quản trị: đã deploy (commit 9d4fa2f), Apps Script phiên bản 11.**
+4. **2026-12-05 — Đăng nhập bằng tên đăng nhập, tên "admin" cho quản trị: đã deploy (commit 9d4fa2f), Apps Script phiên bản 11.**
    Đã kiểm trên ksvtools.io.vn: máy chủ trả đúng lỗi mới, `/tai-khoan` có mục "Tên đăng nhập". **Chưa làm:** người dùng tự đặt
    tên `admin` cho tài khoản quản trị ở `/tai-khoan` rồi thử đăng nhập bằng `admin` + mật khẩu.
-4. **2026-12-05 — Mật khẩu cho tài khoản Google, vá đăng ký: web đã deploy; Apps Script đã cập nhật phiên bản 10 (05/12, máy chính).**
-   `register_` không cho đăng ký đè email đã có tài khoản (trước đây tài khoản Google chưa có mật khẩu bị ai biết email cũng
-   đặt được mật khẩu và chiếm tài khoản). Thêm action `set-password` (`setPassword_`: đã đăng nhập; có mật khẩu thì phải nhập
-   mật khẩu cũ; ghi Nhật ký), `profile_` trả `pw` (đã có mật khẩu). "Quên mật khẩu" (`reset-request`) nay gửi mã cả cho tài
-   khoản Google (tạo muối nếu thiếu); đặt xong cột "Cách đăng nhập" thêm "mật khẩu" (`withPassword_`). Web: `components/PasswordPanel.tsx`
-   ở `/tai-khoan` (Đặt / Đổi mật khẩu), `setPassword` trong `Auth.tsx`, ghi chú ở màn Quên mật khẩu.
-   **Đã làm (05/12, máy chính):** Apps Script thay mã commit e901fbf, đã lưu, triển khai **phiên bản 10** (URL giữ nguyên);
-   gọi thử `set-password` không vé → trả "Phiên đăng nhập đã hết hạn" (không còn ghi dòng trống vào "Lượt tải").
-   `/tai-khoan` trên ksvtools.io.vn hiện ô "Mật khẩu – Đặt mật khẩu" đúng cho tài khoản Google chưa có mật khẩu.
-   Người dùng đã đặt mật khẩu thật cho tài khoản Google thành công (05/12). **Chưa thử:** "Quên mật khẩu" với tài khoản Google.
-   Nhánh `claude/google-account-password-wkxfrt` đã xóa.
-
 Việc treo, chưa quyết: xóa hẳn commit cũ còn chứa 4 PDF nội bộ (lịch sử đã viết lại và force-push, nhưng commit cũ vẫn mở được
 bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; đã đề xuất, người dùng chưa chọn.
 
