@@ -446,6 +446,7 @@ export const ENTRIES: Entry[] = [
       "- Mở **Ẩn danh văn bản.exe**, chọn file .docx, .doc hoặc PDF (PDF scan phải chuyển chữ trước).\n" +
       "- Rà danh sách bên trái và phần xem trước: bỏ chọn chỗ nhầm, sửa chữ thay, thêm chỗ app chưa nhận ra.\n" +
       "- Bấm **Ẩn danh toàn bộ, lưu file mới**; kết quả ở thư mục *output* cạnh app.\n" +
+      "- Từ bản 1.2.0: nút **Dịch ngược danh tính** trả tên thật vào báo cáo AI viết từ bản đã ẩn (bảng tra lưu trên máy).\n" +
       "App có thể sót hoặc nhầm: luôn đọc lại file kết quả trước khi gửi đi.",
     links: [L.anDanh],
     pages: ["/cong-cu/an-danh-van-ban"],

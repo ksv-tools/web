@@ -78,6 +78,16 @@ export default async function AnDanhVanBanPage() {
               </p>
             </Fold>
 
+            <Fold title="Dịch ngược danh tính (từ bản 1.2.0)">
+              <p>
+                Ẩn danh hồ sơ, đưa bản đã ẩn lên AI phân tích, rồi đưa báo cáo của AI vào nút <strong>Dịch ngược danh tính</strong> để
+                trả tên thật. Khi lưu bản ẩn danh, app ghi bảng tra (chữ ẩn → tên thật) ngay trên máy, không đưa vào file Word. App tự
+                chọn bảng khớp nhất, chỗ chắc chắn tự chọn, chỗ nghi ngờ để bạn chọn tay. Chỉ dịch ngược được file ẩn bằng bản 1.2.0 trở
+                lên; AI viết sai mã hoặc đổi cách gọi (&quot;bị can thứ nhất&quot;) thì app không nhận ra. File sau dịch ngược có tên thật:
+                không đưa lên AI.
+              </p>
+            </Fold>
+
             <Fold title="Lưu ý khi sử dụng">
               <p>
                 App nhận diện theo quy tắc nên <strong>vẫn có thể sót hoặc nhầm</strong>: luôn đọc lại file kết quả trước khi gửi
