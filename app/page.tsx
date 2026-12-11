@@ -7,7 +7,12 @@ import { DOCUMENTS, docHref, FIELDS, fieldName, fmtDate } from "@/lib/documents"
 import { READY_TOOLS } from "@/lib/tools";
 
 /** Ảnh đơn vị chạy luân phiên ở đầu trang chủ. */
-const SLIDES = ["/anh/don-vi-tap-the.webp", "/anh/don-vi-ky-ket.webp", "/anh/don-vi-tuyen-truyen.webp"];
+/** pos = vị trí cắt ảnh: người đứng ở nửa dưới ảnh nên lấy phần dưới (số % càng lớn càng xuống dưới). */
+const SLIDES = [
+  { src: "/anh/don-vi-tap-the.webp", pos: "center 88%" },
+  { src: "/anh/don-vi-ky-ket.webp", pos: "center 92%" },
+  { src: "/anh/don-vi-tuyen-truyen.webp", pos: "center 78%" },
+];
 
 const LATEST = [...DOCUMENTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
 const FIELDS_READY = FIELDS.filter((f) => f.ready);
@@ -27,12 +32,21 @@ export default function Home() {
     <>
       {/* 1. Giới thiệu trên ảnh đơn vị */}
       <section className="home-about">
-        <div className="hero-slides" aria-hidden="true" style={{ backgroundImage: `url(${withBase(SLIDES[0])})` }}>
-          {SLIDES.map((src, i) => (
+        <div
+          className="hero-slides"
+          aria-hidden="true"
+          style={{ backgroundImage: `url(${withBase(SLIDES[0].src)})`, backgroundPosition: SLIDES[0].pos }}
+        >
+          {SLIDES.map((s, i) => (
             <div
-              key={src}
+              key={s.src}
               className="hero-slide"
-              style={{ backgroundImage: `url(${withBase(src)})`, animationDelay: `${i * 6}s`, animationDuration: `${SLIDES.length * 6}s` }}
+              style={{
+                backgroundImage: `url(${withBase(s.src)})`,
+                backgroundPosition: s.pos,
+                animationDelay: `${i * 6}s`,
+                animationDuration: `${SLIDES.length * 6}s`,
+              }}
             />
           ))}
         </div>
