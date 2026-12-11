@@ -94,7 +94,7 @@ export default function Home() {
             <span>{DOCUMENTS.length} văn bản</span>
           </a>
           <a href="#bieu-mau">
-            <b>Biểu mẫu tố tụng hình sự</b>
+            <b>Biểu mẫu</b>
             <span>{FORMS.length} mẫu</span>
           </a>
         </div>

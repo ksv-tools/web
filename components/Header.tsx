@@ -9,7 +9,7 @@ const ITEMS: NavItem[] = [
   { href: "/casewriter", label: "CaseWriter" },
   { href: "/cong-cu", label: "Bộ công cụ" },
   { href: "/van-ban", label: "Tra cứu văn bản" },
-  { href: "/bieu-mau", label: "Biểu mẫu tố tụng hình sự" },
+  { href: "/bieu-mau", label: "Biểu mẫu" },
   { href: "/gioi-thieu", label: "Giới thiệu" },
 ];
 

@@ -58,7 +58,7 @@ export default async function FormPage({ params }: Props) {
       <PageHead
         title={f.name}
         crumbs={[
-          { href: "/bieu-mau", label: "Biểu mẫu tố tụng hình sự" },
+          { href: "/bieu-mau", label: "Biểu mẫu" },
           { href: `/bieu-mau/${f.id}`, label: f.code },
         ]}
         compact

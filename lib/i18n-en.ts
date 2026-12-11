@@ -6,6 +6,13 @@
 export const EN: Record<string, string> = {
   // ---- Khung trang ----
   "Trang chủ": "Home",
+  "Biểu mẫu dân sự": "Civil forms",
+  "Biểu mẫu hành chính": "Administrative forms",
+  "Biểu mẫu thi hành án hình sự": "Criminal judgment enforcement forms",
+  "Biểu mẫu thi hành án dân sự": "Civil judgment enforcement forms",
+  "Biểu mẫu khiếu nại, tố cáo": "Complaint and denunciation forms",
+  "Biểu mẫu nghiệp vụ mới nhất của ngành Kiểm sát nhân dân theo từng lĩnh vực. Tải về hoặc đối chiếu; soạn văn bản tố tụng hình sự bằng app CaseWriter.":
+    "The latest official forms of the People's Procuracy by field. Download or compare; draft criminal procedure documents with the CaseWriter app.",
   "Của Kiểm sát viên,": "By prosecutors,",
   "cho Kiểm sát viên": "for prosecutors",
   "Công tác kiểm sát có rất nhiều việc lặp lại, tốn thời gian: sắp xếp hồ sơ, đối chiếu thời hạn, tra văn bản, soạn văn bản theo mẫu. KSV Tools số hóa những việc đó và chia sẻ miễn phí cho đồng nghiệp.":

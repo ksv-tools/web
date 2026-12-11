@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { FORM_GROUPS, FORM_SOURCES, FORM_STAGES, FORMS, type FormRow, type FormSource } from "@/lib/bieu-mau";
 import { withBase } from "@/lib/config";
@@ -12,11 +13,23 @@ const fold = (s: string) =>
 
 type Scope = { src?: FormSource; group?: string };
 
+/** Lĩnh vực của trang Biểu mẫu. Hiện mới có biểu mẫu hình sự (mọi mẫu trong FORMS thuộc Hình sự). */
+const FORM_FIELDS: { id: string; name: string; ready: boolean }[] = [
+  { id: "hinh-su", name: "Hình sự", ready: true },
+  { id: "dan-su", name: "Dân sự", ready: false },
+  { id: "hanh-chinh", name: "Hành chính", ready: false },
+  { id: "tha-hinh-su", name: "Thi hành án hình sự", ready: false },
+  { id: "tha-dan-su", name: "Thi hành án dân sự", ready: false },
+  { id: "khieu-nai", name: "Khiếu nại, tố cáo", ready: false },
+];
+
 const KINDS = ["Quyết định", "Yêu cầu", "Thông báo", "Báo cáo", "Biên bản", "Lệnh", "Kiến nghị", "Đề nghị", "Đề cương, bài phát biểu"];
 const kindOf = (k: string) => (KINDS.includes(k) ? k : "Khác");
 const SEARCH = new Map(FORMS.map((f) => [f.id, fold(`${f.code} ${f.name} ${f.kind} ${f.stage}`)]));
 
 export function FormsBrowser() {
+  const sp = useSearchParams();
+  const field = FORM_FIELDS.find((f) => f.id === sp.get("linh-vuc")) ?? FORM_FIELDS[0]!;
   const [q, setQ] = useState("");
   const [scope, setScope] = useState<Scope>({});
   const [stage, setStage] = useState("");
@@ -36,8 +49,43 @@ export function FormsBrowser() {
       ? FORM_SOURCES.find((s) => s.id === scope.src)!.label
       : "Tất cả biểu mẫu";
 
+  const fieldNav = (
+    <nav className="vb-fields" aria-label="Lĩnh vực">
+      <div className="wrap vb-fields-in">
+        {FORM_FIELDS.map((f) => (
+          <Link
+            key={f.id}
+            href={`/bieu-mau?linh-vuc=${f.id}`}
+            aria-current={f.id === field.id ? "page" : undefined}
+            className={f.ready ? "" : "is-soon"}
+            scroll={false}
+          >
+            {f.name}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+
+  if (!field.ready)
+    return (
+      <div className="vb">
+        {fieldNav}
+        <div className="wrap vb-layout">
+          <div className="vb-main">
+            <div className="field-soon">
+              <Icon name="file" size={34} />
+              <h2>{`Biểu mẫu ${field.name.toLowerCase()}`}</h2>
+              <p>Mục này đang được tổng hợp, sẽ cập nhật trong thời gian tới.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+
   return (
     <div className="vb">
+      {fieldNav}
       <div className="vb-searchbar">
         <form className="wrap vb-search" role="search" onSubmit={(e) => e.preventDefault()}>
           <Icon name="search" size={22} />
