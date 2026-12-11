@@ -4,7 +4,7 @@ import { SignedOutOnly } from "@/components/UserMenu";
 import { FORM_SOURCES, FORMS } from "@/lib/bieu-mau";
 import { withBase } from "@/lib/config";
 import { DOCUMENTS, docHref, FIELDS, fieldName, fmtDate } from "@/lib/documents";
-import { READY_TOOLS } from "@/lib/tools";
+import { READY_TOOLS, toolImage } from "@/lib/tools";
 
 /** Ảnh đơn vị chạy luân phiên ở đầu trang chủ. */
 /** pos = vị trí cắt ảnh: người đứng ở nửa dưới ảnh nên lấy phần dưới (số % càng lớn càng xuống dưới). */
@@ -114,6 +114,9 @@ export default function Home() {
           <div className="home-tools">
             {READY_TOOLS.map((t) => (
               <div key={t.slug} className="home-tool">
+                <Link href={`/cong-cu/${t.slug}`} className="home-tool-thumb" tabIndex={-1} aria-hidden="true">
+                  <img src={withBase(toolImage(t))} alt="" loading="lazy" width={800} height={500} />
+                </Link>
                 <Link href={`/cong-cu/${t.slug}`} className="home-tool-name">
                   <span className="home-ic">
                     <Icon name={t.icon} size={18} />

@@ -980,10 +980,31 @@ button {
   gap: 12px;
 }
 
+.home-tool-thumb {
+  display: block;
+  margin: -14px -16px 2px;
+  aspect-ratio: 16 / 5.5;
+  overflow: hidden;
+  border-radius: 11px 11px 0 0;
+  background: var(--brand-soft);
+}
+
+.home-tool-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.home-tool:hover .home-tool-thumb img {
+  transform: scale(1.04);
+}
+
 .home-tool {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  overflow: hidden;
   padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
