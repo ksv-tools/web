@@ -7,7 +7,7 @@ import { latestRelease } from "@/lib/release";
 
 export const metadata: Metadata = {
   title: "Ẩn danh văn bản",
-  description: "Ẩn tên người, địa danh, số giấy tờ trong bản án, cáo trạng Word theo cách bản án công bố trên Cổng thông tin của Tòa án.",
+  description: "Ẩn tên người, địa danh, số giấy tờ trong bản án, cáo trạng (Word hoặc PDF) theo cách bản án công bố trên Cổng thông tin của Tòa án.",
 };
 
 export default async function AnDanhVanBanPage() {
@@ -18,7 +18,7 @@ export default async function AnDanhVanBanPage() {
       <PageHead
         title="Ẩn danh văn bản"
         image="/anh/cong-cu.jpg"
-        lead="Chọn file Word, rà chỗ app nhận ra rồi bấm lưu — tên người, địa danh, số giấy tờ được ẩn như bản án công bố."
+        lead="Chọn file Word hoặc PDF, rà chỗ app nhận ra rồi bấm lưu — tên người, địa danh, số giấy tờ được ẩn như bản án công bố."
         crumbs={[
           { href: "/cong-cu", label: "Bộ công cụ" },
           { href: "/cong-cu/an-danh-van-ban", label: "Ẩn danh văn bản" },
@@ -68,7 +68,7 @@ export default async function AnDanhVanBanPage() {
               <ol>
                 <li>Tải app ở khung bên cạnh, giải nén cả thư mục rồi bấm đúp file <strong>Ẩn danh văn bản.exe</strong>.</li>
                 <li>Lần đầu mở app, đăng nhập bằng tài khoản đã được duyệt hoặc dán mã kích hoạt.</li>
-                <li>Chọn file Word .docx (bản án, cáo trạng, kết luận điều tra...), rà danh sách bên trái và phần xem trước bên phải.</li>
+                <li>Chọn file Word .docx, .doc hoặc PDF (bản án, cáo trạng, kết luận điều tra...), rà danh sách bên trái và phần xem trước bên phải.</li>
                 <li>
                   Bấm <strong>Ẩn danh toàn bộ, lưu file mới</strong>. App báo nếu còn sót tên gốc.
                 </li>
@@ -81,7 +81,7 @@ export default async function AnDanhVanBanPage() {
             <Fold title="Lưu ý khi sử dụng">
               <p>
                 App nhận diện theo quy tắc nên <strong>vẫn có thể sót hoặc nhầm</strong>: luôn đọc lại file kết quả trước khi gửi
-                đi. Chữ trong ảnh (ảnh CCCD, chữ ký) không được ẩn. Chỉ nhận file .docx; file .doc, PDF thì lưu sang .docx trước.
+                đi. Chữ trong ảnh (ảnh CCCD, chữ ký) không được ẩn. File .doc cần máy có Microsoft Word. PDF chỉ lấy được chữ (không giữ bảng, in đậm) và kết quả lưu thành .docx; PDF scan thì chuyển chữ trước bằng app Chuyển PDF sang Word.
               </p>
             </Fold>
           </article>

@@ -434,7 +434,7 @@ export const ENTRIES: Entry[] = [
     q: "Ẩn danh văn bản làm được gì?",
     keys: ["an danh", "che ten", "an ten", "cong bo ban an", "congbobanan", "bao mat ten", "viet tat ten"],
     a:
-      "App Windows ẩn danh tính trong file Word (.docx) như bản án công bố trên Cổng thông tin của Tòa án: tên người giữ họ, tên đệm, tên thành chữ cái đầu; địa danh dưới tỉnh thành chữ cái đầu; che số CCCD, điện thoại, tài khoản, tên công ty. Giữ tên người tiến hành tố tụng. Chạy trên máy, không gửi văn bản đi đâu.",
+      "App Windows ẩn danh tính trong file Word (.docx, .doc) hoặc PDF có chữ như bản án công bố trên Cổng thông tin của Tòa án: tên người giữ họ, tên đệm, tên thành chữ cái đầu; địa danh dưới tỉnh thành chữ cái đầu; che số CCCD, điện thoại, tài khoản, tên công ty. Giữ tên người tiến hành tố tụng. Chạy trên máy, không gửi văn bản đi đâu.",
     links: [L.anDanh],
     pages: ["/cong-cu/an-danh-van-ban"],
   },
@@ -443,7 +443,7 @@ export const ENTRIES: Entry[] = [
     q: "Cách dùng Ẩn danh văn bản?",
     keys: ["cach dung an danh", "an danh toan bo", "luon giu", "giu nguyen ten", "sot ten"],
     a:
-      "- Mở **Ẩn danh văn bản.exe**, chọn file .docx.\n" +
+      "- Mở **Ẩn danh văn bản.exe**, chọn file .docx, .doc hoặc PDF (PDF scan phải chuyển chữ trước).\n" +
       "- Rà danh sách bên trái và phần xem trước: bỏ chọn chỗ nhầm, sửa chữ thay, thêm chỗ app chưa nhận ra.\n" +
       "- Bấm **Ẩn danh toàn bộ, lưu file mới**; kết quả ở thư mục *output* cạnh app.\n" +
       "App có thể sót hoặc nhầm: luôn đọc lại file kết quả trước khi gửi đi.",

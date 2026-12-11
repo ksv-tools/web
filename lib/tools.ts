@@ -69,7 +69,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "an-danh-van-ban",
     name: "Ẩn danh văn bản",
-    short: "Ẩn tên người, địa danh, số giấy tờ trong bản án, cáo trạng Word như bản án công bố trên Cổng thông tin của Tòa án.",
+    short: "Ẩn tên người, địa danh, số giấy tờ trong bản án, cáo trạng (Word, PDF) như bản án công bố trên Cổng thông tin của Tòa án.",
     areas: ["chung", "hinh-su", "dan-su", "hanh-chinh"],
     status: "ready",
     kind: "desktop",
@@ -125,7 +125,7 @@ export const TOOLS: Tool[] = [
 /** Công cụ đã dùng được. Công cụ "Sắp có" không hiện ở đâu trên web cho đến khi làm xong. */
 export const READY_TOOLS = TOOLS.filter((t) => t.status === "ready");
 
-/** Ảnh minh họa của công cụ: public/anh/cong-cu/<slug>.jpg (ảnh Unsplash, giấy phép miễn phí). */
+/** Ảnh minh họa của công cụ: public/anh/cong-cu/<slug>.jpg (ảnh Unsplash giấy phép miễn phí, hoặc ảnh chụp giao diện app với dữ liệu bịa). */
 export const toolImage = (t: Tool) => `/anh/cong-cu/${t.slug}.jpg`;
 
 export function getTool(slug: string): Tool | undefined {
