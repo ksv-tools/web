@@ -37,6 +37,9 @@ export const EN: Record<string, string> = {
   "Tra cứu văn bản": "Look up documents",
   "Công cụ nghiệp vụ": "Work tools",
   "Tất cả công cụ": "All tools",
+  "lượt xem": "views",
+  "Lượt xem": "Views",
+  "Lượt truy cập:": "Visits:",
   "Văn bản hướng dẫn": "Guidance documents",
   "Xử lý ngay trên máy của bạn": "Processed on your own computer",
   "Kích hoạt app bằng tài khoản đã duyệt":

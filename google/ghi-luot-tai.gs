@@ -9,6 +9,7 @@
  *  - Kích hoạt app cài trên máy (trang "Thiết bị"): chỉ tài khoản đã duyệt, tối đa MAX_DEVICES máy mỗi tài khoản.
  *  - Nhật ký duyệt, khóa, kích hoạt, gỡ máy (trang "Nhật ký"), xem ở trang Quản trị trên web.
  *  - Góp ý về công cụ (trang "Góp ý"): ai cũng gửi được, người quản trị đọc ở trang Quản trị trên web.
+ *  - Đếm lượt truy cập web và lượt xem từng công cụ (Thuộc tính tập lệnh VIEW_COUNT), hiện trên web.
  *  - Trợ lý KSV: ghi câu hỏi chưa trả lời được (trang "Hỏi trợ lý"); hỏi AI cho tài khoản đã duyệt
  *    (Gemini miễn phí hoặc Claude, xem askAi_).
  *
@@ -96,6 +97,7 @@ function doPost(e) {
       case 'gop-y-set': return json_(setFeedback_(body));
       case 'tro-ly-log': return json_(askLog_(body));
       case 'tro-ly-ai': return json_(askAi_(body));
+      case 'luot-xem': return json_(views_(body));
       default: break;
     }
     if (body.type === 'de-xuat') return json_(suggest_(body));
@@ -742,6 +744,38 @@ function feedbackSheet_() {
 }
 
 /** Gửi góp ý. Không bắt đăng nhập; đã đăng nhập thì ghi theo tài khoản. */
+/* ======================= Lượt xem ======================= */
+
+/**
+ * Đếm lượt truy cập web (visit) và lượt xem trang công cụ (tool = slug). Web tự bỏ lượt trùng trong cùng một phiên trình duyệt.
+ * Gửi không kèm visit/tool thì chỉ đọc số. Lưu ở Thuộc tính tập lệnh VIEW_COUNT: {"site": n, "tools": {"slug": n}}.
+ */
+function views_(b) {
+  const props = PropertiesService.getScriptProperties();
+  const read = () => {
+    const v = parseJson_(props.getProperty('VIEW_COUNT') || '{}') || {};
+    return { site: Number(v.site) || 0, tools: v.tools && typeof v.tools === 'object' ? v.tools : {} };
+  };
+  const tool = /^[a-z0-9-]{1,60}$/.test(String(b.tool || '')) ? String(b.tool) : '';
+  if (b.visit || tool) {
+    const lock = LockService.getScriptLock();
+    if (lock.tryLock(5000)) {
+      try {
+        const v = read();
+        if (b.visit) v.site += 1;
+        if (tool && Object.keys(v.tools).length < 100) v.tools[tool] = (Number(v.tools[tool]) || 0) + 1;
+        else if (tool && v.tools[tool]) v.tools[tool] = Number(v.tools[tool]) + 1;
+        props.setProperty('VIEW_COUNT', JSON.stringify(v));
+        return { ok: true, site: v.site, tools: v.tools };
+      } finally {
+        lock.releaseLock();
+      }
+    }
+  }
+  const v = read();
+  return { ok: true, site: v.site, tools: v.tools };
+}
+
 function feedback_(b) {
   const message = String(b.message || '').trim();
   if (message.length < 5) return { ok: false, error: 'Vui lòng ghi rõ cần sửa hoặc thêm gì.' };

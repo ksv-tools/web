@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AUTHOR, AUTHOR_UNIT } from "@/lib/config";
 import { TOOLS } from "@/lib/tools";
 import { Logo } from "./Logo";
+import { SiteViews } from "./Views";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -71,6 +72,7 @@ export function Footer() {
           <span>
             © {year} {AUTHOR} · {AUTHOR_UNIT}
           </span>
+          <SiteViews />
           <span>Không đăng tải tài liệu mật hay hồ sơ vụ án lên trang này.</span>
         </div>
       </div>

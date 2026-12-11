@@ -68,6 +68,7 @@ async function demoApi(action: string, body: Record<string, unknown>): Promise<A
   if (!demoMode) return { ok: false, error: "Trang chưa được cấu hình máy chủ tài khoản." };
   const email = String(body.email ?? "nguoidung@vidu.test");
   const profile = { email, name: String(body.name ?? "Người dùng thử"), unit: String(body.unit ?? ""), via: "Thử", admin: true };
+  if (action === "luot-xem") return { ok: true, site: 1234, tools: { "tach-ho-so": 56, "thoi-han-tam-giam": 7 } };
   if (action === "doc") return { ok: false, error: "Chạy thử trên máy: chưa có máy chủ văn bản nội bộ." };
   if (action === "tro-ly-ai") {
     return {

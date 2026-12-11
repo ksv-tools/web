@@ -1,6 +1,6 @@
 import type { IconName } from "@/lib/tools";
 
-type Name = IconName | "arrow" | "down" | "shield" | "download" | "check" | "menu" | "lock" | "user" | "logout" | "monitor" | "search" | "external" | "star" | "link" | "sun" | "moon";
+type Name = IconName | "arrow" | "down" | "shield" | "download" | "check" | "menu" | "lock" | "user" | "logout" | "monitor" | "search" | "external" | "star" | "link" | "sun" | "moon" | "eye";
 
 const PATHS: Record<Name, React.ReactNode> = {
   sun: (
@@ -95,6 +95,12 @@ const PATHS: Record<Name, React.ReactNode> = {
     <>
       <circle cx="12" cy="8" r="4" />
       <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="3" />
     </>
   ),
   logout: <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10" />,
