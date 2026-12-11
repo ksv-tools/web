@@ -39,6 +39,7 @@ const L = {
   pdfWeb: { href: "/cong-cu/chuyen-pdf-sang-word/truc-tuyen", label: "Chuyển trực tuyến" },
   chinhTa: { href: "/cong-cu/canh-sat-chinh-ta", label: "Cảnh sát chính tả" },
   thoiHan: { href: "/cong-cu/thoi-han-tam-giam", label: "Tính thời hạn, tính tuổi" },
+  anPhi: { href: "/cong-cu/an-phi", label: "Tính án phí, lệ phí" },
   caseWriter: { href: "/casewriter", label: "CaseWriter" },
 };
 
@@ -316,14 +317,15 @@ export const ENTRIES: Entry[] = [
       "- **Chuyển PDF sang Word** — đọc bản scan, cả chữ viết tay.\n" +
       "- **Cảnh sát chính tả** — soát chính tả, thể thức theo Nghị định 30.\n" +
       "- **Tính thời hạn, tính tuổi** — tạm giam, tạm giữ, tuổi bị can (dùng ngay trên web).\n" +
-      "Sắp có: Tổng hợp hình phạt, Tính án phí, Tính thời hiệu, Mẫu văn bản, CaseWriter.",
+      "- **Tính án phí, lệ phí** — án phí hình sự, dân sự, hành chính, phúc thẩm, tạm ứng, lệ phí Tòa án (dùng ngay trên web).\n" +
+      "Sắp có: Tổng hợp hình phạt, Tính thời hiệu, Mẫu văn bản, CaseWriter.",
     links: [L.congCu],
   },
   {
     id: "sap-co",
-    q: "Khi nào có công cụ tính án phí, thời hiệu?",
-    keys: ["sap co", "tong hop hinh phat", "an phi", "le phi", "thoi hieu", "mau van ban", "khi nao co", "sap ra mat"],
-    a: "Tổng hợp hình phạt, Tính án phí lệ phí, Tính thời hiệu, Mẫu văn bản đang được làm, hiện là **Sắp có** ở trang Công cụ. Có công cụ mới sẽ hiện ngay trên trang.",
+    q: "Khi nào có công cụ tổng hợp hình phạt, thời hiệu?",
+    keys: ["sap co", "tong hop hinh phat", "thoi hieu", "mau van ban", "khi nao co", "sap ra mat"],
+    a: "Tổng hợp hình phạt, Tính thời hiệu, Mẫu văn bản đang được làm, hiện là **Sắp có** ở trang Công cụ. Có công cụ mới sẽ hiện ngay trên trang. (Tính án phí, lệ phí đã dùng được.)",
     links: [L.congCu],
   },
   {
@@ -457,6 +459,31 @@ export const ENTRIES: Entry[] = [
     pages: ["/cong-cu/thoi-han-tam-giam"],
   },
   {
+    id: "an-phi",
+    q: "Tính án phí thế nào?",
+    keys: ["an phi", "le phi", "tinh an phi", "gia ngach", "khong co gia ngach", "an phi dan su", "an phi hinh su", "an phi so tham", "an phi phuc tham", "nghi quyet 326", "326"],
+    a:
+      "Dùng công cụ **Tính án phí, lệ phí** ngay trên web (không gửi dữ liệu đi), theo Nghị quyết 326/2016/UBTVQH14:\n" +
+      "- Hình sự sơ thẩm, phúc thẩm: **200.000 đồng**; phần bồi thường chịu án phí dân sự có giá ngạch, trừ số đã tự nguyện nộp trước phiên tòa (Điều 23).\n" +
+      "- Dân sự, HNGĐ, lao động không có giá ngạch **300.000 đồng**, KDTM **3.000.000 đồng**; có giá ngạch tính lũy tiến theo giá trị tranh chấp (từ trên 6 triệu đến 400 triệu là 5%).\n" +
+      "- Chấp nhận một phần: bị đơn chịu theo phần được chấp nhận, nguyên đơn theo phần bị bác (khoản 4 Điều 26); hòa giải thành trước phiên tòa chịu 50% (khoản 7 Điều 26).\n" +
+      "Công cụ ra sẵn câu ghi vào bản án và số tiền bằng chữ.",
+    links: [L.anPhi],
+    pages: ["/cong-cu/an-phi"],
+  },
+  {
+    id: "an-phi-tam-ung",
+    q: "Tạm ứng án phí, miễn giảm án phí thế nào?",
+    keys: ["tam ung an phi", "tam ung", "mien an phi", "giam an phi", "duoc mien", "rut gon", "phuc tham", "rut khang cao"],
+    a:
+      "- Tạm ứng án phí sơ thẩm có giá ngạch = 50% án phí tính trên giá trị yêu cầu, không thấp hơn mức không có giá ngạch; thủ tục rút gọn bằng 50% mức đó (Điều 7). Bị cáo không nộp tạm ứng (Điều 22).\n" +
+      "- Miễn: người lao động đòi lương, trợ cấp; người yêu cầu cấp dưỡng; bồi thường về tính mạng, sức khỏe, danh dự; trẻ em, hộ nghèo, cận nghèo, người cao tuổi, người khuyết tật… (Điều 12). Giảm 50% khi gặp sự kiện bất khả kháng (Điều 13).\n" +
+      "- Phúc thẩm dân sự: giữ nguyên thì người kháng cáo chịu; rút kháng cáo trước phiên tòa chịu 50% (Điều 29). Hình sự: rút kháng cáo không phải chịu (Điều 23).\n" +
+      "Đối chiếu văn bản gốc trước khi ký, kiểm sát.",
+    links: [L.anPhi],
+    pages: ["/cong-cu/an-phi"],
+  },
+  {
     id: "casewriter",
     q: "CaseWriter là gì?",
     keys: ["casewriter", "case writer", "soan van ban", "soan thao"],
@@ -524,6 +551,7 @@ export const PAGE_TIPS: { prefix: string; ids: string[] }[] = [
   { prefix: "/cong-cu/chuyen-pdf-sang-word", ids: ["pdf-gioi-thieu", "pdf-web", "khoa-api", "pdf-loi"] },
   { prefix: "/cong-cu/canh-sat-chinh-ta", ids: ["chinh-ta-cach-dung", "kich-hoat", "smartscreen", "cap-nhat"] },
   { prefix: "/cong-cu/thoi-han-tam-giam", ids: ["thoi-han", "tinh-tuoi", "theo-doi-bi-can"] },
+  { prefix: "/cong-cu/an-phi", ids: ["an-phi", "an-phi-tam-ung"] },
   { prefix: "/cong-cu", ids: ["co-nhung-cong-cu", "tai-app", "kich-hoat", "can-dang-nhap"] },
   { prefix: "/van-ban", ids: ["tim-van-ban", "luu-van-ban", "van-ban-noi-bo", "de-xuat-van-ban"] },
   { prefix: "/bieu-mau", ids: ["bieu-mau", "casewriter"] },

@@ -2,6 +2,12 @@
 
 Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất ở trên). Chi tiết từng thay đổi: `git log`.
 
+## 2026-12-05
+
+- **2026-12-05 — Đăng nhập bằng tên đăng nhập, tên "admin" cho quản trị: đã deploy (commit 9d4fa2f), Apps Script phiên bản 11.**
+   Đã kiểm trên ksvtools.io.vn: máy chủ trả đúng lỗi mới, `/tai-khoan` có mục "Tên đăng nhập". **Chưa làm:** người dùng tự đặt
+   tên `admin` cho tài khoản quản trị ở `/tai-khoan` rồi thử đăng nhập bằng `admin` + mật khẩu.
+
 ## 2026-12-02
 
 - **2026-12-02 — Thiết kế gọn: đã deploy (commit 31aaf39), đã kiểm trên ksvtools.io.vn.** Mục "Cách dùng", "Lưu ý…", các mục Hướng dẫn, Người thực hiện/Lưu ý ở

@@ -3658,6 +3658,17 @@ a.tool-card:hover .tool-name {
 .tg-track .pw-msg, .tg-result .pw-msg { color: var(--ink); font-size: 15px; }
 .tg-track .pw-msg.ok { color: var(--ok); }
 .tg-track .pw-msg.err { color: var(--err); }
+
+/* Tính án phí (dùng chung khung .tg của Tính thời hạn) */
+.ap-money { width: 190px; text-align: right; }
+.ap-select { width: 100%; }
+.ap-label { font-size: 16px; color: var(--ink); }
+.ap-radio, .ap-check { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; color: var(--ink); cursor: pointer; }
+.ap-radio { margin-right: 14px; }
+.ap-check input, .ap-radio input { width: 17px; height: 17px; accent-color: var(--brand); }
+.ap-table td { color: var(--ink); font-size: 15.5px; vertical-align: top; }
+.ap-table td:last-child { min-width: 150px; }
+.tg-law h3 { margin-top: 18px; font-size: 16.5px; }
 .tg-input::placeholder { color: var(--ink-2); opacity: 1; }
 @media (max-width: 900px) {
   .tg-add { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

@@ -89,15 +89,20 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-0. **2026-12-11 — Lượt xem công cụ, lượt truy cập web: XONG, Apps Script phiên bản 18** (commit 39e2cb9). Thẻ công cụ hiện
+0. **2026-12-11 — Công cụ Tính án phí, lệ phí (`/cong-cu/an-phi`): đã deploy.** Theo Nghị quyết 326/2016/UBTVQH14 (đối chiếu
+   toàn văn ở luatminhkhue.vn; trang tham khảo người dùng đưa ghi nhầm hòa giải thành 50% là "Điều 27", đúng là khoản 7
+   Điều 26). Phần tính `lib/an-phi/calc.ts` (biểu lũy tiến, tạm ứng Điều 7, phúc thẩm Điều 23/29/34, lệ phí, đọc số tiền
+   bằng chữ giống `vnnum.py` của Cảnh sát chính tả), giao diện `components/AnPhiCalc.tsx` dùng lại lớp `.tg-*` + `.ap-*`.
+   Có dịch tiếng Anh, 2 mục Trợ lý (`an-phi`, `an-phi-tam-ung`). Người dùng chốt: **không làm bản app Windows** cho công cụ này.
+1. **2026-12-11 — Lượt xem công cụ, lượt truy cập web: XONG, Apps Script phiên bản 18** (commit 39e2cb9). Thẻ công cụ hiện
    "N lượt xem", chân trang hiện "Lượt truy cập: N" (`components/Views.tsx`, action `luot-xem`, số lưu ở Thuộc tính tập lệnh
    `VIEW_COUNT`, đếm từ 0 ngày 11/12/2026). Mỗi phiên trình duyệt tính 1 lượt truy cập và 1 lượt xem mỗi công cụ. Đã thử thật trên ksvtools.io.vn.
-1. **2026-12-09 — Góp ý về công cụ: XONG, Apps Script phiên bản 17** (web commit 20afbef). Nút "Góp ý" ở `/cong-cu` và cuối
+2. **2026-12-09 — Góp ý về công cụ: XONG, Apps Script phiên bản 17** (web commit 20afbef). Nút "Góp ý" ở `/cong-cu` và cuối
    mỗi trang công cụ (`components/Feedback.tsx`, `app/cong-cu/layout.tsx`); đọc, đánh dấu đã xử lý ở `/quan-tri`
    (`components/AdminFeedback.tsx`, chỉ cần tài khoản quản trị, không cần mã GitHub). Sheet "Góp ý"; action `gop-y`,
    `gop-y-list`, `gop-y-set`. Đã thử thật trên ksvtools.io.vn: gửi, thấy ở Quản trị, đánh dấu đã xử lý (góp ý thử nằm ở
    mục đã xử lý). Có góp ý mới thì không gửi email báo, phải vào Quản trị xem.
-2. **2026-12-07 — Nhập văn bản từ nvks.vksndtc.gov.vn: XONG phần hình sự** (đợt 1–3 công khai: 29 + 122 + 133;
+3. **2026-12-07 — Nhập văn bản từ nvks.vksndtc.gov.vn: XONG phần hình sự** (đợt 1–3 công khai: 29 + 122 + 133;
    đợt 4 nội bộ: 285, đã tải đủ lên Sheet, 298/298 văn bản nội bộ có file). Commit d40a5d0, 578f2cc, bc73c6c, ed88bb0.
    - **Cách làm lần sau:** dấu trang ở `/quan-tri` (`public/nvks-dau-trang.js`) hoặc Claude tự tải → `Dang-van-ban.bat`
      (`scripts/dang-van-ban.py`; `public/da-co.json` để đối chiếu). Danh mục nvks ở `/data/catalog.json` của trang đó, mỗi
@@ -111,12 +116,9 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    - Giữ lại chưa đăng: 321/QĐ, 240/QĐ, 09 và 39/TB-VKSTC, 449/V14. Chưa đăng: văn bản ngoài hình sự (khoảng 660).
    - **Còn treo:** văn bản mới chưa có "Nội dung chính"; báo văn bản mới hằng ngày chưa làm; kho văn bản 547 MB
      (GitHub Pages tối đa 1 GB, gần 800 MB thì tính chuyển Cloudflare R2), chỉ mục tìm kiếm 13 MB.
-3. **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) và
+4. **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) và
    giai đoạn 2 (AI Gemini miễn phí, mẫu `gemini-3.6-flash`, web lọc trước, quá 10 giây đổi mẫu nhẹ, quá 30 giây báo không trả lời được) **đã deploy**, Apps Script **phiên bản 16**.
    Đã thử thật trên ksvtools.io.vn: trả lời ~6 giây nhưng còn sai chi tiết luật → giai đoạn 3 (cho AI đọc nguyên văn điều luật) chưa làm.
-4. **2026-12-05 — Đăng nhập bằng tên đăng nhập, tên "admin" cho quản trị: đã deploy (commit 9d4fa2f), Apps Script phiên bản 11.**
-   Đã kiểm trên ksvtools.io.vn: máy chủ trả đúng lỗi mới, `/tai-khoan` có mục "Tên đăng nhập". **Chưa làm:** người dùng tự đặt
-   tên `admin` cho tài khoản quản trị ở `/tai-khoan` rồi thử đăng nhập bằng `admin` + mật khẩu.
 Việc treo, chưa quyết: xóa hẳn commit cũ còn chứa 4 PDF nội bộ (lịch sử đã viết lại và force-push, nhưng commit cũ vẫn mở được
 bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; đã đề xuất, người dùng chưa chọn.
 

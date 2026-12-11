@@ -87,9 +87,9 @@ export const TOOLS: Tool[] = [
   {
     slug: "an-phi",
     name: "Tính án phí, lệ phí",
-    short: "Án phí sơ thẩm, phúc thẩm, có và không có giá ngạch.",
-    areas: ["dan-su", "hanh-chinh"],
-    status: "soon",
+    short: "Án phí hình sự, dân sự, hành chính sơ thẩm, phúc thẩm; có và không có giá ngạch; tạm ứng án phí, lệ phí Tòa án.",
+    areas: ["hinh-su", "dan-su", "hanh-chinh"],
+    status: "ready",
     kind: "web",
     icon: "coins",
   },
