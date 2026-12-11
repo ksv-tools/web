@@ -69,8 +69,10 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - **Huy hiệu ngành Kiểm sát** (người dùng quyết 11/12/2026, thay quyết định cũ): dùng nguyên bản, không vẽ lại, ở logo
   (`components/Logo.tsx`, `public/anh/huy-hieu-kiem-sat*.webp`) và giữa ảnh đầu trang chủ, kèm dòng "không phải cổng thông
   tin chính thức". Biểu tượng tab (`app/icon.svg`) là khiên đỏ sao vàng vì huy hiệu nhòe ở 16 px.
-- Trang chủ: 4 ô lớn theo thứ tự Bộ công cụ (rộng gấp đôi) · CaseWriter · Tra cứu văn bản · Biểu mẫu tố tụng hình sự;
-  menu cùng thứ tự. Công cụ "Sắp có" ẩn hẳn khỏi web (`READY_TOOLS` trong `lib/tools.ts`).
+- Trang chủ (bản D, người dùng chốt 11/12/2026): Giới thiệu trên ảnh đơn vị ở đầu → thanh 4 lối tắt → mỗi mảng một khối
+  rộng hết trang: Bộ công cụ (trắng) · CaseWriter (đỏ đô, cửa sổ app minh họa, 4 giai đoạn) · Tra cứu văn bản (xanh đậm)
+  · Biểu mẫu (vàng nhạt). Không xếp các mảng thành thẻ ngang hàng. Menu: Trang chủ · Giới thiệu · CaseWriter · Bộ công cụ
+  · Tra cứu văn bản · Biểu mẫu tố tụng hình sự. Công cụ "Sắp có" ẩn hẳn khỏi web (`READY_TOOLS` trong `lib/tools.ts`).
   Ảnh đầu trang chỉnh bằng prop `imagePos` của `PageHead` (giữ phần có người).
 
 ### Làm việc

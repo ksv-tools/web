@@ -6,11 +6,11 @@ import { UserMenu } from "./UserMenu";
 
 const ITEMS: NavItem[] = [
   { href: "/", label: "Trang chủ" },
-  { href: "/cong-cu", label: "Bộ công cụ" },
+  { href: "/gioi-thieu", label: "Giới thiệu" },
   { href: "/casewriter", label: "CaseWriter" },
+  { href: "/cong-cu", label: "Bộ công cụ" },
   { href: "/van-ban", label: "Tra cứu văn bản" },
   { href: "/bieu-mau", label: "Biểu mẫu tố tụng hình sự" },
-  { href: "/gioi-thieu", label: "Giới thiệu" },
 ];
 
 export function Header() {
