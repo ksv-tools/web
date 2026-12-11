@@ -4,7 +4,7 @@ import { DocsBrowser } from "@/components/DocsBrowser";
 import { PageHead } from "@/components/PageHead";
 
 export const metadata: Metadata = {
-  title: "Văn bản hướng dẫn",
+  title: "Tra cứu văn bản",
   description:
     "Văn bản pháp luật và hướng dẫn nghiệp vụ theo lĩnh vực: hình sự, dân sự, thi hành án, khiếu nại tố cáo, văn bản khác.",
 };
@@ -16,7 +16,7 @@ export default function DocsPage() {
         title="Tra cứu văn bản"
         image="/anh/don-vi-tuyen-truyen.webp"
         lead="Luật, thông tư, giải đáp nghiệp vụ — tìm trong cả nội dung, đọc toàn văn ngay trên web."
-        crumbs={[{ href: "/van-ban", label: "Văn bản" }]}
+        crumbs={[{ href: "/van-ban", label: "Tra cứu văn bản" }]}
         compact
         imagePos="center 50%"
       />

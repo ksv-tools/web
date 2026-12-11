@@ -1,38 +1,18 @@
-"use client";
-
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { AREAS, type AreaId, TOOLS } from "@/lib/tools";
+import { READY_TOOLS } from "@/lib/tools";
 import { FeedbackButton } from "./Feedback";
 import { PageHead } from "./PageHead";
 import { ToolCard } from "./ToolCard";
 
-/** Danh sách công cụ, lọc theo ?linh-vuc= (lọc trong trình duyệt vì web là trang tĩnh). */
-export function ToolsBrowser() {
-  const sp = useSearchParams();
-  return <ToolsView area={AREAS.find((a) => a.id === sp.get("linh-vuc"))?.id} />;
-}
-
-export function ToolsView({ area }: { area?: AreaId }) {
-  const list = area ? TOOLS.filter((t) => t.areas.includes(area)) : TOOLS;
+/** Trang Bộ công cụ: chỉ hiện công cụ đã dùng được (công cụ "Sắp có" ẩn hẳn). */
+export function ToolsView() {
   return (
     <>
       <PageHead
-        title="Công cụ"
+        title="Bộ công cụ"
         image="/anh/cong-cu.jpg"
-        lead="Công cụ đang dùng và sắp có."
-        crumbs={[{ href: "/cong-cu", label: "Công cụ" }]}
+        lead="Công cụ hỗ trợ nghiệp vụ: tải app về máy hoặc dùng ngay trên web."
+        crumbs={[{ href: "/cong-cu", label: "Bộ công cụ" }]}
       >
-        <div className="tool-meta" style={{ marginTop: 28 }}>
-          <Link href="/cong-cu" className={`tag ${!area ? "tag-ready" : ""}`}>
-            Tất cả
-          </Link>
-          {AREAS.map((a) => (
-            <Link key={a.id} href={`/cong-cu?linh-vuc=${a.id}`} className={`tag ${area === a.id ? "tag-ready" : ""}`}>
-              {a.name}
-            </Link>
-          ))}
-        </div>
         <div className="fb-head-btn">
           <FeedbackButton className="btn btn-primary" />
           <span>Cần sửa hoặc thêm tính năng gì, cứ gửi.</span>
@@ -40,15 +20,11 @@ export function ToolsView({ area }: { area?: AreaId }) {
       </PageHead>
       <section className="section" style={{ paddingTop: 56 }}>
         <div className="wrap">
-          {list.length ? (
-            <div className="tool-grid">
-              {list.map((t) => (
-                <ToolCard key={t.slug} tool={t} />
-              ))}
-            </div>
-          ) : (
-            <p className="empty">Chưa có công cụ cho lĩnh vực này.</p>
-          )}
+          <div className="tool-grid">
+            {READY_TOOLS.map((t) => (
+              <ToolCard key={t.slug} tool={t} />
+            ))}
+          </div>
         </div>
       </section>
     </>

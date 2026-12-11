@@ -6,12 +6,10 @@ import { UserMenu } from "./UserMenu";
 
 const ITEMS: NavItem[] = [
   { href: "/", label: "Trang chủ" },
-  { href: "/cong-cu", label: "Công cụ" },
-  { href: "/van-ban", label: "Văn bản" },
-  { href: "/bieu-mau", label: "Kho Biểu Mẫu" },
+  { href: "/cong-cu", label: "Bộ công cụ" },
   { href: "/casewriter", label: "CaseWriter" },
-  { href: "/huong-dan", label: "Hướng dẫn" },
-  { href: "/gioi-thieu", label: "Giới thiệu" },
+  { href: "/van-ban", label: "Tra cứu văn bản" },
+  { href: "/bieu-mau", label: "Biểu mẫu tố tụng hình sự" },
 ];
 
 export function Header() {

@@ -20,7 +20,7 @@ export default async function CanhSatChinhTaPage() {
         image="/anh/cong-cu.jpg"
         lead="Thả file Word, xem trước rồi bấm chuẩn hóa — app soát chính tả và chỉnh thể thức theo Nghị định 30."
         crumbs={[
-          { href: "/cong-cu", label: "Công cụ" },
+          { href: "/cong-cu", label: "Bộ công cụ" },
           { href: "/cong-cu/canh-sat-chinh-ta", label: "Cảnh sát chính tả" },
         ]}
       >

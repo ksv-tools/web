@@ -20,7 +20,7 @@ export default async function TachHoSoPage() {
         image="/anh/cong-cu.jpg"
         lead="Thả file PDF scan, nhấn Tách — app chia thành từng văn bản, đặt tên và lập mục lục."
         crumbs={[
-          { href: "/cong-cu", label: "Công cụ" },
+          { href: "/cong-cu", label: "Bộ công cụ" },
           { href: "/cong-cu/tach-ho-so", label: "Tách hồ sơ scan" },
         ]}
       >

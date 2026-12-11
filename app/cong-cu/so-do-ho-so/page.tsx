@@ -21,7 +21,7 @@ export default async function SoDoHoSoPage() {
         image="/anh/cong-cu.jpg"
         lead="Chọn Cáo trạng hoặc Kết luận điều tra, app cấu trúc hóa nội dung để bạn kiểm tra rồi dựng sơ đồ XMind trên máy."
         crumbs={[
-          { href: "/cong-cu", label: "Công cụ" },
+          { href: "/cong-cu", label: "Bộ công cụ" },
           { href: "/cong-cu/so-do-ho-so", label: "Sơ đồ tư duy hồ sơ hình sự" },
         ]}
       >

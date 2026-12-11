@@ -3,7 +3,7 @@ import { FormsBrowser } from "@/components/FormsBrowser";
 import { PageHead } from "@/components/PageHead";
 
 export const metadata: Metadata = {
-  title: "Kho Biểu Mẫu Hình sự",
+  title: "Biểu mẫu tố tụng hình sự",
   description:
     "Biểu mẫu nghiệp vụ mới nhất của ngành Kiểm sát nhân dân phục vụ giải quyết án hình sự: Thông tư 03/2026/TT-VKSTC, Quy chế 06 và Quy chế 09 của VKSNDTC. Tải .docx, đối chiếu căn cứ, hướng dẫn điền.",
 };
@@ -12,10 +12,10 @@ export default function FormsPage() {
   return (
     <>
       <PageHead
-        title="Kho Biểu Mẫu Hình sự"
+        title="Biểu mẫu tố tụng hình sự"
         image="/anh/cong-cu/mau-van-ban.jpg"
         lead="Biểu mẫu nghiệp vụ mới nhất của ngành Kiểm sát nhân dân phục vụ công tác giải quyết án hình sự, từ tiếp nhận nguồn tin đến giám đốc thẩm, tái thẩm. Tải về hoặc đối chiếu; soạn văn bản bằng app CaseWriter."
-        crumbs={[{ href: "/bieu-mau", label: "Kho Biểu Mẫu" }]}
+        crumbs={[{ href: "/bieu-mau", label: "Biểu mẫu tố tụng hình sự" }]}
         compact
       />
       <section className="section vb-section">

@@ -15,7 +15,7 @@ export default function ChuyenTrucTuyenPage() {
         compact
         lead="File mở ngay trong trình duyệt của bạn; ảnh trang gửi thẳng tới Google Gemini bằng khóa của bạn để đọc. Trang web không nhận hay lưu hồ sơ."
         crumbs={[
-          { href: "/cong-cu", label: "Công cụ" },
+          { href: "/cong-cu", label: "Bộ công cụ" },
           { href: "/cong-cu/chuyen-pdf-sang-word", label: "Chuyển PDF sang Word" },
           { href: "/cong-cu/chuyen-pdf-sang-word/truc-tuyen", label: "Trực tuyến" },
         ]}

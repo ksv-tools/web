@@ -17,7 +17,7 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <h3>Công cụ</h3>
+          <h3>Bộ công cụ</h3>
           <ul>
             {TOOLS.filter((t) => t.status === "ready").map((t) => (
               <li key={t.slug}>
@@ -33,10 +33,13 @@ export function Footer() {
           <h3>Thông tin</h3>
           <ul>
             <li>
-              <Link href="/van-ban">Văn bản hướng dẫn</Link>
+              <Link href="/van-ban">Tra cứu văn bản</Link>
             </li>
             <li>
-              <Link href="/bieu-mau">Kho Biểu Mẫu Hình sự</Link>
+              <Link href="/bieu-mau">Biểu mẫu tố tụng hình sự</Link>
+            </li>
+            <li>
+              <Link href="/casewriter">CaseWriter</Link>
             </li>
             <li>
               <Link href="/de-xuat">Đề xuất tài liệu</Link>

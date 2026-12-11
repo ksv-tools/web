@@ -22,7 +22,7 @@ export default async function ChuyenPdfSangWordPage() {
         image="/anh/cong-cu.jpg"
         lead="Đọc hồ sơ scan (PDF, ảnh chụp), kể cả lời khai, biên bản viết tay, thành chữ để sửa và xuất ra Word. Chọn một trong hai cách dùng."
         crumbs={[
-          { href: "/cong-cu", label: "Công cụ" },
+          { href: "/cong-cu", label: "Bộ công cụ" },
           { href: "/cong-cu/chuyen-pdf-sang-word", label: "Chuyển PDF sang Word" },
         ]}
       >

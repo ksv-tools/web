@@ -15,7 +15,7 @@ export function DocViewer() {
   if (!d) {
     return (
       <>
-        <PageHead title="Không tìm thấy văn bản" crumbs={[{ href: "/van-ban", label: "Văn bản" }]} />
+        <PageHead title="Không tìm thấy văn bản" crumbs={[{ href: "/van-ban", label: "Tra cứu văn bản" }]} />
         <section className="section" style={{ paddingTop: 48 }}>
           <div className="wrap">
             <p className="empty">
@@ -37,7 +37,7 @@ export function DocViewer() {
         title={d.name}
         lead={d.title !== d.name ? d.title : undefined}
         crumbs={[
-          { href: "/van-ban", label: "Văn bản" },
+          { href: "/van-ban", label: "Tra cứu văn bản" },
           { href: `/van-ban?linh-vuc=${d.field}`, label: fieldName(d.field) },
         ]}
       >

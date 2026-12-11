@@ -113,6 +113,9 @@ export const TOOLS: Tool[] = [
   },
 ];
 
+/** Công cụ đã dùng được. Công cụ "Sắp có" không hiện ở đâu trên web cho đến khi làm xong. */
+export const READY_TOOLS = TOOLS.filter((t) => t.status === "ready");
+
 /** Ảnh minh họa của công cụ: public/anh/cong-cu/<slug>.jpg (ảnh Unsplash, giấy phép miễn phí). */
 export const toolImage = (t: Tool) => `/anh/cong-cu/${t.slug}.jpg`;
 

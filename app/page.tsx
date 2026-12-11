@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { ToolCard } from "@/components/ToolCard";
 import { SignedOutOnly } from "@/components/UserMenu";
 import { withBase } from "@/lib/config";
-import { FIELDS } from "@/lib/documents";
-import { TOOLS } from "@/lib/tools";
+import { DOCUMENTS, docHref, fieldName, fmtDate } from "@/lib/documents";
+import { READY_TOOLS } from "@/lib/tools";
 
 /** Ảnh đơn vị chạy luân phiên ở đầu trang chủ. */
 const SLIDES = [
@@ -13,10 +12,19 @@ const SLIDES = [
   "/anh/don-vi-tuyen-truyen.webp",
 ];
 
+/** Các ô lớn của trang chủ, theo thứ tự hiện (ô đầu là Bộ công cụ, rộng gấp đôi). */
+const HUBS = [
+  { href: "/casewriter", title: "CaseWriter", note: "Trợ lý soạn văn bản nghiệp vụ", image: "/anh/cong-cu/mau-van-ban.jpg", soon: true },
+  { href: "/van-ban", title: "Tra cứu văn bản", note: "Luật, thông tư, hướng dẫn, giải đáp", image: "/anh/chinh-sach.jpg" },
+  { href: "/bieu-mau", title: "Biểu mẫu tố tụng hình sự", note: "Thông tư 03/2026, Quy chế 06, 09", image: "/anh/linh-vuc/khieu-nai.jpg" },
+];
+
+const LATEST = [...DOCUMENTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+
 export default function Home() {
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-center">
         <div className="hero-slides" aria-hidden="true" style={{ backgroundImage: `url(${withBase(SLIDES[0])})` }}>
           {SLIDES.map((src, i) => (
             <div
@@ -27,36 +35,48 @@ export default function Home() {
           ))}
         </div>
         <div className="wrap hero-in">
-          <span className="hero-brand">KSV Tools</span>
-          <h1>Tiện ích số cho Kiểm sát viên</h1>
+          <img className="hero-emblem" src={withBase("/anh/huy-hieu-kiem-sat.webp")} alt="" width={132} height={134} />
+          <h1>KSV Tools</h1>
+          <p className="hero-sub">Tiện ích số cho Kiểm sát viên</p>
           <p className="hero-motto">Đơn giản · Thuận tiện · Hiệu quả</p>
-          <div className="hero-actions">
-            <Link href="/cong-cu" className="btn btn-primary btn-lg">
-              Khám phá công cụ <Icon name="arrow" size={18} />
-            </Link>
-            <Link href="/van-ban" className="btn btn-light btn-lg">
-              Tra cứu văn bản
-            </Link>
-            <SignedOutOnly>
-              <Link href="/dang-nhap" className="btn btn-ghost-light btn-lg">
+          <p className="hero-note">Trang do cán bộ trong ngành tự xây dựng, không phải cổng thông tin chính thức của Viện kiểm sát nhân dân.</p>
+          <SignedOutOnly>
+            <div className="hero-actions">
+              <Link href="/dang-nhap" className="btn btn-ghost-light">
                 Đăng nhập
               </Link>
-            </SignedOutOnly>
-          </div>
+            </div>
+          </SignedOutOnly>
         </div>
       </section>
 
-      <section className="section" id="cong-cu">
+      <section className="section hub-section">
         <div className="wrap">
-          <div className="section-head">
-            <h2 className="h-section">Công cụ nghiệp vụ</h2>
-            <Link href="/cong-cu" className="link">
-              Tất cả công cụ <Icon name="arrow" size={18} />
+          <div className="hub-grid">
+            <Link href="/cong-cu" className="hub-card hub-main">
+              <img src={withBase("/anh/cong-cu.jpg")} alt="" loading="lazy" width={1200} height={750} />
+              <span className="hub-text">
+                <b>Bộ công cụ</b>
+                <span>{READY_TOOLS.length} công cụ hỗ trợ nghiệp vụ</span>
+                <span className="hub-chips">
+                  {READY_TOOLS.map((t) => (
+                    <span key={t.slug}>{t.name}</span>
+                  ))}
+                </span>
+                <span className="hub-go">
+                  Mở bộ công cụ <Icon name="arrow" size={16} />
+                </span>
+              </span>
             </Link>
-          </div>
-          <div className="tool-grid">
-            {TOOLS.map((t) => (
-              <ToolCard key={t.slug} tool={t} />
+            {HUBS.map((h) => (
+              <Link key={h.href} href={h.href} className="hub-card">
+                <img src={withBase(h.image)} alt="" loading="lazy" width={800} height={500} />
+                <span className="hub-text">
+                  {h.soon && <span className="hub-soon">Sắp ra mắt</span>}
+                  <b>{h.title}</b>
+                  <span>{h.note}</span>
+                </span>
+              </Link>
             ))}
           </div>
         </div>
@@ -65,26 +85,21 @@ export default function Home() {
       <section className="section section-alt">
         <div className="wrap">
           <div className="section-head">
-            <h2 className="h-section">Văn bản hướng dẫn</h2>
+            <h2 className="h-section">Văn bản mới cập nhật</h2>
             <Link href="/van-ban" className="link">
               Tra cứu văn bản <Icon name="arrow" size={18} />
             </Link>
           </div>
-          <div className="field-grid">
-            {FIELDS.map((f) => (
-              <Link
-                key={f.id}
-                href={`/van-ban?linh-vuc=${f.id}`}
-                className={f.ready ? "field-card" : "field-card is-soon"}
-              >
-                <img src={withBase(`/anh/linh-vuc/${f.id}.jpg`)} alt="" loading="lazy" width={800} height={500} />
-                <span className="field-card-text">
-                  <b>{f.name}</b>
-                  <span>{f.ready ? "Xem văn bản" : "Đang tổng hợp"}</span>
+          <ol className="home-latest">
+            {LATEST.map((d) => (
+              <li key={d.id}>
+                <Link href={docHref(d)}>{d.name}</Link>
+                <span>
+                  {fmtDate(d.date)} · {fieldName(d.field)}
                 </span>
-              </Link>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

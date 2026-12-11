@@ -48,7 +48,7 @@ export default function AnPhiPage() {
         image="/anh/cong-cu/an-phi.jpg"
         lead="Tính án phí hình sự, dân sự, kinh doanh thương mại, lao động, hành chính; sơ thẩm, phúc thẩm, tạm ứng án phí và lệ phí Tòa án theo Nghị quyết 326/2016/UBTVQH14; ra sẵn câu ghi vào bản án. Tính ngay trên trình duyệt, không gửi dữ liệu đi đâu."
         crumbs={[
-          { href: "/cong-cu", label: "Công cụ" },
+          { href: "/cong-cu", label: "Bộ công cụ" },
           { href: "/cong-cu/an-phi", label: "Tính án phí, lệ phí" },
         ]}
       />

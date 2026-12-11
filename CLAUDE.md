@@ -65,7 +65,12 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 - Tiếng Anh: chỉ dịch giao diện bằng từ điển `lib/i18n-en.ts` (khóa = chữ tiếng Việt đúng như hiện ra, khoảng trắng thu gọn);
   dịch tại chỗ trên DOM sau khi trang `load` (+120 ms), có MutationObserver. Thêm chữ giao diện mới thì thêm dòng dịch.
   Tên, nội dung văn bản pháp luật giữ tiếng Việt.
-- Ảnh: ảnh đơn vị/người dùng gửi (`public/anh/`), ảnh Unsplash miễn phí. **Không** dùng huy hiệu ngành, ảnh từ cổng VKSNDTC.
+- Ảnh: ảnh đơn vị/người dùng gửi (`public/anh/`), ảnh Unsplash miễn phí. Không lấy ảnh từ cổng VKSNDTC.
+- **Huy hiệu ngành Kiểm sát** (người dùng quyết 11/12/2026, thay quyết định cũ): dùng nguyên bản, không vẽ lại, ở logo
+  (`components/Logo.tsx`, `public/anh/huy-hieu-kiem-sat*.webp`) và giữa ảnh đầu trang chủ, kèm dòng "không phải cổng thông
+  tin chính thức". Biểu tượng tab (`app/icon.svg`) là khiên đỏ sao vàng vì huy hiệu nhòe ở 16 px.
+- Trang chủ: 4 ô lớn theo thứ tự Bộ công cụ (rộng gấp đôi) · CaseWriter · Tra cứu văn bản · Biểu mẫu tố tụng hình sự;
+  menu cùng thứ tự. Công cụ "Sắp có" ẩn hẳn khỏi web (`READY_TOOLS` trong `lib/tools.ts`).
   Ảnh đầu trang chỉnh bằng prop `imagePos` của `PageHead` (giữ phần có người).
 
 ### Làm việc
@@ -130,7 +135,7 @@ bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; 
   đăng nhập Google. Thêm quyền thì phải cấp quyền lại và mở rộng phạm vi → dùng Script Property `OWNER_EMAIL`.
 - **Để PDF văn bản nội bộ trong `public/`**: ai cũng tải được → chuyển vào Sheet, đã xóa khỏi lịch sử git.
 - **Ô "Văn bản xem nhiều"** và **ô thông tin chi tiết cạnh văn bản**: người dùng bỏ → "Văn bản mới cập nhật" và "Nội dung chính".
-- **Ảnh trang/huy hiệu từ cổng VKSNDTC**: có bản quyền, dễ bị hiểu là trang chính thức → chỉ dùng ảnh đơn vị gửi và Unsplash.
+- **Ảnh trang từ cổng VKSNDTC**: có bản quyền → chỉ dùng ảnh đơn vị gửi và Unsplash. (Huy hiệu ngành thì nay dùng lại, xem mục Giao diện.)
 - **Cắt ảnh đầu trang lấy phần trên** (che mất người) → luôn giữ phần có người (`imagePos`).
 - **Dịch tiếng Anh ngay khi `useEffect` chạy**: React chưa gắn xong các khối Suspense → lỗi hydration → chờ `load` rồi mới dịch.
 - **Viết lại toàn bộ trang theo i18n (khóa dịch trong từng component)**: quá nhiều sửa đổi cho ~400 câu → từ điển dịch tại chỗ trên DOM.

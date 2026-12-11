@@ -6,6 +6,16 @@
 export const EN: Record<string, string> = {
   // ---- Khung trang ----
   "Trang chủ": "Home",
+  "Bộ công cụ": "Toolkit",
+  "Biểu mẫu tố tụng hình sự": "Criminal procedure forms",
+  "Mở bộ công cụ": "Open the toolkit",
+  "công cụ hỗ trợ nghiệp vụ": "work tools",
+  "Trợ lý soạn văn bản nghiệp vụ": "Assistant for drafting case documents",
+  "Luật, thông tư, hướng dẫn, giải đáp": "Laws, circulars, guidance, Q&A",
+  "Thông tư 03/2026, Quy chế 06, 09": "Circular 03/2026, Regulations 06 and 09",
+  "Trang do cán bộ trong ngành tự xây dựng, không phải cổng thông tin chính thức của Viện kiểm sát nhân dân.":
+    "Built by a procuracy officer on their own initiative. Not an official portal of the People's Procuracy.",
+  "Công cụ hỗ trợ nghiệp vụ: tải app về máy hoặc dùng ngay trên web.": "Work tools: download the app or use them right on the web.",
   "Công cụ": "Tools",
   "Văn bản": "Documents",
   "Hướng dẫn": "Guide",

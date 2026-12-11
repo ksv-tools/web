@@ -22,7 +22,7 @@ export default async function ThoiHanTamGiamPage() {
         imagePos="center 45%"
         lead="Tính ngày kết thúc hoặc số ngày tạm giam, trừ ngày tạm giữ; tính tuổi bị can lúc phạm tội và hiện tại, cảnh báo dưới 18 tuổi; ra sẵn câu ghi vào lệnh. Tính ngay trên trình duyệt, không gửi dữ liệu đi đâu."
         crumbs={[
-          { href: "/cong-cu", label: "Công cụ" },
+          { href: "/cong-cu", label: "Bộ công cụ" },
           { href: "/cong-cu/thoi-han-tam-giam", label: "Tính thời hạn, tính tuổi" },
         ]}
       />
