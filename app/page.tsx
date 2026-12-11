@@ -17,8 +17,6 @@ const SLIDES = [
 const LATEST = [...DOCUMENTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
 const FIELDS_READY = FIELDS.filter((f) => f.ready);
 
-const KIND = { desktop: "Tải app", web: "Dùng trên web", both: "Tải app · Dùng trên web" } as const;
-
 /** Các phần của CaseWriter (theo thiết kế app: Tin báo → Điều tra → Truy tố → Xét xử). */
 const CW_STAGES = [
   { name: "Tin báo", note: "Phân công, kiểm sát giải quyết nguồn tin về tội phạm" },
@@ -101,31 +99,41 @@ export default function Home() {
       </nav>
 
       {/* 2. Bộ công cụ */}
-      <section className="home-block" id="bo-cong-cu">
-        <div className="wrap home-split">
-          <div className="home-lead">
-            <span className="eyebrow-line">Bộ công cụ</span>
-            <h2>{READY_TOOLS.length} công cụ nghiệp vụ</h2>
-            <p>
-              Xử lý hồ sơ, văn bản, thời hạn: mỗi công cụ rút ngắn một việc cụ thể. App chạy ngay trên máy của bạn, hồ sơ
-              không gửi đi đâu.
-            </p>
+      <section className="home-block home-block-tools" id="bo-cong-cu">
+        <div className="wrap">
+          <div className="home-tools-head">
+            <div>
+              <span className="eyebrow-line">Bộ công cụ</span>
+              <h2>{READY_TOOLS.length} công cụ nghiệp vụ</h2>
+              <p>Mỗi công cụ rút ngắn một việc cụ thể. App chạy trên máy của bạn, hồ sơ không gửi đi đâu.</p>
+            </div>
             <Link href="/cong-cu" className="btn btn-primary">
               Mở bộ công cụ <Icon name="arrow" size={18} />
             </Link>
           </div>
           <div className="home-tools">
             {READY_TOOLS.map((t) => (
-              <Link key={t.slug} href={`/cong-cu/${t.slug}`} className="home-tool">
-                <span className="home-ic">
-                  <Icon name={t.icon} size={22} />
+              <div key={t.slug} className="home-tool">
+                <Link href={`/cong-cu/${t.slug}`} className="home-tool-name">
+                  <span className="home-ic">
+                    <Icon name={t.icon} size={18} />
+                  </span>
+                  <b>{t.name}</b>
+                </Link>
+                <span className="home-tool-short">{t.brief ?? t.short}</span>
+                <span className="home-tool-btns">
+                  {t.kind !== "web" && (
+                    <Link href={`/cong-cu/${t.slug}#tai-app`} className="home-tbtn home-tbtn-dl">
+                      Tải app
+                    </Link>
+                  )}
+                  {t.kind !== "desktop" && (
+                    <Link href={`/cong-cu/${t.slug}`} className="home-tbtn home-tbtn-use">
+                      Dùng ngay
+                    </Link>
+                  )}
                 </span>
-                <b>{t.name}</b>
-                <span className="home-tool-short">{t.short}</span>
-                <span className="home-go">
-                  {KIND[t.kind]} <Icon name="arrow" size={14} />
-                </span>
-              </Link>
+              </div>
             ))}
           </div>
         </div>

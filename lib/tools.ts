@@ -21,6 +21,8 @@ export type Tool = {
   slug: string;
   name: string;
   short: string;
+  /** Câu rất ngắn cho thẻ ở trang chủ (không có thì dùng short). */
+  brief?: string;
   areas: AreaId[];
   status: ToolStatus;
   kind: ToolKind;
@@ -34,6 +36,7 @@ export const TOOLS: Tool[] = [
     slug: "tach-ho-so",
     name: "Tách hồ sơ scan",
     short: "Chia file PDF scan thành từng văn bản, tự đặt tên và lập mục lục.",
+    brief: "Chia PDF scan thành từng văn bản, lập mục lục.",
     areas: ["chung", "hinh-su", "dan-su", "hanh-chinh"],
     status: "ready",
     kind: "desktop",
@@ -43,6 +46,7 @@ export const TOOLS: Tool[] = [
     slug: "so-do-ho-so",
     name: "Sơ đồ tư duy hồ sơ hình sự",
     short: "Chuyển Cáo trạng, Kết luận điều tra thành sơ đồ XMind: nội dung, diễn biến, chứng cứ.",
+    brief: "Cáo trạng, Kết luận điều tra thành sơ đồ XMind.",
     areas: ["hinh-su"],
     status: "ready",
     kind: "desktop",
@@ -52,6 +56,7 @@ export const TOOLS: Tool[] = [
     slug: "chuyen-pdf-sang-word",
     name: "Chuyển PDF sang Word",
     short: "Đọc hồ sơ scan (kể cả chữ viết tay) thành chữ, sửa và xuất ra Word. Tải app hoặc chuyển ngay trên web.",
+    brief: "Đọc PDF scan, cả chữ viết tay, ra Word.",
     areas: ["chung", "hinh-su", "dan-su", "hanh-chinh"],
     status: "ready",
     kind: "both",
@@ -61,6 +66,7 @@ export const TOOLS: Tool[] = [
     slug: "canh-sat-chinh-ta",
     name: "Cảnh sát chính tả",
     short: "Soát chính tả, chuẩn hóa và kiểm tra thể thức văn bản Word theo Nghị định 30/2020.",
+    brief: "Soát chính tả, thể thức theo Nghị định 30/2020.",
     areas: ["chung", "hinh-su", "dan-su", "hanh-chinh", "thi-hanh-an"],
     status: "ready",
     kind: "desktop",
@@ -70,6 +76,7 @@ export const TOOLS: Tool[] = [
     slug: "an-danh-van-ban",
     name: "Ẩn danh văn bản",
     short: "Ẩn tên người, địa danh, số giấy tờ trong bản án, cáo trạng (Word, PDF) như bản án công bố trên Cổng thông tin của Tòa án.",
+    brief: "Ẩn tên người, địa danh trong bản án, cáo trạng.",
     areas: ["chung", "hinh-su", "dan-su", "hanh-chinh"],
     status: "ready",
     kind: "desktop",
@@ -79,6 +86,7 @@ export const TOOLS: Tool[] = [
     slug: "thoi-han-tam-giam",
     name: "Tính thời hạn, tính tuổi",
     short: "Tính ngày kết thúc, số ngày tạm giam, trừ ngày tạm giữ; tính tuổi bị can; ra sẵn câu ghi vào lệnh.",
+    brief: "Tính hạn tạm giam, ra sẵn câu ghi vào lệnh.",
     areas: ["hinh-su", "thi-hanh-an"],
     status: "ready",
     kind: "web",
@@ -97,6 +105,7 @@ export const TOOLS: Tool[] = [
     slug: "an-phi",
     name: "Tính án phí, lệ phí",
     short: "Án phí hình sự, dân sự, hành chính sơ thẩm, phúc thẩm; có và không có giá ngạch; tạm ứng án phí, lệ phí Tòa án.",
+    brief: "Án phí, tạm ứng án phí, lệ phí Tòa án.",
     areas: ["hinh-su", "dan-su", "hanh-chinh"],
     status: "ready",
     kind: "web",

@@ -20,6 +20,15 @@ export const EN: Record<string, string> = {
   "Đọc giới thiệu": "Read more",
   "Các phần của trang": "Page sections",
   "công cụ nghiệp vụ": "work tools",
+  "Mỗi công cụ rút ngắn một việc cụ thể. App chạy trên máy của bạn, hồ sơ không gửi đi đâu.":
+    "Each tool shortens one specific task. Apps run on your own computer; case files never leave it.",
+  "Chia PDF scan thành từng văn bản, lập mục lục.": "Split scanned PDFs into separate documents with a table of contents.",
+  "Cáo trạng, Kết luận điều tra thành sơ đồ XMind.": "Turn indictments and investigation conclusions into XMind maps.",
+  "Đọc PDF scan, cả chữ viết tay, ra Word.": "Read scanned PDFs, even handwriting, into Word.",
+  "Soát chính tả, thể thức theo Nghị định 30/2020.": "Spelling and layout checks under Decree 30/2020.",
+  "Ẩn tên người, địa danh trong bản án, cáo trạng.": "Hide names and places in judgments and indictments.",
+  "Tính hạn tạm giam, ra sẵn câu ghi vào lệnh.": "Detention deadlines, with ready-made order wording.",
+  "Án phí, tạm ứng án phí, lệ phí Tòa án.": "Court fees, fee advances and charges.",
   "Trợ lý soạn thảo tố tụng hình sự": "Criminal procedure drafting assistant",
   "mẫu": "templates",
   "Xử lý hồ sơ, văn bản, thời hạn: mỗi công cụ rút ngắn một việc cụ thể. App chạy ngay trên máy của bạn, hồ sơ không gửi đi đâu.":

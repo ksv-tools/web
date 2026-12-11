@@ -55,7 +55,7 @@ export function DownloadPanel({ slug, initial }: { slug: string; initial: Releas
   );
 
   return (
-    <div className="panel panel-brand">
+    <div className="panel panel-brand" id="tai-app">
       <h2>Tải app</h2>
       {release && (
         <dl className="kv" style={{ marginBottom: 20 }}>
