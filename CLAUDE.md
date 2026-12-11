@@ -104,7 +104,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    toàn văn ở luatminhkhue.vn; trang tham khảo người dùng đưa ghi nhầm hòa giải thành 50% là "Điều 27", đúng là khoản 7
    Điều 26). Phần tính `lib/an-phi/calc.ts` (biểu lũy tiến, tạm ứng Điều 7, phúc thẩm Điều 23/29/34, lệ phí, đọc số tiền
    bằng chữ giống `vnnum.py` của Cảnh sát chính tả), giao diện `components/AnPhiCalc.tsx` dùng lại lớp `.tg-*` + `.ap-*`.
-   Có dịch tiếng Anh, 2 mục Trợ lý (`an-phi`, `an-phi-tam-ung`). Người dùng chốt: **không làm bản app Windows** cho công cụ này.
+   Có dịch tiếng Anh, 2 mục Trợ lý (`an-phi`, `an-phi-tam-ung`). Người dùng chốt: **không làm bản app Windows** cho công cụ này. Chốt 2026-12-11: tạm ứng án phí KDTM có giá ngạch tối thiểu 3.000.000 đ (mức KDTM không giá ngạch), không hạ về 300.000. Đã đối chiếu toàn văn (caselaw.vn, ketoananpha.vn) Điều 7, 12, 13, 22, 23, 26, 27, 29, 32, 34 + Danh mục: khớp.
 2. **2026-12-11 — Lượt xem công cụ, lượt truy cập web: XONG, Apps Script phiên bản 18** (commit 39e2cb9). Thẻ công cụ hiện
    "N lượt xem", chân trang hiện "Lượt truy cập: N" (`components/Views.tsx`, action `luot-xem`, số lưu ở Thuộc tính tập lệnh
    `VIEW_COUNT`, đếm từ 0 ngày 11/12/2026). Mỗi phiên trình duyệt tính 1 lượt truy cập và 1 lượt xem mỗi công cụ. Đã thử thật trên ksvtools.io.vn.
