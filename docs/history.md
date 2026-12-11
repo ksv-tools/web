@@ -4,6 +4,10 @@ Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất 
 
 ## 2026-12-05
 
+- **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](../lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) và
+   giai đoạn 2 (AI Gemini miễn phí, mẫu `gemini-3.6-flash`, web lọc trước, quá 10 giây đổi mẫu nhẹ, quá 30 giây báo không trả lời được) **đã deploy**, Apps Script **phiên bản 16**.
+   Đã thử thật trên ksvtools.io.vn: trả lời ~6 giây nhưng còn sai chi tiết luật → giai đoạn 3 (cho AI đọc nguyên văn điều luật) chưa làm.
+
 - **2026-12-05 — Đăng nhập bằng tên đăng nhập, tên "admin" cho quản trị: đã deploy (commit 9d4fa2f), Apps Script phiên bản 11.**
    Đã kiểm trên ksvtools.io.vn: máy chủ trả đúng lỗi mới, `/tai-khoan` có mục "Tên đăng nhập". **Chưa làm:** người dùng tự đặt
    tên `admin` cho tài khoản quản trị ở `/tai-khoan` rồi thử đăng nhập bằng `admin` + mật khẩu.

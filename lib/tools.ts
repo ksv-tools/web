@@ -67,6 +67,15 @@ export const TOOLS: Tool[] = [
     icon: "book",
   },
   {
+    slug: "an-danh-van-ban",
+    name: "Ẩn danh văn bản",
+    short: "Ẩn tên người, địa danh, số giấy tờ trong bản án, cáo trạng Word như bản án công bố trên Cổng thông tin của Tòa án.",
+    areas: ["chung", "hinh-su", "dan-su", "hanh-chinh"],
+    status: "ready",
+    kind: "desktop",
+    icon: "file",
+  },
+  {
     slug: "thoi-han-tam-giam",
     name: "Tính thời hạn, tính tuổi",
     short: "Tính ngày kết thúc, số ngày tạm giam, trừ ngày tạm giữ; tính tuổi bị can; ra sẵn câu ghi vào lệnh.",

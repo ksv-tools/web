@@ -38,6 +38,7 @@ const L = {
   pdf: { href: "/cong-cu/chuyen-pdf-sang-word", label: "Chuyển PDF sang Word" },
   pdfWeb: { href: "/cong-cu/chuyen-pdf-sang-word/truc-tuyen", label: "Chuyển trực tuyến" },
   chinhTa: { href: "/cong-cu/canh-sat-chinh-ta", label: "Cảnh sát chính tả" },
+  anDanh: { href: "/cong-cu/an-danh-van-ban", label: "Ẩn danh văn bản" },
   thoiHan: { href: "/cong-cu/thoi-han-tam-giam", label: "Tính thời hạn, tính tuổi" },
   anPhi: { href: "/cong-cu/an-phi", label: "Tính án phí, lệ phí" },
   caseWriter: { href: "/casewriter", label: "CaseWriter" },
@@ -120,7 +121,7 @@ export const ENTRIES: Entry[] = [
     keys: ["dien thoai", "mobile", "iphone", "android", "may tinh bang", "ipad", "macbook", "mac", "chay tren mac"],
     a:
       "Trang web, tra cứu văn bản và công cụ **Tính thời hạn, tính tuổi** dùng tốt trên điện thoại.\n" +
-      "Các **app tải về** (Tách hồ sơ, Sơ đồ tư duy, Chuyển PDF sang Word, Cảnh sát chính tả) chỉ chạy trên **Windows 10/11**, không chạy trên điện thoại hay máy Mac.",
+      "Các **app tải về** (Tách hồ sơ, Sơ đồ tư duy, Chuyển PDF sang Word, Cảnh sát chính tả, Ẩn danh văn bản) chỉ chạy trên **Windows 10/11**, không chạy trên điện thoại hay máy Mac.",
   },
 
   /* ---------------- Tài khoản ---------------- */
@@ -316,6 +317,7 @@ export const ENTRIES: Entry[] = [
       "- **Sơ đồ tư duy hồ sơ hình sự** — Cáo trạng, KLĐT thành sơ đồ XMind.\n" +
       "- **Chuyển PDF sang Word** — đọc bản scan, cả chữ viết tay.\n" +
       "- **Cảnh sát chính tả** — soát chính tả, thể thức theo Nghị định 30.\n" +
+      "- **Ẩn danh văn bản** — ẩn tên người, địa danh, số giấy tờ trong bản án, cáo trạng Word.\n" +
       "- **Tính thời hạn, tính tuổi** — tạm giam, tạm giữ, tuổi bị can (dùng ngay trên web).\n" +
       "- **Tính án phí, lệ phí** — án phí hình sự, dân sự, hành chính, phúc thẩm, tạm ứng, lệ phí Tòa án (dùng ngay trên web).\n" +
       "Sắp có: Tổng hợp hình phạt, Tính thời hiệu, Mẫu văn bản, CaseWriter.",
@@ -426,6 +428,27 @@ export const ENTRIES: Entry[] = [
       "Luôn mở file kết quả bằng Word xem lại.",
     links: [L.chinhTa],
     pages: ["/cong-cu/canh-sat-chinh-ta"],
+  },
+  {
+    id: "an-danh",
+    q: "Ẩn danh văn bản làm được gì?",
+    keys: ["an danh", "che ten", "an ten", "cong bo ban an", "congbobanan", "bao mat ten", "viet tat ten"],
+    a:
+      "App Windows ẩn danh tính trong file Word (.docx) như bản án công bố trên Cổng thông tin của Tòa án: tên người giữ họ, tên đệm, tên thành chữ cái đầu; địa danh dưới tỉnh thành chữ cái đầu; che số CCCD, điện thoại, tài khoản, tên công ty. Giữ tên người tiến hành tố tụng. Chạy trên máy, không gửi văn bản đi đâu.",
+    links: [L.anDanh],
+    pages: ["/cong-cu/an-danh-van-ban"],
+  },
+  {
+    id: "an-danh-cach-dung",
+    q: "Cách dùng Ẩn danh văn bản?",
+    keys: ["cach dung an danh", "an danh toan bo", "luon giu", "giu nguyen ten", "sot ten"],
+    a:
+      "- Mở **Ẩn danh văn bản.exe**, chọn file .docx.\n" +
+      "- Rà danh sách bên trái và phần xem trước: bỏ chọn chỗ nhầm, sửa chữ thay, thêm chỗ app chưa nhận ra.\n" +
+      "- Bấm **Ẩn danh toàn bộ, lưu file mới**; kết quả ở thư mục *output* cạnh app.\n" +
+      "App có thể sót hoặc nhầm: luôn đọc lại file kết quả trước khi gửi đi.",
+    links: [L.anDanh],
+    pages: ["/cong-cu/an-danh-van-ban"],
   },
   {
     id: "thoi-han",
@@ -550,6 +573,7 @@ export const PAGE_TIPS: { prefix: string; ids: string[] }[] = [
   { prefix: "/cong-cu/so-do-ho-so", ids: ["so-do-cach-dung", "khoa-api", "kich-hoat", "smartscreen"] },
   { prefix: "/cong-cu/chuyen-pdf-sang-word", ids: ["pdf-gioi-thieu", "pdf-web", "khoa-api", "pdf-loi"] },
   { prefix: "/cong-cu/canh-sat-chinh-ta", ids: ["chinh-ta-cach-dung", "kich-hoat", "smartscreen", "cap-nhat"] },
+  { prefix: "/cong-cu/an-danh-van-ban", ids: ["an-danh-cach-dung", "kich-hoat", "smartscreen", "cap-nhat"] },
   { prefix: "/cong-cu/thoi-han-tam-giam", ids: ["thoi-han", "tinh-tuoi", "theo-doi-bi-can"] },
   { prefix: "/cong-cu/an-phi", ids: ["an-phi", "an-phi-tam-ung"] },
   { prefix: "/cong-cu", ids: ["co-nhung-cong-cu", "tai-app", "kich-hoat", "can-dang-nhap"] },
