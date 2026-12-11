@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { SignedOutOnly } from "@/components/UserMenu";
 import { FORM_SOURCES, FORMS } from "@/lib/bieu-mau";
-import { AUTHOR, AUTHOR_UNIT, withBase } from "@/lib/config";
+import { withBase } from "@/lib/config";
 import { DOCUMENTS, docHref, FIELDS, fieldName, fmtDate } from "@/lib/documents";
 import { READY_TOOLS } from "@/lib/tools";
 
@@ -48,15 +48,6 @@ export default function Home() {
             Công tác kiểm sát có rất nhiều việc lặp lại, tốn thời gian: sắp xếp hồ sơ, đối chiếu thời hạn, tra văn bản, soạn
             văn bản theo mẫu. KSV Tools số hóa những việc đó và chia sẻ miễn phí cho đồng nghiệp.
           </p>
-          <div className="home-author">
-            <span className="home-author-ava" aria-hidden="true">
-              <Icon name="user" size={22} />
-            </span>
-            <span>
-              <b>{AUTHOR}</b>
-              <span>{AUTHOR_UNIT}</span>
-            </span>
-          </div>
           <div className="hero-actions">
             <Link href="/gioi-thieu" className="btn btn-gold btn-lg">
               Đọc giới thiệu <Icon name="arrow" size={18} />

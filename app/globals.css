@@ -855,36 +855,6 @@ button {
   margin: 0 0 20px;
 }
 
-.home-author {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 18px 10px 10px;
-  border-radius: 14px;
-  background: rgb(255 255 255 / 0.12);
-  border: 1px solid rgb(255 255 255 / 0.25);
-}
-
-.home-author-ava {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #f2c230;
-  color: #5a1010;
-  flex: none;
-}
-
-.home-author b {
-  display: block;
-}
-
-.home-author span span {
-  font-size: 13px;
-  color: #f0e4d8;
-}
-
 .home-about .hero-actions {
   margin-top: 24px;
 }
