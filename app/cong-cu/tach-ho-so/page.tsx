@@ -68,6 +68,7 @@ export default async function TachHoSoPage() {
               <ol>
                 <li>Tải app ở khung bên cạnh, bấm đúp file <strong>TachHoSo.exe</strong>. Không cần cài đặt.</li>
                 <li>Kéo file PDF scan vào cửa sổ app, nhấn <strong>Tách</strong>. Mỗi trang mất khoảng 3 giây.</li>
+                <li>Có ảnh chụp tài liệu (JPG, PNG) thì chọn ngay ở trang đầu: app chuyển sang phần Cắt nền ảnh để nắn và lưu thành PDF.</li>
                 <li>
                   Xem bảng kết quả: <strong>ô vàng</strong> là chỗ app chưa chắc chắn, gõ để sửa hoặc nhấn <em>Đúng rồi</em>.
                 </li>

@@ -69,7 +69,7 @@ export default async function CanhSatChinhTaPage() {
               <ol>
                 <li>Tải app ở khung bên cạnh, giải nén cả thư mục rồi bấm đúp file <strong>Cảnh sát chính tả.exe</strong>.</li>
                 <li>Lần đầu mở app, đăng nhập bằng tài khoản đã được duyệt hoặc dán mã kích hoạt.</li>
-                <li>Chọn file Word .docx, chọn các mục cần chuẩn hóa và xem trước thay đổi.</li>
+                <li>Chọn file Word .docx hoặc .doc (.doc cần máy có Microsoft Word), chọn các mục cần chuẩn hóa và xem trước thay đổi.</li>
                 <li>
                   Bấm <strong>Chuẩn hóa toàn bộ, lưu file mới</strong>, rồi mở <strong>Kiểm tra thể thức</strong> để xem chỗ còn
                   phải sửa tay.

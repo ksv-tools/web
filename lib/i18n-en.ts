@@ -327,8 +327,8 @@ export const EN: Record<string, string> = {
     "Export to XMind, Markdown, JSON",
   "Gộp tất cả sơ đồ vào một file nhiều sheet, hoặc mỗi sơ đồ một file.":
     "All maps in one multi-sheet file, or one file per map.",
-  "Chọn hoặc kéo tài liệu vào cửa sổ app: DOCX, PDF có lớp chữ, TXT, MD. PDF scan cần nhận dạng chữ trước.":
-    "Choose or drag a document into the app: DOCX, PDF with a text layer, TXT, MD. Scanned PDFs need OCR first.",
+  "Chọn hoặc kéo tài liệu vào cửa sổ app: DOCX, DOC, PDF có lớp chữ, TXT, MD. PDF scan cần nhận dạng chữ trước.":
+    "Choose or drag a document into the app: DOCX, DOC, PDF with a text layer, TXT, MD. Scanned PDFs need OCR first.",
   "Chọn Gemini hoặc OpenAI, dán khóa API của bạn, bấm":
     "Choose Gemini or OpenAI, paste your API key, press",
   "Test API & tải model":
@@ -392,6 +392,8 @@ export const EN: Record<string, string> = {
   "Cách dùng": "How to use",
   "Tải app ở khung bên cạnh, bấm đúp file": "Download the app from the panel alongside, double-click",
   ". Không cần cài đặt.": ". No installation needed.",
+  "Có ảnh chụp tài liệu (JPG, PNG) thì chọn ngay ở trang đầu: app chuyển sang phần Cắt nền ảnh để nắn và lưu thành PDF.":
+    "For phone photos of documents (JPG, PNG), pick them on the first screen: the app opens the photo cropping step to straighten them and save a PDF.",
   "Kéo file PDF scan vào cửa sổ app, nhấn": "Drag the scanned PDF into the app window and press",
   "Tách": "Split",
   ". Mỗi trang mất khoảng 3 giây.": ". Each page takes about 3 seconds.",

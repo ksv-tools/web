@@ -73,7 +73,7 @@ export default async function SoDoHoSoPage() {
                   Tải app ở khung bên cạnh, bấm đúp file <strong>XMindHoSo.exe</strong>. Không cần cài đặt.
                 </li>
                 <li>
-                  Chọn hoặc kéo tài liệu vào cửa sổ app: DOCX, PDF có lớp chữ, TXT, MD. PDF scan cần nhận dạng chữ trước.
+                  Chọn hoặc kéo tài liệu vào cửa sổ app: DOCX, DOC, PDF có lớp chữ, TXT, MD. PDF scan cần nhận dạng chữ trước.
                 </li>
                 <li>
                   Chọn Gemini hoặc OpenAI, dán khóa API của bạn, bấm <strong>Test API &amp; tải model</strong> rồi chọn

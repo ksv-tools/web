@@ -373,7 +373,7 @@ export const ENTRIES: Entry[] = [
     q: "Cách dùng Tách hồ sơ?",
     keys: ["cach dung tach", "tach sai", "o vang", "chia trang", "gop trang", "tachhoso", "tach lai"],
     a:
-      "- Mở **TachHoSo.exe**, kéo file PDF scan vào, bấm **Tách** (khoảng 3 giây mỗi trang).\n" +
+      "- Mở **TachHoSo.exe**, kéo file PDF scan vào, bấm **Tách** (khoảng 3 giây mỗi trang). Ảnh chụp (JPG, PNG) thì chọn ở trang đầu, app chuyển sang **Cắt nền ảnh**.\n" +
       "- Bảng kết quả: **ô vàng** là chỗ app chưa chắc, gõ để sửa hoặc bấm *Đúng rồi*.\n" +
       "- Chia sai trang: mở **Chia trang**, bấm cây kéo giữa hai trang để cắt/gộp, rồi tách lại.",
     links: [L.tach],
@@ -384,7 +384,7 @@ export const ENTRIES: Entry[] = [
     q: "Sơ đồ tư duy hồ sơ làm được gì?",
     keys: ["so do tu duy", "xmind", "mind map", "so do ho so", "cao trang", "ket luan dieu tra", "kldt", "dien bien hanh vi"],
     a:
-      "App Windows đọc **Cáo trạng hoặc Kết luận điều tra** (DOCX, PDF có lớp chữ, TXT) và dựng sơ đồ **XMind**: tổng quát, diễn biến hành vi, tổng hợp chứng cứ; thêm 11 mẫu sơ đồ (mâu thuẫn lời khai, đánh giá chứng cứ…). Xem và sửa trước khi xuất.\n" +
+      "App Windows đọc **Cáo trạng hoặc Kết luận điều tra** (DOCX, DOC, PDF có lớp chữ, TXT) và dựng sơ đồ **XMind**: tổng quát, diễn biến hành vi, tổng hợp chứng cứ; thêm 11 mẫu sơ đồ (mâu thuẫn lời khai, đánh giá chứng cứ…). Xem và sửa trước khi xuất.\n" +
       "Cần khóa API Gemini hoặc OpenAI và Internet; mở kết quả cần phần mềm XMind.",
     links: [L.soDo, L.khoaApi],
     pages: ["/cong-cu/so-do-ho-so"],
@@ -434,7 +434,7 @@ export const ENTRIES: Entry[] = [
     q: "Cảnh sát chính tả làm được gì?",
     keys: ["chinh ta", "canh sat chinh ta", "the thuc", "nghi dinh 30", "loi chinh ta", "chuan hoa van ban", "font chu", "tcvn3", "vni", "times new roman", "soat van ban"],
     a:
-      "App Windows soát **chính tả** và **thể thức** văn bản Word (.docx) theo Nghị định 30/2020: khổ A4, lề, phông Times New Roman, đổi phông TCVN3/VNI sang Unicode, sửa quốc hiệu, số ký hiệu, nơi nhận…; liệt kê chỗ còn phải sửa tay. File gốc giữ nguyên, kết quả lưu file mới trong thư mục *output*.",
+      "App Windows soát **chính tả** và **thể thức** văn bản Word (.docx, .doc) theo Nghị định 30/2020: khổ A4, lề, phông Times New Roman, đổi phông TCVN3/VNI sang Unicode, sửa quốc hiệu, số ký hiệu, nơi nhận…; liệt kê chỗ còn phải sửa tay. File gốc giữ nguyên, kết quả lưu file mới trong thư mục *output*.",
     links: [L.chinhTa],
     pages: ["/cong-cu/canh-sat-chinh-ta"],
   },
@@ -443,7 +443,7 @@ export const ENTRIES: Entry[] = [
     q: "Cách dùng Cảnh sát chính tả?",
     keys: ["cach dung chinh ta", "chuan hoa toan bo", "kiem tra the thuc", "tu dien rieng"],
     a:
-      "- Mở **Cảnh sát chính tả.exe**, chọn file .docx.\n" +
+      "- Mở **Cảnh sát chính tả.exe**, chọn file .docx hoặc .doc (.doc cần máy có Microsoft Word).\n" +
       "- Chọn các mục cần chuẩn hóa, xem trước thay đổi.\n" +
       "- Bấm **Chuẩn hóa toàn bộ, lưu file mới**, rồi mở **Kiểm tra thể thức** xem chỗ còn phải sửa tay.\n" +
       "Luôn mở file kết quả bằng Word xem lại.",
