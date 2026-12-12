@@ -29,7 +29,7 @@ const L = {
   khoaApi: { href: "/huong-dan#khoa-api", label: "Cách tạo khóa API" },
   congCu: { href: "/cong-cu", label: "Tất cả công cụ" },
   vanBan: { href: "/van-ban", label: "Tra cứu văn bản" },
-  bieuMau: { href: "/bieu-mau", label: "Kho Biểu Mẫu" },
+  bieuMau: { href: "/bieu-mau", label: "Biểu mẫu" },
   deXuat: { href: "/de-xuat", label: "Đề xuất tài liệu" },
   chinhSach: { href: "/chinh-sach", label: "Chính sách dữ liệu" },
   gioiThieu: { href: "/gioi-thieu", label: "Giới thiệu" },
@@ -85,10 +85,30 @@ export const ENTRIES: Entry[] = [
   {
     id: "lien-he",
     q: "Liên hệ người quản trị thế nào?",
-    keys: ["lien he", "quan tri vien", "nguoi quan tri", "admin", "hotro", "ho tro", "bao loi", "gop y", "phan hoi", "can giup"],
+    keys: ["lien he", "quan tri vien", "nguoi quan tri", "admin", "hotro", "ho tro", "can giup"],
     a:
-      "Người quản trị trang ghi ở trang **Giới thiệu** (mục Người thực hiện). Muốn đề xuất văn bản thì dùng trang **Đề xuất tài liệu**. Báo lỗi công cụ, gỡ máy đã kích hoạt, xóa dữ liệu… thì liên hệ trực tiếp người quản trị.",
+      "Người quản trị trang ghi ở trang **Giới thiệu** (mục Người thực hiện). Muốn đề xuất văn bản thì dùng trang **Đề xuất tài liệu**. Báo lỗi, góp ý công cụ thì bấm **Góp ý** ở trang công cụ đó. Gỡ máy đã kích hoạt, xóa dữ liệu… thì liên hệ trực tiếp người quản trị.",
     links: [L.gioiThieu, L.deXuat],
+  },
+  {
+    id: "gop-y",
+    q: "Góp ý, báo lỗi công cụ thế nào?",
+    keys: ["gop y", "bao loi", "bao loi app", "app bi loi", "loi app", "gop y cong cu", "bi loi", "bi treo", "khong chay", "phan hoi", "loi cong cu", "sua cong cu", "them tinh nang", "y kien", "kien nghi",
+      // Tên công cụ (chỉ để cộng điểm từ đơn): "báo lỗi app Tách hồ sơ" ra mục này thay vì mục giới thiệu công cụ.
+      "loi tach ho so so do tu duy pdf word canh sat chinh ta an danh thoi han an phi casewriter"],
+    a:
+      "- Ở trang **Công cụ** hoặc cuối mỗi trang công cụ, bấm **Góp ý** (dòng *Cần sửa hoặc thêm tính năng cho công cụ này?*).\n" +
+      "- Chọn công cụ (hoặc *Chung* để đề nghị công cụ mới), viết góp ý; họ tên, email/điện thoại không bắt buộc — để lại nếu muốn được trả lời.\n" +
+      "- Bấm **Gửi góp ý**. Không cần đăng nhập. Không ghi thông tin vụ án, tên người, hồ sơ vào góp ý.",
+    links: [L.congCu],
+    pages: ["/cong-cu"],
+  },
+  {
+    id: "luot-xem",
+    q: "Số lượt xem, lượt truy cập là gì?",
+    keys: ["luot xem", "luot truy cap", "dem luot", "so nguoi xem", "bao nhieu nguoi dung", "thong ke"],
+    a: "Thẻ mỗi công cụ hiện **lượt xem**, chân trang hiện **Lượt truy cập**, đếm từ ngày 11/12/2026. Mỗi lần mở trình duyệt tính 1 lượt truy cập và 1 lượt xem cho mỗi công cụ; không ghi ai xem.",
+    links: [L.congCu],
   },
   {
     id: "bao-mat",
@@ -320,22 +340,23 @@ export const ENTRIES: Entry[] = [
       "- **Ẩn danh văn bản** — ẩn tên người, địa danh, số giấy tờ trong bản án, cáo trạng Word.\n" +
       "- **Tính thời hạn, tính tuổi** — tạm giam, tạm giữ, tuổi bị can (dùng ngay trên web).\n" +
       "- **Tính án phí, lệ phí** — án phí hình sự, dân sự, hành chính, phúc thẩm, tạm ứng, lệ phí Tòa án (dùng ngay trên web).\n" +
-      "Sắp có: Tổng hợp hình phạt, Tính thời hiệu, Mẫu văn bản, CaseWriter.",
-    links: [L.congCu],
+      "- **CaseWriter** — app soạn văn bản tố tụng hình sự theo mẫu, xuất Word (có trang riêng trên menu).\n" +
+      "Đang làm thêm: Tổng hợp hình phạt, Tính thời hiệu.",
+    links: [L.congCu, L.caseWriter],
   },
   {
     id: "sap-co",
     q: "Khi nào có công cụ tổng hợp hình phạt, thời hiệu?",
-    keys: ["sap co", "tong hop hinh phat", "thoi hieu", "mau van ban", "khi nao co", "sap ra mat"],
-    a: "Tổng hợp hình phạt, Tính thời hiệu, Mẫu văn bản đang được làm, hiện là **Sắp có** ở trang Công cụ. Có công cụ mới sẽ hiện ngay trên trang. (Tính án phí, lệ phí đã dùng được.)",
+    keys: ["sap co", "tong hop hinh phat", "thoi hieu", "khi nao co", "sap ra mat", "cong cu moi"],
+    a: "Tổng hợp hình phạt, Tính thời hiệu đang được làm, chưa hiện trên trang. Làm xong sẽ có ngay ở trang **Công cụ**. Cần công cụ nào thì bấm **Góp ý** ở trang Công cụ, chọn *Chung (đề nghị công cụ mới…)*.",
     links: [L.congCu],
   },
   {
     id: "de-xuat-cong-cu",
     q: "Đề xuất công cụ mới được không?",
     keys: ["de xuat cong cu", "y tuong", "lam them cong cu", "can cong cu", "mong muon"],
-    a: "Được. Anh/chị liên hệ người quản trị để đề xuất công cụ; văn bản còn thiếu thì gửi qua trang Đề xuất tài liệu.",
-    links: [L.deXuat, L.gioiThieu],
+    a: "Được. Ở trang **Công cụ** bấm **Góp ý**, chọn *Chung (đề nghị công cụ mới…)*, mô tả việc cần làm rồi gửi. Văn bản còn thiếu thì gửi qua trang Đề xuất tài liệu.",
+    links: [L.congCu, L.deXuat],
   },
   {
     id: "tach-gioi-thieu",
@@ -531,6 +552,19 @@ export const ENTRIES: Entry[] = [
     links: [L.caseWriter],
     pages: ["/casewriter"],
   },
+  {
+    id: "casewriter-cach-dung",
+    q: "Cách tải và dùng CaseWriter?",
+    keys: ["cach dung casewriter", "tai casewriter", "cai casewriter", "casewriter exe", "screen ai", "xuat word", "thong tin don vi", "tao vu an"],
+    a:
+      "- Tải app ở trang **CaseWriter**, giải nén cả thư mục rồi bấm đúp **CaseWriter.exe**; giữ thư mục *screen_ai* cạnh file exe.\n" +
+      "- Lần đầu mở, đăng nhập bằng tài khoản KSV Tools **đã được duyệt** (tối đa 2 máy).\n" +
+      "- Điền **Thông tin đơn vị** (tên Viện kiểm sát, địa danh, lãnh đạo, Kiểm sát viên, Kiểm tra viên).\n" +
+      "- Tạo vụ án, nhập thông tin tin báo (gõ tay hoặc **Nhập thông tin từ văn bản**), chọn mẫu, bấm **Xuất Word**. Thiếu ô bắt buộc thì app báo đỏ đúng ô cần điền.\n" +
+      "Hồ sơ lưu trên máy (không để trong OneDrive). Luôn đối chiếu hồ sơ trước khi ký.",
+    links: [L.caseWriter],
+    pages: ["/casewriter"],
+  },
 
   /* ---------------- Văn bản, biểu mẫu ---------------- */
   {
@@ -579,8 +613,8 @@ export const ENTRIES: Entry[] = [
     id: "bieu-mau",
     q: "Tìm biểu mẫu nghiệp vụ ở đâu?",
     keys: ["bieu mau", "mau bieu", "mau to tung", "kho bieu mau", "quyet dinh mau", "mau lenh"],
-    a: "Vào **Kho Biểu Mẫu**: biểu mẫu nghiệp vụ hình sự mới nhất của ngành Kiểm sát, từ tiếp nhận nguồn tin đến giám đốc thẩm, tái thẩm. Tìm theo từ khóa, xem và tải về.",
-    links: [L.bieuMau],
+    a: "Vào **Biểu mẫu**: thanh trên cùng chia theo lĩnh vực, hiện mới có **Hình sự** (biểu mẫu mới nhất của ngành Kiểm sát, từ tiếp nhận nguồn tin đến giám đốc thẩm, tái thẩm); Dân sự, Hành chính, Thi hành án… sẽ bổ sung. Tìm theo từ khóa, lọc theo giai đoạn, loại (Quyết định, Yêu cầu, Biên bản…), xem và tải về. Muốn điền sẵn thông tin vụ án vào mẫu thì dùng **CaseWriter**.",
+    links: [L.bieuMau, L.caseWriter],
     pages: ["/bieu-mau"],
   },
 ];
@@ -594,9 +628,9 @@ export const PAGE_TIPS: { prefix: string; ids: string[] }[] = [
   { prefix: "/cong-cu/an-danh-van-ban", ids: ["an-danh-cach-dung", "kich-hoat", "smartscreen", "cap-nhat"] },
   { prefix: "/cong-cu/thoi-han-tam-giam", ids: ["thoi-han", "tinh-tuoi", "theo-doi-bi-can"] },
   { prefix: "/cong-cu/an-phi", ids: ["an-phi", "an-phi-tam-ung"] },
-  { prefix: "/cong-cu", ids: ["co-nhung-cong-cu", "tai-app", "kich-hoat", "can-dang-nhap"] },
+  { prefix: "/cong-cu", ids: ["co-nhung-cong-cu", "tai-app", "kich-hoat", "gop-y"] },
   { prefix: "/van-ban", ids: ["tim-van-ban", "luu-van-ban", "van-ban-noi-bo", "de-xuat-van-ban"] },
-  { prefix: "/casewriter", ids: ["casewriter", "casewriter-nhap", "kich-hoat", "smartscreen", "cap-nhat"] },
+  { prefix: "/casewriter", ids: ["casewriter", "casewriter-cach-dung", "casewriter-nhap", "kich-hoat", "smartscreen"] },
   { prefix: "/bieu-mau", ids: ["bieu-mau", "casewriter"] },
   { prefix: "/tai-khoan", ids: ["kich-hoat", "may-toi-da", "ten-dang-nhap", "doi-mat-khau"] },
   { prefix: "/dang-nhap", ids: ["dang-ky", "cho-duyet", "quen-mat-khau", "dang-nhap"] },
