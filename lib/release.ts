@@ -14,6 +14,7 @@ export const RELEASE_REPOS: Record<string, { repo: string; asset: string }> = {
   "an-danh-van-ban": { repo: "ksv-tools/an-danh-van-ban-ban-cai", asset: "AnDanhVanBan.zip" },
   "chuyen-pdf-sang-word": { repo: "ksv-tools/chuyen-pdf-sang-word-ban-cai", asset: "ChuyenPDFSangWord.zip" },
   "thoi-han-tam-giam": { repo: "ksv-tools/tinh-thoi-han-ban-cai", asset: "TinhThoiHan.zip" },
+  casewriter: { repo: "ksv-tools/casewriter-ban-cai", asset: "CaseWriter.zip" },
 };
 
 /** Đường tải luôn trỏ tới bản mới nhất, không cần dựng lại web khi phát hành bản mới. */

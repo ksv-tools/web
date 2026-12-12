@@ -511,8 +511,25 @@ export const ENTRIES: Entry[] = [
     id: "casewriter",
     q: "CaseWriter là gì?",
     keys: ["casewriter", "case writer", "soan van ban", "soan thao"],
-    a: "CaseWriter là trợ lý **soạn văn bản nghiệp vụ kiểm sát**, đang xây dựng (**sắp ra mắt**). Khi sẵn sàng, trang CaseWriter sẽ có hướng dẫn và nút dùng ngay.",
+    a:
+      "CaseWriter là app cài trên máy giúp **soạn văn bản tố tụng hình sự** theo mẫu Thông tư 03/2026/TT-VKSTC, Quy chế 06: " +
+      "nhập thông tin vụ án một lần, chọn mẫu, bấm **Xuất Word**. Hiện đã có **giai đoạn Tin báo** (tiếp nhận, giải quyết nguồn tin, " +
+      "bắt, tạm giữ, gia hạn tạm giữ); Điều tra, Truy tố, Xét xử đang làm. Hồ sơ chỉ lưu trên máy; cần tài khoản đã duyệt, tối đa 2 máy.",
     links: [L.caseWriter],
+    pages: ["/casewriter"],
+  },
+  {
+    id: "casewriter-nhap",
+    q: "CaseWriter nhập thông tin từ văn bản thế nào?",
+    keys: ["nhap tu van ban", "nhap thong tin", "doc van ban", "casewriter nhap", "quet", "scan"],
+    a:
+      "- Ở mục Thông tin tin báo hoặc từng người bị giữ, bấm **Nhập thông tin từ văn bản**, chọn loại văn bản rồi chọn file " +
+      "(PDF scan, ảnh, Word; chọn được nhiều file một lần).\n" +
+      "- App đọc chữ ngay trên máy, hiện bảng các ô đọc được; chỗ không chắc (chữ viết tay, mờ) được đánh dấu để bạn xem lại trước khi điền.\n" +
+      "- Đọc được: Thông báo tiếp nhận, QĐ phân công, Đề nghị gia hạn giải quyết nguồn tin, Lệnh bắt khẩn cấp, QĐ tạm giữ, QĐ gia hạn, " +
+      "văn bản đề nghị phê chuẩn. Biên bản vụ việc chưa đọc được.",
+    links: [L.caseWriter],
+    pages: ["/casewriter"],
   },
 
   /* ---------------- Văn bản, biểu mẫu ---------------- */
@@ -579,6 +596,7 @@ export const PAGE_TIPS: { prefix: string; ids: string[] }[] = [
   { prefix: "/cong-cu/an-phi", ids: ["an-phi", "an-phi-tam-ung"] },
   { prefix: "/cong-cu", ids: ["co-nhung-cong-cu", "tai-app", "kich-hoat", "can-dang-nhap"] },
   { prefix: "/van-ban", ids: ["tim-van-ban", "luu-van-ban", "van-ban-noi-bo", "de-xuat-van-ban"] },
+  { prefix: "/casewriter", ids: ["casewriter", "casewriter-nhap", "kich-hoat", "smartscreen", "cap-nhat"] },
   { prefix: "/bieu-mau", ids: ["bieu-mau", "casewriter"] },
   { prefix: "/tai-khoan", ids: ["kich-hoat", "may-toi-da", "ten-dang-nhap", "doi-mat-khau"] },
   { prefix: "/dang-nhap", ids: ["dang-ky", "cho-duyet", "quen-mat-khau", "dang-nhap"] },

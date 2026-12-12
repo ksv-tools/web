@@ -147,7 +147,7 @@ export default function Home() {
         <div className="wrap">
           <div className="home-cw-top">
             <div>
-              <span className="eyebrow-line">Trợ lý soạn thảo tố tụng hình sự · Sắp ra mắt</span>
+              <span className="eyebrow-line">Trợ lý soạn thảo tố tụng hình sự · Đã có giai đoạn Tin báo</span>
               <h2>CaseWriter</h2>
               <p className="home-cw-sub">Soạn văn bản tố tụng hình sự từ hồ sơ vụ án, đúng mẫu chính thức</p>
               <ul className="home-checks">
@@ -157,7 +157,7 @@ export default function Home() {
               </ul>
               <div className="hero-actions">
                 <Link href="/casewriter" className="btn btn-gold btn-lg">
-                  Tìm hiểu CaseWriter <Icon name="arrow" size={18} />
+                  Tải app CaseWriter <Icon name="arrow" size={18} />
                 </Link>
               </div>
             </div>
