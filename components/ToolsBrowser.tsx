@@ -29,7 +29,7 @@ export function ToolsView({ bundle }: { bundle: Release | null }) {
           </div>
           <div className="bundle">
             <div>
-              <h2>Bộ công cụ KS: tải một lần, đủ các app</h2>
+              <h2>KSVTools: tải một lần, đủ các app</h2>
               <p>
                 Một file nén gồm 7 app chạy trên máy: Tách hồ sơ scan, Chuyển PDF sang Word, Sơ đồ tư duy hồ sơ hình sự,
                 CaseWriter, Cảnh sát chính tả, Ẩn danh văn bản, Tính thời hạn, tính tuổi.
@@ -38,7 +38,7 @@ export function ToolsView({ bundle }: { bundle: Release | null }) {
                 <li>Mở mọi công cụ từ một cửa sổ chung, có lối tắt trên Desktop.</li>
                 <li>Kích hoạt tài khoản một lần cho cả bộ.</li>
                 <li>Kiểm tra, cập nhật tất cả công cụ ở một chỗ.</li>
-                <li>Giải nén cả thư mục rồi bấm đúp file “Bộ công cụ KS.exe”.</li>
+                <li>Giải nén cả thư mục rồi bấm đúp file “KSVTools.exe”.</li>
               </ul>
             </div>
             <DownloadPanel slug="bo-cong-cu" initial={bundle} />
