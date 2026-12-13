@@ -1043,8 +1043,8 @@ export const EN: Record<string, string> = {
   "Truy tố · đang làm": "Prosecution · in progress",
   "Xét xử · đang làm": "Trial · in progress",
   "Windows 10 hoặc 11 (64 bit), có trình duyệt Edge hoặc Chrome (Windows có sẵn Edge). Không cần quyền quản trị máy.": "Windows 10 or 11 (64-bit) with Edge or Chrome (Edge comes with Windows). No admin rights needed.",
-  "Bộ công cụ KS: tải một lần, đủ các app":
-    "KSV Toolkit: one download, all the apps",
+  "KSVTools: tải một lần, đủ các app":
+    "KSVTools: one download, all the apps",
   "Một file nén gồm 7 app chạy trên máy: Tách hồ sơ scan, Chuyển PDF sang Word, Sơ đồ tư duy hồ sơ hình sự, CaseWriter, Cảnh sát chính tả, Ẩn danh văn bản, Tính thời hạn, tính tuổi.":
     "One archive with 7 desktop apps: scanned file splitter, PDF to Word, case mind map, CaseWriter, spelling and format checker, document anonymizer, time limit and age calculator.",
   "Mở mọi công cụ từ một cửa sổ chung, có lối tắt trên Desktop.":
@@ -1053,6 +1053,6 @@ export const EN: Record<string, string> = {
     "Activate your account once for the whole kit.",
   "Kiểm tra, cập nhật tất cả công cụ ở một chỗ.":
     "Check and update all tools in one place.",
-  "Giải nén cả thư mục rồi bấm đúp file “Bộ công cụ KS.exe”.":
-    "Extract the whole folder, then double-click “Bộ công cụ KS.exe”.",
+  "Giải nén cả thư mục rồi bấm đúp file “KSVTools.exe”.":
+    "Extract the whole folder, then double-click “KSVTools.exe”.",
 };
