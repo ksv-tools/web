@@ -261,7 +261,7 @@ def main():
                 c["internal"] = False
             if it.get("noiBo"):
                 c["internal"] = True
-        doc_id = make_id(it, c, taken)
+        doc_id = it.get("id") or make_id(it, c, taken)
         taken.add(doc_id)
         plan.append((it, c, doc_id))
 
