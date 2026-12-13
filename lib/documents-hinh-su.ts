@@ -7,6 +7,7 @@ import type { DocTypeId, Effect, FieldId, GroupId, IssuerId, LegalDoc } from "./
 
 /** Văn bản đã có file toàn văn và nguồn của file. */
 const FILES: Record<string, string> = {
+  "tt-15-2026-vkstc": "Trang nghiệp vụ nvks.vksndtc.gov.vn",
   "tb-50-2026-vkstc": "Trang nghiệp vụ nvks.vksndtc.gov.vn",
   "tb-608-2026-vkstc": "Trang nghiệp vụ nvks.vksndtc.gov.vn",
   "qc-259-2023-vkstc": "Trang nghiệp vụ nvks.vksndtc.gov.vn",
@@ -1548,6 +1549,7 @@ const ROWS: Row[] = [
   ["bang-so-sanh-blhs-2015-2026", "huong-dan", "Bảng so sánh Bộ luật Hình sự 2015 và Bộ luật Hình sự 2026", "", "Bảng so sánh Bộ luật Hình sự năm 2015 và Bộ luật Hình sự năm 2026", "2026-12-10", "vksndtc", "khac", undefined, "Tài liệu tham khảo, không phải văn bản quy phạm.", "Viện kiểm sát nhân dân tối cao"],
   ["tb-608-2026-vkstc", "quy-che", "Rút kinh nghiệm công tố, kiểm sát giải quyết vụ án liên quan đến tội “Rửa tiền” (608/TB-VKSTC, 2026)", "608/TB-VKSTC", "Rút kinh nghiệm công tố, kiểm sát giải quyết vụ án liên quan đến tội “Rửa tiền” (608/TB-VKSTC, 2026)", "2026-12-08", "vksndtc", "khac", undefined, "", "Viện kiểm sát nhân dân tối cao"],
   ["tb-50-2026-vkstc", "quy-che", "Rút kinh nghiệm: xử phạt hành chính rồi xử lý hình sự cùng một hành vi trong án tổ chức sử dụng trái phép chất ma túy (50/TB-VKSTC, 2026)", "50/TB-VKSTC", "Rút kinh nghiệm: xử phạt hành chính rồi xử lý hình sự cùng một hành vi trong án tổ chức sử dụng trái phép chất ma túy (50/TB-VKSTC, 2026)", "2026-03-12", "vksndtc", "khac", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["tt-15-2026-vkstc", "thong-tu", "Thông tư hướng dẫn Luật Giám định tư pháp trong ngành Kiểm sát nhân dân (15/2026/TT-VKSTC)", "15/2026/TT-VKSTC", "Hướng dẫn một số điều của Luật Giám định tư pháp trong ngành Kiểm sát nhân dân", "2026-10-26", "vksndtc", "thong-tu", undefined, "", "Viện kiểm sát nhân dân tối cao"],
 ];
 
 /** Lĩnh vực Thi hành án hình sự: thi hành án, tạm giữ, tạm giam, tha tù, đặc xá... */

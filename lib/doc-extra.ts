@@ -5,6 +5,7 @@
 
 /** Người ký, theo id văn bản. */
 export const SIGNERS: Record<string, string[]> = {
+  "tt-15-2026-vkstc": ["Nguyễn Huy Tiến"],
   "tb-50-2026-vkstc": ["Phạm Tấn Ánh"],
   "tb-608-2026-vkstc": ["Đào Thịnh Cường"],
   "qc-259-2023-vkstc": ["Lê Minh Trí"],
