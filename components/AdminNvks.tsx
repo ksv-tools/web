@@ -45,7 +45,7 @@ export function AdminNvks() {
         </a>
       </p>
       <ol className="muted" style={{ paddingLeft: 20, lineHeight: 1.7 }}>
-        <li>Mở trang Văn bản mới của nvks (có thể chọn lọc “7 ngày”), bấm dấu trang vừa tạo.</li>
+        <li>Mở trang nvks (trang nào cũng được), bấm dấu trang vừa tạo.</li>
         <li>Bảng hiện các văn bản web chưa có (mục đã có tự ẩn). Bỏ tick mục không cần, bấm “Tải các mục đã chọn”.</li>
         <li>
           Khi muốn đăng lên web: bấm đúp <code>scripts\Dang-van-ban.bat</code> trên máy chính. Thông báo rút kinh nghiệm,

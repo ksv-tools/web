@@ -279,12 +279,6 @@ export const POINTS: Record<string, string[]> = {
     "Thẩm quyền xét xử sơ thẩm vụ án hình sự của Tòa án cấp tỉnh",
     "Chuyển vụ án giữa các Tòa án trong giai đoạn xét xử",
   ],
-  "ttlt-01-2025-vat-chung": [
-    "Thí điểm xử lý vật chứng, tài sản theo Nghị quyết 164/2024/QH15",
-    "Trả lại tiền cho bị hại; gửi tiền vào ngân hàng chờ xử lý",
-    "Nộp tiền bảo đảm để hủy bỏ thu giữ, kê biên",
-    "Mua bán, chuyển nhượng, giao vật chứng; tạm ngừng giao dịch",
-  ],
   "ttlt-11-2025-lang-phi": [
     "Dấu hiệu vi phạm gây lãng phí trong ngân sách, tài sản công, đất đai",
     "Xác định hậu quả lãng phí qua giám định, định giá và không qua giám định",

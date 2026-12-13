@@ -1,6 +1,7 @@
 /*
  * Dấu trang "KSV – Tải văn bản mới" (chạy trên trang nvks.vksndtc.gov.vn do người dùng tự bấm).
  * Nguồn dễ đọc; /quan-tri dùng đúng đoạn mã này (rút gọn) để tạo nút kéo vào thanh dấu trang.
+ * Đọc cả danh mục (/data/catalog.json) nên bấm ở trang nào cũng thấy đủ văn bản mới, không bị chia 10 mục mỗi trang.
  * Không chứa mật khẩu, mã hay địa chỉ riêng nào. Chỉ đọc các trang mà người dùng đang xem được,
  * tải file về thư mục Tải xuống, và nhớ mục đã tải trong localStorage của chính trình duyệt đó.
  */
@@ -10,6 +11,9 @@
     return;
   }
   var KEY = "ksv_nvks_da_tai";
+  /* Văn bản nvks cập nhật trước ngày này đã được rà xong (đăng hoặc chủ ý bỏ). */
+  var MOC = "2026-12-11";
+  var LINH_VUC = ["Hình sự", "Tạm giữ, tạm giam và thi hành án hình sự"];
   var seen = new Set();
   try { JSON.parse(localStorage.getItem(KEY) || "[]").forEach(function (s) { seen.add(s); }); } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(Array.from(seen))); } catch (e) {} }
@@ -74,7 +78,7 @@
     }
     if (!fresh.length) {
       var n = document.createElement("div");
-      n.textContent = items.length ? "Không có văn bản mới trên trang này (" + items.length + " mục đều đã tải hoặc đã đánh dấu)." : "Không thấy danh sách văn bản trên trang này. Hãy mở mục Văn bản mới.";
+      n.textContent = "Không có văn bản hình sự mới.";
       box.appendChild(n);
     } else {
       var c = document.createElement("div");
@@ -166,15 +170,29 @@
     render("Đã tải " + manifest.length + " văn bản vào thư mục Tải xuống." + (failed.length ? "\nLỗi " + failed.length + " mục:\n- " + failed.join("\n- ") : "") + "\nBước tiếp: bấm đúp Dang-van-ban.bat để đăng lên web.");
   }
 
-  render("Đang đối chiếu với kho ksvtools.io.vn…");
-  fetch("https://ksvtools.io.vn/da-co.json", { cache: "no-store" })
+  function docDanhMuc() {
+    return fetch("/data/catalog.json", { credentials: "same-origin", cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        items = j.docs.filter(function (d) {
+          return (d.cap_nhat || "") >= MOC && (d.linh_vuc || []).some(function (l) { return LINH_VUC.indexOf(l) >= 0; });
+        }).sort(function (a, b) { return (b.ngay || "").localeCompare(a.ngay || ""); }).map(function (d) {
+          return { slug: d.slug, title: d.title, href: "/van-ban/" + d.slug + ".html", no: d.so_hieu || "", yr: (d.ngay || "").slice(0, 4) };
+        });
+        fresh = items.filter(function (it) { return !seen.has(it.slug); });
+      })
+      .catch(function () { /* không đọc được danh mục thì dùng danh sách trên trang đang mở */ });
+  }
+
+  render("Đang đọc danh mục và đối chiếu với kho ksvtools.io.vn…");
+  docDanhMuc().then(function () { return fetch("https://ksvtools.io.vn/da-co.json", { cache: "no-store" }); })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (list) {
       var have = new Set(list);
       var before = fresh.length;
       fresh = fresh.filter(function (it) { return !(it.no && it.yr && have.has(norm(it.no) + "|" + it.yr)); });
       onWeb = before - fresh.length;
-      render(onWeb ? onWeb + " văn bản trên trang này web đã có, không hiện lại." : "");
+      render(onWeb ? onWeb + " văn bản web đã có, không hiện lại." : "");
     })
     .catch(function () {
       render("Không đối chiếu được với kho web (mạng hoặc web chưa cập nhật). Đang hiện tất cả mục chưa tải; script đăng sẽ tự bỏ mục trùng.");
