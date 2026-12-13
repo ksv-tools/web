@@ -341,6 +341,7 @@ export const ENTRIES: Entry[] = [
       "- **Tính thời hạn, tính tuổi** — tạm giam, tạm giữ, tuổi bị can (dùng ngay trên web).\n" +
       "- **Tính án phí, lệ phí** — án phí hình sự, dân sự, hành chính, phúc thẩm, tạm ứng, lệ phí Tòa án (dùng ngay trên web).\n" +
       "- **CaseWriter** — app soạn văn bản tố tụng hình sự theo mẫu, xuất Word (có trang riêng trên menu).\n" +
+      "Muốn tải một lần được đủ các app: cuối trang **Bộ công cụ** có bản **Bộ công cụ KS** (một file nén, mở mọi app từ một cửa sổ).\n" +
       "Đang làm thêm: Tổng hợp hình phạt, Tính thời hiệu.",
     links: [L.congCu, L.caseWriter],
   },

@@ -5235,3 +5235,32 @@ a.tool-card:hover .tool-name {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* ---------- Khung tải cả bộ (trang Bộ công cụ) ---------- */
+
+.bundle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 400px);
+  gap: 28px;
+  align-items: start;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.bundle h2 {
+  font-size: 24px;
+  margin: 0 0 10px;
+}
+
+.bundle ul {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .bundle {
+    grid-template-columns: 1fr;
+  }
+}
