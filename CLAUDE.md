@@ -80,6 +80,10 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Sau khi deploy, kiểm tra trên https://ksvtools.io.vn (CSS có thể bị cache — `location.reload()`).
 - Cửa sổ Google (đăng nhập, cấp quyền) chỉ mở khi chính người dùng bấm; không nhập mật khẩu thay người dùng.
+- **Mỗi phiên một CLAUDE.md (chốt 2026-12-11):** chỉ phiên "Công cụ kiểm sát web" ghi trạng thái tổng hợp vào file này.
+  Phiên làm một công cụ riêng (CaseWriter, kho biểu mẫu, một app cài đặt...) ghi bàn giao vào CLAUDE.md trong thư mục
+  của công cụ đó (app cài đặt ở `E:\Bộ công cụ KS\<thư mục app>`), kể cả phần đã sửa ở web; chưa rõ thư mục thì hỏi
+  người dùng một câu. Luật đầy đủ: mục "Mỗi phiên một CLAUDE.md" trong `E:\Bộ công cụ KS\CLAUDE.md`.
 - Không tải tài liệu mật/hồ sơ vụ án lên bất cứ đâu.
 
 ### Làm việc nhiều máy
@@ -96,23 +100,28 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-0. **2026-12-11 — Công cụ Ẩn danh văn bản (`/cong-cu/an-danh-van-ban`, app v1.0.0): đã đăng.** Bản cài ở kho công khai
+0. **2026-12-14 — Đăng 22 văn bản từ thư mục `D:\MINH\06. LINH TINH\Thông báo rút kinh nghiệm - Giải đáp`: XONG**
+   (commit 23f151a + commit Nội dung chính). 15 công khai (TBRKN VKSTC 2020: 767, 849, 892–895, 897, 902; THAHS 294, 373,
+   CV 2993/V8; CV 989/V1, 2396/V3; HDLN 218/2024; tài liệu giải đáp V7-V14 2020 bản PDF), 7 nội bộ (VC1 04/2020, 05, 06,
+   09/2021; P2, P8 Ninh Bình; sách giải đáp ma túy 2019–2020), đã tải lên Sheet, đã thử mở trên trang thật. Có "Nội dung
+   chính" và cụm liên quan (thêm cụm "Tổng hợp hình phạt"). Phần còn lại của thư mục đã có trên web hoặc là dân sự,
+   hành chính, KDTM, THADS (~70 file, chưa đăng vì lĩnh vực chưa mở).
+   - **Bản scan không có chữ:** đọc bằng Screen AI có sẵn trên máy (`E:\Bộ công cụ KS\thu-ocr\screenai_ocr.py`, dll của
+     Chrome), bỏ dòng dấu "công văn đến", rồi `che_ten.paragraphs` → `mask` → khôi phục địa danh bị viết tắt nhầm
+     (ví dụ "Vĩnh P" ← tên phạm nhân "Phúc") → `to_html`. File `.doc` cũ đọc bằng olefile (piece table), không dùng Word COM.
+   - 09/TB-VC1-HS ghi ngày 02/3/2020 nhưng VKS tỉnh nhận 9/3/2021 → xếp năm 2021, có ghi chú.
+1. **2026-12-11 — Công cụ Ẩn danh văn bản (`/cong-cu/an-danh-van-ban`, app v1.0.0): đã đăng.** Bản cài ở kho công khai
    `ksv-tools/an-danh-van-ban-ban-cai` (`AnDanhVanBan.zip` để tải, `AnDanhVanBan.exe` cho nút cập nhật). App bắt kích hoạt
    (tên app `an-danh-van-ban`, máy chủ không cần đăng ký thêm). Có dịch tiếng Anh, 2 mục Trợ lý (`an-danh`, `an-danh-cach-dung`).
    Ảnh công cụ `public/anh/cong-cu/an-danh-van-ban.jpg` **tạm chép từ mau-van-ban.jpg**, chờ ảnh riêng.
-1. **2026-12-11 — Công cụ Tính án phí, lệ phí (`/cong-cu/an-phi`): đã deploy.** Theo Nghị quyết 326/2016/UBTVQH14 (đối chiếu
+2. **2026-12-11 — Công cụ Tính án phí, lệ phí (`/cong-cu/an-phi`): đã deploy.** Theo Nghị quyết 326/2016/UBTVQH14 (đối chiếu
    toàn văn ở luatminhkhue.vn; trang tham khảo người dùng đưa ghi nhầm hòa giải thành 50% là "Điều 27", đúng là khoản 7
    Điều 26). Phần tính `lib/an-phi/calc.ts` (biểu lũy tiến, tạm ứng Điều 7, phúc thẩm Điều 23/29/34, lệ phí, đọc số tiền
    bằng chữ giống `vnnum.py` của Cảnh sát chính tả), giao diện `components/AnPhiCalc.tsx` dùng lại lớp `.tg-*` + `.ap-*`.
    Có dịch tiếng Anh, 2 mục Trợ lý (`an-phi`, `an-phi-tam-ung`). Người dùng chốt: **không làm bản app Windows** cho công cụ này. Chốt 2026-12-11: tạm ứng án phí KDTM có giá ngạch tối thiểu 3.000.000 đ (mức KDTM không giá ngạch), không hạ về 300.000. Đã đối chiếu toàn văn (caselaw.vn, ketoananpha.vn) Điều 7, 12, 13, 22, 23, 26, 27, 29, 32, 34 + Danh mục: khớp.
-2. **2026-12-11 — Lượt xem công cụ, lượt truy cập web: XONG, Apps Script phiên bản 18** (commit 39e2cb9). Thẻ công cụ hiện
+3. **2026-12-11 — Lượt xem công cụ, lượt truy cập web: XONG, Apps Script phiên bản 18** (commit 39e2cb9). Thẻ công cụ hiện
    "N lượt xem", chân trang hiện "Lượt truy cập: N" (`components/Views.tsx`, action `luot-xem`, số lưu ở Thuộc tính tập lệnh
    `VIEW_COUNT`, đếm từ 0 ngày 11/12/2026). Mỗi phiên trình duyệt tính 1 lượt truy cập và 1 lượt xem mỗi công cụ. Đã thử thật trên ksvtools.io.vn.
-3. **2026-12-09 — Góp ý về công cụ: XONG, Apps Script phiên bản 17** (web commit 20afbef). Nút "Góp ý" ở `/cong-cu` và cuối
-   mỗi trang công cụ (`components/Feedback.tsx`, `app/cong-cu/layout.tsx`); đọc, đánh dấu đã xử lý ở `/quan-tri`
-   (`components/AdminFeedback.tsx`, chỉ cần tài khoản quản trị, không cần mã GitHub). Sheet "Góp ý"; action `gop-y`,
-   `gop-y-list`, `gop-y-set`. Đã thử thật trên ksvtools.io.vn: gửi, thấy ở Quản trị, đánh dấu đã xử lý (góp ý thử nằm ở
-   mục đã xử lý). Có góp ý mới thì không gửi email báo, phải vào Quản trị xem.
 4. **2026-12-07 — Nhập văn bản từ nvks.vksndtc.gov.vn: XONG phần hình sự** (đợt 1–3 công khai: 29 + 122 + 133;
    đợt 4 nội bộ: 285, đã tải đủ lên Sheet, 298/298 văn bản nội bộ có file). Commit d40a5d0, 578f2cc, bc73c6c, ed88bb0.
    - **Cách làm lần sau:** dấu trang ở `/quan-tri` (`public/nvks-dau-trang.js`) hoặc Claude tự tải → `Dang-van-ban.bat`

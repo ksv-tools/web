@@ -727,4 +727,124 @@ export const POINTS: Record<string, string[]> = {
     "Điều luật liên quan: Điểm a khoản 1 Điều 47 Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung các năm 2017, 2024 và 2025); Điểm a khoản 2 Điều 106 Bộ luật Tố tụng hình sự năm 2015 (sửa đổi, bổ sung các năm 2021, 2024 và 2025)",
     "Nguồn: Bản án hình sự phúc thẩm số 282/2021/HS-PT ngày 06/12/2021 của Tòa án nhân dân tỉnh Đồng Nai về vụ án “Cướp tài sản”, “Bắt giữ người trái pháp luật”",
   ],
+  // ---------------- Thư mục Thông báo rút kinh nghiệm - Giải đáp (12/2026) ----------------
+  "tb-849-2020-vkstc": [
+    "Tội “Thiếu trách nhiệm gây hậu quả nghiêm trọng” (Điều 360 BLHS): bị can đã khắc phục toàn bộ thiệt hại",
+    "Căn cứ miễn trách nhiệm hình sự: điểm a khoản 2 hay khoản 3 Điều 29 BLHS",
+    "Trách nhiệm của Viện kiểm sát khi thống nhất đình chỉ, miễn trách nhiệm hình sự",
+  ],
+  "tb-767-2020-vkstc": [
+    "Mua bán ngoại tệ giả (USD giả): xác định tội “Lưu hành tiền giả” theo Điều 180 BLHS 1999 và Nghị quyết 02/2003",
+    "Sử dụng thẻ tiết kiệm giả để rút tiền ngân hàng: có phải “giấy tờ có giá giả” không",
+    "Hành vi xâm phạm hai khách thể: quản lý con dấu, tài liệu và quyền sở hữu – xác định tội danh",
+  ],
+  "tb-892-2020-vkstc": [
+    "Tài liệu xác nhận bị cáo cung cấp thông tin giúp phát hiện tội phạm xuất trình tại phiên tòa phúc thẩm: kiểm tra tính xác thực",
+    "Áp dụng tình tiết giảm nhẹ mới tại phiên tòa phúc thẩm (điểm t khoản 1 Điều 51 BLHS)",
+    "Đánh giá tính chất hành vi, nhân thân (tái phạm) khi giảm từ tử hình xuống tù chung thân",
+    "Kiểm sát viên phát hiện sai lầm, đề xuất kháng nghị giám đốc thẩm",
+  ],
+  "tb-893-2020-vkstc": [
+    "Quyết định hình phạt đối với người chủ mưu, cầm đầu so với đồng phạm khác trong vụ án “Giết người”",
+    "Nhân thân xấu, tái phạm nguy hiểm khi phúc thẩm giảm từ tử hình xuống tù chung thân",
+    "Áp dụng tình tiết giảm nhẹ không đúng (Điều 51 BLHS) ở cấp phúc thẩm",
+  ],
+  "tb-894-2020-vkstc": [
+    "Lập khống phụ lục hợp đồng để chiếm đoạt tiền thanh toán dự án: tội “Lừa đảo chiếm đoạt tài sản”",
+    "Đánh giá chứng cứ không đầy đủ, để lọt tội phạm, người phạm tội khi kiểm sát điều tra",
+    "Xử lý tình huống tranh tụng tại phiên tòa sơ thẩm; mức án nhẹ nhưng không kháng nghị",
+  ],
+  "tb-895-2020-vkstc": [
+    "Đánh bạc qua mạng Internet với tiền đánh bạc từ 50 triệu đồng (điểm b, c khoản 2 Điều 321 BLHS)",
+    "Kết luận giám định bệnh do bị cáo tự đi khám: giá trị làm căn cứ kháng nghị giám đốc thẩm, giảm hình phạt",
+    "Kiểm tra, xác minh tài liệu trước khi kháng nghị giám đốc thẩm",
+  ],
+  "tb-897-2020-vkstc": [
+    "Vận chuyển hàng cấm (thuốc lá ngoại, khối lượng rất lớn) theo điểm b khoản 3 Điều 191 BLHS",
+    "Tình tiết “Phạm tội nhưng chưa gây thiệt hại” khi bị bắt ngay sau khi đưa hàng lên xe",
+    "Áp dụng Điều 54 và cho hưởng án treo ở cấp phúc thẩm; ý kiến của Kiểm sát viên tại phiên tòa",
+  ],
+  "tb-902-2020-vkstc": [
+    "Ủy thác điều tra khi đồng phạm cư trú ở tỉnh khác",
+    "Căn cứ tách vụ án hình sự (Điều 170 BLTTHS) – bán tiền giả cho nhiều đối tượng",
+    "Báo cáo thỉnh thị, nhập lại vụ án để giải quyết toàn diện",
+  ],
+  "tb-373-2020-vkstc": [
+    "Chế độ báo cáo kiến nghị, kháng nghị về Vụ 8 trong kiểm sát thi hành án treo, cải tạo không giam giữ, tha tù trước thời hạn có điều kiện",
+    "Hình thức kiến nghị theo Biểu mẫu 56/TH: số, ký hiệu, tiêu đề, người nhận",
+    "Nội dung kiến nghị: viện dẫn điều luật bị vi phạm, yêu cầu khắc phục, xử lý người vi phạm",
+    "Kiến nghị việc Tòa án không gửi quyết định rút ngắn thời gian thử thách án treo",
+  ],
+  "tb-294-2020-vkstc": [
+    "Thời gian tạm giữ không được trừ vào thời hạn chấp hành án phạt tù",
+    "Nhận định sai “phạm tội trong thời gian thử thách” khi tổng hợp hình phạt (Điều 7 Nghị quyết 01/2013/NQ-HĐTP)",
+    "Trừ thời gian tại ngoại vào thời hạn chấp hành án phạt tù",
+    "Thẩm quyền xử lý khi phạm nhân đang chấp hành bản án có vi phạm; báo cáo thỉnh thị",
+  ],
+  "cv-2993-2020-vkstc": [
+    "Thời gian bắt buộc chữa bệnh có được trừ vào thời hạn chấp hành án phạt tù không (khoản 3 Điều 49 BLHS, khoản 3 Điều 453 BLTTHS)",
+    "Phạm nhân bỏ trốn khỏi cơ sở chữa bệnh; quyết định bắt buộc chữa bệnh bị hủy",
+    "Bản án tổng hợp hình phạt sai: đề nghị đính chính",
+  ],
+  "cv-989-2021-vkstc": [
+    "Tàng trữ lựu đạn mô hình nhưng tưởng là thật",
+    "Giao nộp vũ khí quân dụng theo vận động sau một thời gian tàng trữ",
+    "Tàng trữ nhiều loại vật liệu nổ; bom, mìn sót lại sau chiến tranh: Điều 304 hay Điều 305 BLHS",
+    "Tàng trữ rồi mang súng đi bán; đầu đạn, đầu ngòi nổ có phải là đạn không",
+    "Thẩm quyền điều tra khi khởi tố cùng tội khác; súng và đạn trong cùng một vụ",
+  ],
+  "cv-2396-2020-vkstc": [
+    "Tài liệu tham khảo của ENV về xử lý vi phạm pháp luật về động vật hoang dã",
+    "Căn cứ pháp lý và cách xử lý một số vi phạm thường gặp liên quan động vật hoang dã",
+  ],
+  "hd-218-2024-vkstc-bca": [
+    "Tiếp nhận, thụ lý, thẩm quyền giải quyết tố giác, tin báo về tội phạm (tin trên báo chí, đơn gửi nhiều nơi, quan hệ dân sự)",
+    "Khám nghiệm hiện trường, tử thi trước khi phân công; đóng dấu bút lục, kiểm sát tài liệu giai đoạn tin báo",
+    "Tạm đình chỉ giải quyết nguồn tin; nhập nguồn tin tội phạm công nghệ cao",
+    "Bị hại từ chối giải phẫu tử thi, từ chối giám định thương tích",
+    "Tình tiết định khung tội Giết người, Cố ý gây thương tích “02 lần trở lên”, tội Vi phạm quy định về tham gia giao thông đường bộ",
+    "Trộm cắp xe không thu hồi được (định giá), cá độ bóng đá qua mạng, làm giả tài liệu trên phương tiện điện tử",
+    "Không tống đạt được cáo trạng cho bị can bỏ trốn",
+  ],
+  "tb-5-2021-vc1": [
+    "Mua bán trái phép chất ma túy khối lượng đặc biệt lớn (trên 2 kg Heroine)",
+    "Quyết định hình phạt: tù chung thân hay tử hình đối với người trực tiếp mua bán, nhân thân xấu",
+    "Kháng nghị phúc thẩm tăng hình phạt",
+  ],
+  "tb-9-2021-vc1": [
+    "Cố ý gây thương tích tỷ lệ 50% bằng hung khí nguy hiểm (điểm c khoản 3 Điều 134 BLHS)",
+    "Áp dụng Điều 54 BLHS xử dưới khung và cho hưởng án treo không đúng",
+    "Kiểm sát bản án, đề nghị kháng nghị giám đốc thẩm về phần hình phạt",
+  ],
+  "tb-4-2020-vc1": [
+    "Tổng hợp hình phạt của nhiều bản án (Điều 56 BLHS): tổng hợp nhầm bản án đã được tổng hợp",
+    "Trách nhiệm của Hội đồng xét xử và Kiểm sát viên khi kiểm sát bản án",
+  ],
+  "tb-6-2021-vc1": [
+    "Xác minh nhân thân, lý lịch bị can là người nước ngoài (khai tên giả)",
+    "Hợp tác quốc tế trong tố tụng hình sự: thẩm quyền theo Điều 493 BLTTHS",
+    "Kháng nghị tái thẩm để sửa bản án sơ thẩm",
+  ],
+  "tb-2-2020-p2-ninh-binh": [
+    "Có được thay thế biện pháp tạm giữ bằng tạm giam không",
+    "Thủ tục hủy bỏ tạm giữ khi cho bị can tại ngoại; chuyển từ tạm giữ sang tạm giam",
+    "Trách nhiệm phát hiện vi phạm của Viện kiểm sát cấp huyện",
+  ],
+  "tb-99-2019-p8-ninh-binh": [
+    "Kế hoạch và phụ lục số liệu trực tiếp kiểm sát thi hành án hình sự",
+    "Nội dung kiến nghị vượt quá vi phạm trong kết luận",
+    "Kết luận trực tiếp kiểm sát không đúng mẫu, thiếu căn cứ pháp lý",
+  ],
+  "gd-ma-tuy-2019-2020-vkstc": [
+    "Giải đáp vướng mắc về Bộ luật Hình sự, Bộ luật Tố tụng hình sự, thi hành án hình sự",
+    "Giải đáp vướng mắc trong giải quyết các vụ án về tội phạm ma túy",
+    "Giải đáp một số lĩnh vực khác: dân sự, tố tụng dân sự, hành chính, hôn nhân gia đình, đất đai, tín dụng",
+  ],
+  "tl-giai-dap-thqct-ksxx-2020-vkstc": [
+    "Thời hiệu truy cứu trách nhiệm hình sự; miễn trách nhiệm hình sự theo khoản 3 Điều 29 BLHS",
+    "Tình tiết giảm nhẹ, tăng nặng (Điều 51, 52 BLHS); áp dụng Điều 54, 56, 59 BLHS",
+    "Án treo, cải tạo không giam giữ, tổng hợp hình phạt, trừ thời gian tạm giữ, tạm giam",
+    "Các tội phạm cụ thể: hung khí nguy hiểm, axit, ma túy, tái phạm",
+    "Vướng mắc tố tụng hình sự trong thực hành quyền công tố, kiểm sát xét xử",
+  ],
 };

@@ -2,6 +2,14 @@
 
 Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất ở trên). Chi tiết từng thay đổi: `git log`.
 
+## 2026-12-09
+
+- **2026-12-09 — Góp ý về công cụ: XONG, Apps Script phiên bản 17** (web commit 20afbef). Nút "Góp ý" ở `/cong-cu` và cuối
+   mỗi trang công cụ (`components/Feedback.tsx`, `app/cong-cu/layout.tsx`); đọc, đánh dấu đã xử lý ở `/quan-tri`
+   (`components/AdminFeedback.tsx`, chỉ cần tài khoản quản trị, không cần mã GitHub). Sheet "Góp ý"; action `gop-y`,
+   `gop-y-list`, `gop-y-set`. Đã thử thật trên ksvtools.io.vn: gửi, thấy ở Quản trị, đánh dấu đã xử lý (góp ý thử nằm ở
+   mục đã xử lý). Có góp ý mới thì không gửi email báo, phải vào Quản trị xem.
+
 ## 2026-12-05
 
 - **2026-12-05 — Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](../lib/tro-ly/CLAUDE.md).** Giai đoạn 1 (tra cứu) và
