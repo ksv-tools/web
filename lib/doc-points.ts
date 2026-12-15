@@ -847,4 +847,2267 @@ export const POINTS: Record<string, string[]> = {
     "Các tội phạm cụ thể: hung khí nguy hiểm, axit, ma túy, tái phạm",
     "Vướng mắc tố tụng hình sự trong thực hành quyền công tố, kiểm sát xét xử",
   ],
+  // ---------------- Văn bản nhập từ nvks (bổ sung 12/2026) ----------------
+  "kh-178-2026-vkstc": [
+    "Chỉ tiêu, nhiệm vụ của ngành Kiểm sát thực hiện Nghị quyết 34/2026/QH16; chống bỏ lọt tội phạm, oan sai",
+    "Hướng dẫn, kiểm tra việc trả hồ sơ để điều tra bổ sung",
+    "Nâng chất lượng giải quyết đơn đề nghị giám đốc thẩm, tái thẩm; kiểm soát đơn sắp hết thời hạn kháng nghị",
+    "Bảng phân công từng vụ, cục, VKSND cấp tỉnh và thời hạn thực hiện",
+  ],
+  "cv-5479-2026-vkstc": [
+    "Tình tiết vật phạm pháp có số lượng “lớn”, “rất lớn”, “đặc biệt lớn” (Điều 311 BLHS) khi chưa có tiêu chí cụ thể",
+    "Cách phối hợp, áp dụng trước mắt; nguyên tắc có lợi cho người phạm tội",
+  ],
+  "tb-243-2026-vkstc": [
+    "Tư duy mới về tăng cường trách nhiệm công tố",
+    "Nâng chất lượng công tố từ khi phát hiện dấu hiệu tội phạm và trong toàn bộ quá trình tố tụng",
+    "Hoàn thiện thể chế; trách nhiệm của người đứng đầu",
+    "Chuyển đổi số: hồ sơ số, dữ liệu số, chỉ tiêu quản trị công tố",
+  ],
+  "cv-3620-2026-vkstc": [
+    "Khoản 2 Điều 155 Luật Tư pháp người chưa thành niên: cách thể hiện thông tin của bị hại, người làm chứng chưa thành niên trong văn bản tố tụng",
+    "Nguyên tắc bảo vệ bí mật đời tư khi chưa có hướng dẫn cụ thể",
+  ],
+  "qc-9-2026-vkstc": [
+    "Phân công, trình tự thực hành quyền công tố, kiểm sát xét xử vụ án hình sự",
+    "Hoạt động của Kiểm sát viên tại phiên tòa: kiểm sát thủ tục, xét hỏi, tranh luận, phát biểu quan điểm",
+    "Kiểm sát bản án, quyết định; kháng nghị phúc thẩm",
+    "Giám đốc thẩm, tái thẩm: đề nghị, xem xét, kháng nghị",
+    "Kiến nghị; hệ thống biểu mẫu kèm theo",
+  ],
+  "cv-851-2026-vkstc": [
+    "20 câu hỏi về đánh bạc, tổ chức đánh bạc, gá bạc (Điều 321, 322 BLHS)",
+    "Số đề, cá độ bóng đá qua mạng, đá gà: xác định số tiền đánh bạc, vai trò thư ký ghi đề, chủ sới",
+    "Đánh bạc nhiều lần, từng lần dưới 5 triệu đồng; đã bị xử phạt hành chính",
+    "“Trong cùng một lúc”, cầm cố tài sản, “trang thiết bị” và “phương tiện” phục vụ đánh bạc; đánh bạc gian lận",
+    "Dữ liệu điện tử: thu giữ, trích xuất khi chủ thiết bị vắng mặt; dữ liệu gốc bị xóa",
+  ],
+  "cv-92-2026-tandtc": [
+    "Tách vụ án hình sự có bị can, bị cáo là người chưa thành niên",
+    "Thời hạn chuẩn bị xét xử, thời hạn tạm giam",
+    "Sự tham gia của người làm công tác xã hội",
+    "Áp dụng biện pháp xử lý chuyển hướng; 3 biểu mẫu kèm theo",
+  ],
+  "hd-43-2025-vkstc": [
+    "Nhận thức thống nhất về kiến nghị của Viện kiểm sát trong giải quyết án hình sự",
+    "Biện pháp bảo đảm kiến nghị có hiệu lực, được thực hiện",
+    "Chế độ báo cáo, thống kê: thời điểm lấy số liệu, nội dung, thời hạn, phụ lục",
+  ],
+  "hd-40-2025-vkstc": [
+    "Cách tính tỷ lệ trả hồ sơ để điều tra bổ sung",
+    "Hạn chế việc Tòa án trả hồ sơ yêu cầu khởi tố tội phạm, người phạm tội mới",
+    "Kiểm soát vụ án bị trả hồ sơ trên 02 lần",
+    "Xác định nguyên nhân, trách nhiệm của lãnh đạo, Kiểm sát viên",
+  ],
+  "hd-35-2025-vkstc": [
+    "Hạn chế phát sinh vụ việc, vụ án tạm đình chỉ mới",
+    "Nâng tỷ lệ giải quyết vụ việc, vụ án đang tạm đình chỉ; rà soát, thống nhất số liệu",
+    "Kiểm tra, rút kinh nghiệm; ứng dụng công nghệ thông tin",
+    "Chế độ báo cáo, thống kê",
+  ],
+  "ttlt-8-2025-vksndtc": [
+    "Bãi bỏ TTLT 06/2018 về thủ tục tố tụng đối với người dưới 18 tuổi",
+    "Hiệu lực từ ngày 01/01/2026",
+  ],
+  "hd-19-2025-vkstc": [
+    "Yêu cầu, trách nhiệm quản lý, kiểm tra án đình chỉ do không phạm tội, miễn trách nhiệm hình sự",
+    "Làm rõ nguyên nhân, trách nhiệm của lãnh đạo, Kiểm sát viên",
+    "Báo cáo định kỳ: thời điểm, nội dung của từng cấp kiểm sát",
+  ],
+  "cv-2766-2025-vkstc": [
+    "Xử lý vật chứng chứa dữ liệu điện tử (thẻ ngân hàng, sim, tài khoản mạng)",
+    "Tội làm giả con dấu, tài liệu (Điều 341 BLHS): người giúp sức, người thuê làm giả",
+    "Tiếp nhận nguồn tin về tội phạm khi không còn Cơ quan điều tra cấp huyện",
+    "Cố ý gây thương tích: bị hại không giám định; thế nào là “vị trí trọng yếu”",
+    "Đánh bạc nhiều lần, giải đấu Poker; tình tiết “có tính chất côn đồ”, “gây thiệt hại không lớn”; người từ đủ 14 đến dưới 16 tuổi chuẩn bị cướp tài sản",
+  ],
+  "ct-3-2025-vkstc": [
+    "Phổ biến, quán triệt điểm mới của Luật Tư pháp người chưa thành niên",
+    "Phối hợp liên ngành; áp dụng các quy định có lợi kể từ ngày công bố Luật",
+    "Phân công đào tạo, tập huấn, xây dựng văn bản hướng dẫn",
+  ],
+  "hd-6-2025-vkstc": [
+    "Xây dựng chuyên đề “Báo cáo công tác kiến nghị trong giải quyết án hình sự”",
+    "Phúc tra việc thực hiện kiến nghị; kiểm tra công tác ban hành kiến nghị",
+    "Thời điểm lấy số liệu, thời hạn gửi; mẫu đề cương báo cáo",
+  ],
+  "kn-22-2026-kn": [
+    "Vi phạm trong khởi tố, điều tra tội “Giả mạo trong công tác” (Điều 359 BLHS) do cán bộ thi hành án hình sự thực hiện",
+    "Thẩm quyền của Cơ quan điều tra VKSND tối cao (Điều 163 BLTTHS); chậm chuyển vụ án",
+    "Mẫu kiến nghị khắc phục vi phạm, thời hạn trả lời",
+  ],
+  "ttlt-2-2025-tandtc": [
+    "Thủ tục xem xét bản án tử hình trước khi thi hành",
+    "Chuyển hình phạt tử hình thành tù chung thân; thông báo về quyết định ân giảm",
+    "Các trường hợp được thi hành bản án tử hình; mẫu văn bản",
+  ],
+  "cv-1278-2025-vkstc": [
+    "Quy định còn chồng chéo, chưa có hướng dẫn trong giải quyết án hình sự",
+    "Giám định chậm, ảnh hưởng thời hạn giải quyết vụ án",
+    "Vướng mắc khi kiểm sát án hành chính, dân sự, kinh doanh thương mại, lao động",
+  ],
+  "hd-18-2024-vkstc": [
+    "Đặc điểm tội phạm trật tự xã hội dùng công nghệ cao, có tổ chức, xuyên quốc gia",
+    "Kiểm sát thu giữ, niêm phong, sao chép, phục hồi dữ liệu điện tử",
+    "Truy nguyên dòng tiền, thu giữ tiền mã hóa, xác định địa chỉ IP, tài khoản mạng xã hội",
+    "Yêu cầu tiếp cận nguồn tin sớm, đề ra yêu cầu xác minh, điều tra",
+  ],
+  "ct-3-2024-vkstc": [
+    "Thực hiện Chỉ thị 32-CT/TW về chống khai thác thủy sản bất hợp pháp (IUU)",
+    "Phối hợp phát hiện, xử lý nghiêm vi phạm, tội phạm",
+    "Hợp tác quốc tế, tương trợ tư pháp hình sự; kiến nghị khắc phục sơ hở",
+  ],
+  "cv-2892-2024-vkstc": [
+    "Cách hiểu quy định về tính thời hạn xóa án tích khi người bị kết án phạm tội mới",
+    "Trộm cắp tài sản dưới 2 triệu đồng khi chưa được xóa án tích (điểm b khoản 1 Điều 173 BLHS)",
+  ],
+  "hd-10-2024-vkstc": [
+    "Mục đích, đối tượng sử dụng sơ đồ tư duy trong giải quyết án hình sự",
+    "Các loại sơ đồ điển hình và cách chọn hình thức phù hợp",
+    "Các bước xây dựng sơ đồ; công cụ và bảo mật thông tin",
+  ],
+  "ttlt-1-2024-vksndtc": [
+    "Bãi bỏ Thông tư liên ngành 03/TTLN năm 1992",
+    "Hiệu lực từ ngày 09/5/2024",
+  ],
+  "hd-20-2023-vkstc": [
+    "Quản lý tài sản phải thu hồi, biện pháp bảo đảm, kết quả thu hồi trong từng giai đoạn tố tụng",
+    "Trách nhiệm tổng hợp, báo cáo của từng cấp kiểm sát",
+    "Kỳ báo cáo, thời hạn gửi, đề cương và phụ lục",
+  ],
+  "cv-196-2023-tandtc": [
+    "Giả chữ ký để cấp đổi giấy chứng nhận quyền sử dụng đất rồi dùng giấy đó phạm tội: xử lý về tội gì",
+    "Chủ thể của tội công bố thông tin sai lệch hoặc che giấu thông tin chứng khoán (Điều 209 BLHS)",
+    "Tranh chấp quyền sử dụng đất có yêu cầu hủy giấy chứng nhận; hợp đồng tín dụng, tài sản thế chấp",
+    "Ly hôn có yếu tố nước ngoài; tài sản chung vợ chồng; án hành chính về đất đai",
+  ],
+  "cv-3127-2023-vkstc": [
+    "Cơ quan điều tra yêu cầu “chặn”, “tạm ngưng” tờ khai của người nộp thuế: căn cứ pháp luật",
+    "Nội dung, lý do, mục đích phải nêu trong văn bản yêu cầu",
+  ],
+  "cv-100-2023-tandtc": [
+    "Áp dụng Án lệ số 47/2021/AL về tội giết người",
+    "Thế nào là “vùng trọng yếu” trên cơ thể con người",
+  ],
+  "cv-1276-2023-vkstc": [
+    "Thời hạn điều tra bổ sung khi Tòa án trả hồ sơ (khoản 2 Điều 174 BLTTHS)",
+    "Viện kiểm sát tự điều tra bổ sung hay chuyển Cơ quan điều tra: thời điểm bắt đầu tính thời hạn",
+  ],
+  "cv-1120-2023-vkstc": [
+    "Giết người mà bị hại không chết, từ chối giám định; vai trò giúp sức trong án chiếm đoạt tài sản",
+    "Thi hành án tử hình: thời hạn kháng nghị, đơn xin ân giảm",
+    "Tạm ngừng phiên tòa để xác minh, thu thập chứng cứ",
+    "Dân sự, hôn nhân gia đình: người mất năng lực hành vi, cấp dưỡng, chia tài sản chung",
+  ],
+  "cv-1064-2023-vkstc": [
+    "Thẩm quyền giải quyết khiếu nại, tố cáo Phó Thủ trưởng Cơ quan điều tra (Điều 475, 481 BLTTHS)",
+    "Trường hợp đang khuyết Thủ trưởng Cơ quan điều tra",
+  ],
+  "cv-600-2023-vkstc": [
+    "Trưng cầu giám định pháp y tâm thần trước hay sau khi khởi tố vụ án",
+    "Áp dụng điểm d khoản 3 Điều 147, Điều 205, 206 BLTTHS",
+  ],
+  "cv-512-2023-vkstc": [
+    "Lời khai của người bị tố giác có ý nghĩa quyết định đến việc khởi tố hay không khởi tố",
+    "“Phạm tội 2 lần trở lên” trong tội mua bán trái phép chất ma túy",
+    "Đơn, thư tố cáo không rõ họ tên, địa chỉ, không có chữ ký",
+  ],
+  "cv-5041-2022-vkstc": [
+    "Rủ nhau góp tiền mua ma túy để cùng sử dụng: khi nào là tổ chức sử dụng trái phép chất ma túy (Điều 255 BLHS)",
+    "Vận dụng tinh thần TTLT 17/2007 để làm rõ từng hành vi",
+  ],
+  "cv-206-2022-tandtc": [
+    "Đã bị kết án khi chưa đủ 16 tuổi: có được coi là “phạm tội lần đầu”",
+    "Xử lý vật chứng là bộ phận động vật nguy cấp, quý, hiếm; hủy hoại tài sản thuộc di tích, danh lam thắng cảnh",
+    "Thời hạn tạm giam khi các bị can bị truy tố khác khoản, khác tội; trích xuất bị cáo đang chấp hành án",
+    "Bị cáo chết trong giai đoạn xét xử; bị hại, người bảo vệ quyền lợi vắng mặt; miễn án phí",
+    "Một số vấn đề dân sự, hôn nhân gia đình, hành chính",
+  ],
+  "cv-4640-2022-vkstc": [
+    "Phạm tội chưa đạt (Điều 15 BLHS) trong tội phạm cấu thành vật chất, hình thức",
+    "Vai trò đồng phạm trong tổ chức sử dụng, tàng trữ trái phép chất ma túy",
+    "Phạm tội đối với phụ nữ có thai: tình tiết tăng nặng và tình tiết định khung",
+    "Tình tiết “xúi giục người dưới 18 tuổi phạm tội”",
+  ],
+  "hd-34-2022-vkstc": [
+    "Các dạng vi phạm về áp dụng pháp luật nội dung: tội danh, khung hình phạt",
+    "Các dạng vi phạm tố tụng, trong đó có việc lập biên bản điều tra",
+    "Nguồn phát hiện vi phạm và kỹ năng phát hiện",
+    "Bảo vệ kháng nghị tại phiên tòa phúc thẩm",
+  ],
+  "cv-2866-2022-vkstc": [
+    "Nhiệm vụ, quyền hạn của Phó Thủ trưởng Cơ quan điều tra khi được phân công (khoản 3 Điều 36 BLTTHS)",
+    "Phân công có bao gồm việc thụ lý, giải quyết nguồn tin về tội phạm",
+  ],
+  "cv-2712-2022-vkstc": [
+    "Yêu cầu định giá tài sản ở giai đoạn giải quyết nguồn tin về tội phạm",
+    "Cách hiểu Điều 215, 217 BLTTHS và Nghị định về Hội đồng định giá tài sản trong tố tụng hình sự",
+  ],
+  "cv-1961-2022-vkstc": [
+    "Hỏi cung bị can bị tạm giam mà không ghi âm hoặc ghi hình có âm thanh (khoản 6 Điều 183 BLTTHS)",
+    "Có phải vi phạm nghiêm trọng thủ tục tố tụng khi bị can nhận tội, chứng cứ khác đã đủ",
+  ],
+  "ttlt-1-2022-vksndtc": [
+    "Phối hợp giải quyết vụ việc, vụ án xâm hại tình dục người dưới 18 tuổi",
+    "Tiếp nhận tố giác tại Công an xã, đồn, trạm; xác định tuổi",
+    "Lấy lời khai, hỏi cung người dưới 18 tuổi",
+    "Giao nhận hồ sơ, vật chứng, bản cáo trạng; trang phục của người tiến hành tố tụng",
+  ],
+  "cv-50-2022-vkstc": [
+    "Phân biệt thông tin vi phạm pháp luật với tố giác, tin báo về tội phạm, kiến nghị khởi tố",
+    "Áp dụng Thông tư 28/2020/TT-BCA và BLTTHS khi tiếp nhận, phân loại, giải quyết",
+  ],
+  "cv-5173-2021-vkstc": [
+    "Áp dụng biện pháp ngăn chặn đối với phạm nhân phạm tội mới, được trích xuất để điều tra",
+    "Tạm giam bị can phạm tội ít nghiêm trọng, khung hình phạt đến 2 năm tù",
+  ],
+  "cv-4899-2021-vkstc": [
+    "Thẩm quyền giải quyết đơn tố giác tội phạm",
+    "Đơn vị có trách nhiệm trả lời vướng mắc của Cơ quan điều tra Công an cấp tỉnh",
+  ],
+  "ttlt-1-2021-vksndtc": [
+    "Tạm đình chỉ giải quyết nguồn tin, vụ án vì lý do bất khả kháng do thiên tai, dịch bệnh",
+    "Nguyên tắc áp dụng; nghiêm cấm lạm dụng",
+    "Các trường hợp được coi là bất khả kháng",
+  ],
+  "ct-8-2021-vkstc": [
+    "Thực hiện Luật Trách nhiệm bồi thường của Nhà nước trong tố tụng hình sự",
+    "Phối hợp với Cơ quan điều tra, Tòa án khi giải quyết bồi thường",
+    "Trách nhiệm của Vụ 7 và các đơn vị; bồi dưỡng chuyên sâu",
+  ],
+  "cv-2965-2021-vkstc": [
+    "Giết người mà bị hại không chết, từ chối giám định hoặc cố tình lẩn tránh",
+    "Thế nào là “bỏ trốn”; vai trò giúp sức của đồng phạm trong án chiếm đoạt tài sản",
+    "Đề nghị về sổ tay Kiểm sát viên, bổ sung mẫu văn bản tố tụng",
+  ],
+  "ct-6-2021-vkstc": [
+    "Kiểm sát việc áp dụng, thi hành biện pháp tư pháp bắt buộc chữa bệnh",
+    "Trưng cầu giám định pháp y tâm thần ở giai đoạn truy tố",
+    "Kiểm sát định kỳ, đột xuất tại cơ sở điều trị bắt buộc",
+  ],
+  "cv-2150-2021-vkstc": [
+    "Thẩm quyền khởi tố, điều tra của Hạt trưởng, Phó Hạt trưởng Hạt Kiểm lâm",
+    "Việc họ có phải công chức hay không ảnh hưởng thế nào đến thẩm quyền tố tụng",
+  ],
+  "cv-58-2021-tandtc": [
+    "Xác định thời hạn tù khi cho hưởng án treo nếu bị cáo đã bị tạm giữ, tạm giam (Điều 65 BLHS)",
+    "Trừ thời gian tạm giữ, tạm giam khi người hưởng án treo phải chấp hành hình phạt tù",
+  ],
+  "hd-23-2021-vkstc": [
+    "Nội dung kiểm sát biên bản phiên tòa hình sự; phiếu kiểm sát",
+    "Yêu cầu sửa đổi, bổ sung biên bản phiên tòa",
+    "Kiến nghị, kháng nghị khi biên bản phiên tòa có vi phạm",
+  ],
+  "cv-1539-2021-vkstc": [
+    "Vật chứng là tiền: khi nào bắt buộc phải trưng cầu giám định (khoản 5 Điều 206 BLTTHS)",
+    "Phân biệt bảo quản vật chứng (Điều 90) với giám định",
+  ],
+  "cv-1557-2021-vkstc": [
+    "Phân biệt tổ chức, môi giới xuất cảnh trái phép (Điều 348) với trốn đi nước ngoài (Điều 349)",
+    "Tình tiết “đã bị xử phạt vi phạm hành chính” ở Điều 347 BLHS",
+    "Một người thực hiện nhiều hành vi của Điều 348; đưa người nhập cảnh trái phép vào sâu nội địa",
+    "Yếu tố “vụ lợi”; cách tính số tiền thu lợi bất chính",
+    "Làm giả, sử dụng con dấu, tài liệu giả để tổ chức xuất nhập cảnh",
+  ],
+  "cv-1141-2021-vkstc": [
+    "Áp dụng biện pháp dẫn giải (Điều 127 BLTTHS); ai là người thi hành quyết định",
+    "Bị hại từ chối giám định trong vụ án khởi tố theo yêu cầu (Điều 155 BLTTHS)",
+  ],
+  "cv-621-2021-vkstc": [
+    "Thẩm quyền điều tra lừa đảo chiếm đoạt tài sản qua mạng Internet, mạng điện thoại (khoản 4 Điều 163 BLTTHS)",
+    "Trường hợp chưa xác định được người, địa điểm thực hiện tội phạm",
+  ],
+  "cv-509-2021-vkstc": [
+    "Vướng mắc khi đang áp dụng biện pháp bắt buộc chữa bệnh: đơn vị nào trả lời thỉnh thị",
+    "Cách xử lý khi Viện kiểm sát cấp dưới không nhất trí với hướng dẫn của cấp trên",
+  ],
+  "ttlt-8-2021-bqp": [
+    "Phối hợp của Bộ đội Biên phòng với Công an, Viện kiểm sát trong tạm giữ",
+    "Giao nhận người, tài liệu; khám sức khỏe, xử lý khi người bị tạm giữ ốm đau, thương tích",
+    "Kiểm sát buồng tạm giữ thuộc đồn Biên phòng",
+  ],
+  "hd-2-2021-vkstc": [
+    "Biểu thống kê giám định tư pháp trong tố tụng hình sự: cách ghi từng cột",
+    "Trách nhiệm thống kê, kỳ báo cáo, thời hạn, phương thức gửi và hiệu chỉnh",
+  ],
+  "cv-136-2020-tandtc": [
+    "Đính chính ví dụ ở mục 13 Phần I Công văn 89/TANDTC-PC",
+    "Số tiền đánh bạc làm căn cứ xác định khung hình phạt: đánh với nhau và đánh với chủ bạc",
+  ],
+  "qd-264-2020-vkstc": [
+    "Kiểm sát việc ghi âm, ghi hình có âm thanh của Cơ quan điều tra",
+    "Trình tự khi Kiểm sát viên trực tiếp hỏi cung, lấy lời khai",
+    "Hỏi cung, lấy lời khai tại địa điểm khác ngoài cơ sở giam giữ, trụ sở",
+    "Quản lý thiết bị và dữ liệu ghi âm, ghi hình",
+  ],
+  "cv-2818-2020-vkstc": [
+    "Đối chất, nhận dạng, nhận biết giọng nói khi giải quyết nguồn tin về tội phạm",
+    "Phạm vi hoạt động thu thập thông tin, tài liệu theo điểm a khoản 3 Điều 147 BLTTHS",
+  ],
+  "ttlt-1-2020-vksndtc": [
+    "Quản lý, phân công theo dõi vụ án, vụ việc tạm đình chỉ ở từng giai đoạn",
+    "Rà soát định kỳ; phục hồi, đình chỉ điều tra, vụ án",
+    "Tòa án ra quyết định tạm đình chỉ vụ án",
+    "Vật chứng, tài liệu, đồ vật, tài sản tạm giữ trong án tạm đình chỉ",
+  ],
+  "ct-5-2020-vkstc": [
+    "Đổi mới, nâng cao trách nhiệm công tố trong giải quyết án hình sự",
+    "Kịp thời phát hiện bức cung, nhục hình, oan sai, bỏ lọt tội phạm",
+    "Phân công nhiệm vụ của các vụ, cục, cơ sở đào tạo",
+  ],
+  "cv-185-2020-vkstc": [
+    "“Giao cấu với người dưới 10 tuổi” theo Nghị quyết 06/2019/NQ-HĐTP",
+    "Hiệu lực của Nghị quyết 06/2019 đối với hành vi xảy ra trước, bản án đã có hiệu lực",
+  ],
+  "cv-5998-2019-vkstc": [
+    "Đóng dấu bút lục (khoản 5 Điều 88 BLTTHS); tài liệu chuyển chậm hoặc không chuyển cho Viện kiểm sát",
+    "Thời điểm tính thời hạn tạm giữ khi bắt người phạm tội quả tang",
+    "Đối chất, nhận dạng, nhận biết giọng nói, thực nghiệm điều tra: thẩm quyền tiến hành",
+    "VKSND cấp huyện phê chuẩn khởi tố bị can trong vụ án thuộc thẩm quyền cấp tỉnh",
+  ],
+  "cv-233-2019-tandtc": [
+    "Áp dụng khoản 1 Điều 2 Nghị quyết 41/2017/QH14",
+    "Một hoặc nhiều hành vi thỏa mãn dấu hiệu của nhiều tội: các ví dụ minh họa",
+    "Tài sản bị chiếm đoạt khi bị hại không yêu cầu trả lại, bồi thường",
+  ],
+  "cv-212-2019-tandtc": [
+    "Cho vay lãi nặng (Điều 201 BLHS): cách tính khoản thu lợi bất chính",
+    "Làm giả giấy tờ để lừa đảo chiếm đoạt tài sản: xử một tội hay hai tội",
+    "Tình tiết giảm nhẹ: hợp tác với cơ quan chức năng, nhân thân, có thai sau khi bị khởi tố",
+    "Hình phạt với người từ đủ 16 đến dưới 18 tuổi cướp tài sản; tha tù trước thời hạn",
+    "Bị cáo mở rộng yêu cầu kháng cáo tại phiên tòa; bồi thường trong vụ án có đồng phạm",
+  ],
+  "cv-64-2019-tandtc": [
+    "“Đã bồi thường được một phần nghĩa vụ dân sự” khi xét giảm án (Điều 63 BLHS)",
+    "Chứa mại dâm, môi giới mại dâm: cách hiểu “04 người trở lên”, “02 người trở lên”",
+    "Nhiều lần xâm phạm sở hữu đã cộng giá trị tài sản: có áp dụng “phạm tội 02 lần trở lên”",
+    "Xóa án tích; tính tuổi chịu trách nhiệm hình sự theo ngày hay giờ, phút sinh",
+    "Một số vấn đề dân sự, tố tụng dân sự, hành chính",
+  ],
+  "cv-470-2019-vkstc": [
+    "Hết thời hạn điều tra mà chưa xác định được bị can: tạm đình chỉ hay đình chỉ điều tra",
+    "Thời hiệu truy cứu trách nhiệm hình sự và phục hồi điều tra khi có tội phạm mới",
+  ],
+  "cv-98-2019-vkstc": [
+    "Lấy lời khai, triệu tập người chứng kiến trong vụ án ma túy",
+    "Áp dụng BLTTHS 2003 hay 2015 khi đánh giá vi phạm của cấp sơ thẩm",
+  ],
+  "cv-254-2018-tandtc": [
+    "Rút yêu cầu khởi tố sau phiên tòa sơ thẩm, khi còn thời hạn kháng cáo, kháng nghị",
+    "Rút yêu cầu khởi tố ở giai đoạn phúc thẩm (Điều 155, 359 BLTTHS)",
+    "Cách ghi lý do hủy bản án sơ thẩm và đình chỉ vụ án",
+  ],
+  "ttlt-3-2018-vksndtc": [
+    "Trao đổi thông tin về vi phạm, tội phạm giữa cơ quan thanh tra, Cơ quan điều tra, Viện kiểm sát",
+    "Hồ sơ kiến nghị khởi tố, việc giao nhận và tiếp nhận",
+    "Kiểm sát việc giải quyết kiến nghị khởi tố",
+  ],
+  "cv-105-2018-v14": [
+    "Bắt buộc chỉ định người bào chữa theo điểm a khoản 1 Điều 76 BLTTHS",
+    "Mức cao nhất của khung hình phạt tính theo khoản bị khởi tố hay theo cả điều luật",
+  ],
+  "cv-340-2017-tandtc": [
+    "“Pháo hoa nổ” là pháo nổ hay pháo hoa; yêu cầu trưng cầu giám định",
+    "Xử lý hành vi tàng trữ, vận chuyển, buôn bán trong nội địa",
+  ],
+  "cv-146-2017-tandtc": [
+    "Trách nhiệm nghiên cứu, áp dụng án lệ của Thẩm phán, Hội thẩm",
+    "Cách viện dẫn án lệ trong bản án; nêu lý do khi không áp dụng",
+  ],
+  "cv-91-2017-tandtc": [
+    "Xử lý tàng trữ, vận chuyển, buôn bán pháo nổ trong nội địa theo từng mốc thời gian (trước 01/7/2015, đến 01/01/2017, từ 01/01/2017)",
+    "Việc cần làm sau khi miễn trách nhiệm hình sự hoặc tuyên không phạm tội",
+  ],
+  "cv-90-2017-tandtc": [
+    "Áp dụng biện pháp tư pháp đưa vào trường giáo dưỡng đối với người chưa thành niên phạm tội",
+    "Thời hạn gửi quyết định, lập hồ sơ đưa người vào trường",
+  ],
+  "cv-327-2016-tandtc": [
+    "Áp dụng quy định có lợi của BLHS 2015 theo Nghị quyết 144/2016/QH13",
+    "Cách nhận định và viện dẫn điều luật trong bản án",
+  ],
+  "cv-306-2016-tandtc": [
+    "“Bỏ trốn để chiếm đoạt tài sản” ở Điều 140 BLHS 1999 và Điều 175 BLHS 2015",
+    "Có phải là quy định có lợi cho người phạm tội hay không",
+  ],
+  "cv-1-2016-gd": [
+    "Tổng hợp hình phạt nhiều bản án khi lần phạm tội trước là người chưa thành niên",
+    "Buôn bán, vận chuyển pháo nổ, thuốc lá nhập lậu; tổ chức đánh bạc cho 10 người nhưng dưới 5 triệu đồng",
+    "Hành vi là tội phạm theo BLHS 1999 nhưng không còn là tội phạm theo BLHS 2015",
+    "Người đại diện của bị hại dưới 18 tuổi; kháng nghị quyết định trả hồ sơ điều tra bổ sung",
+    "Một số vấn đề dân sự, tố tụng dân sự",
+  ],
+  "cv-100-2016-tandtc": [
+    "Thế nào là “tài sản do người khác phạm tội mà có”",
+    "Thế nào là “biết rõ” trong tội chứa chấp, tiêu thụ tài sản do phạm tội mà có",
+  ],
+  "cv-27-2014-tandtc": [
+    "Cách ấn định thời gian thử thách của án treo",
+    "Có trừ thời gian tạm giữ, tạm giam vào thời gian thử thách hay không",
+  ],
+  "cv-144-2009-tandtc": [
+    "Xác định công trình quan trọng liên quan đến an ninh quốc gia (Điều 231 BLHS 1999)",
+    "Thu thập ý kiến của cơ quan có thẩm quyền khi công trình chưa có trong danh mục",
+  ],
+  "cv-225-2005-khxx": [
+    "Hiệu lực của TTLT 21/2004 về mua bán, sử dụng trái phép hóa đơn giá trị gia tăng",
+    "Bản án đã có hiệu lực trước ngày Thông tư có hiệu lực; miễn trách nhiệm hình sự",
+  ],
+  "cv-133-2005-khxx": [
+    "Trợ giúp pháp lý cho bị cáo, đương sự là người nước ngoài",
+    "Án phí, miễn giảm án phí trong vụ án hình sự, dân sự có người nước ngoài",
+  ],
+  "cv-140-2003-khxx": [
+    "Miễn chấp hành hình phạt tù theo mục 3 phần III Nghị quyết 02/2003/NQ-HĐTP",
+    "Tòa án có thẩm quyền và thủ tục miễn chấp hành hình phạt",
+  ],
+  "cv-105-2003-khxx": [
+    "Đánh bạc nhiều lần, từng lần dưới hoặc trên mức tối thiểu truy cứu trách nhiệm hình sự (Điều 248 BLHS 1999)",
+    "Áp dụng tình tiết tăng nặng “phạm tội nhiều lần”",
+  ],
+  "cv-97-2003-khxx": [
+    "Tình tiết “gây cố tật nhẹ cho nạn nhân” (điểm b khoản 1 Điều 104 BLHS 1999)",
+    "Tỷ lệ thương tật và các điều kiện để áp dụng",
+  ],
+  "cv-174-2002-khxx": [
+    "Bị cáo, bị hại yêu cầu giám định lại, giám định bổ sung tại phiên tòa",
+    "Giá trị của kết luận giám định; Tòa án không đồng ý với kết luận giám định",
+  ],
+  "cv-172-2002-khxx": [
+    "Giám định xương để xác định tuổi người bị hại",
+    "Trường hợp không bắt buộc trưng cầu giám định mà người tham gia tố tụng đề nghị",
+  ],
+  "cv-173-2002-khxx": [
+    "Áp dụng khoản 4 Điều 112 BLHS 1999 với hành vi giao cấu trẻ em chưa đủ 13 tuổi",
+    "“Có tính chất loạn luân”: tình tiết định khung, tăng nặng hay tội riêng",
+  ],
+  "cv-162-2002-khxx": [
+    "Áp dụng hình phạt tiền là hình phạt chính, hình phạt bổ sung",
+    "Quyết định về lãi do chậm thi hành khoản tiền phạt",
+  ],
+  "cv-148-2002-khxx": [
+    "Tình tiết giảm nhẹ khác ngoài khoản 1 Điều 46 BLHS 1999: gia đình có công, có thành tích",
+    "Điều kiện quyết định hình phạt dưới mức thấp nhất của khung (Điều 47)",
+  ],
+  "cv-128-2002-khxx": [
+    "Thời điểm áp dụng cách tính thời hạn kháng cáo, kháng nghị theo Công văn 166/2001/KHXX",
+  ],
+  "cv-81-2002-tandtc": [
+    "Áp dụng Điều 7 BLHS 1999: so sánh điều luật cũ và mới, hiệu lực thi hành",
+    "Án treo, thời gian thử thách; người nước ngoài phạm tội; tạm đình chỉ chấp hành hình phạt tù",
+    "“Tự thú” và “đầu thú”, thành khẩn khai báo khi bị bắt quả tang",
+    "Lưu hành tiền giả nhiều lần; sử dụng điện trái phép làm chết người",
+    "Kháng nghị quyết định trả hồ sơ; các vấn đề dân sự, hôn nhân gia đình, bồi thường",
+  ],
+  "cv-166-2001-khxx": [
+    "Thời điểm bắt đầu và kết thúc thời hạn kháng cáo, kháng nghị",
+    "Ví dụ minh họa, kể cả trường hợp vắng mặt tại phiên tòa và ngày cuối là ngày nghỉ",
+  ],
+  "cv-127-2001-khxx": [
+    "Phân biệt quyết định khởi tố vụ án với quyết định khởi tố bị can",
+    "Ghi tội danh, điều khoản; hành vi thực tế khác với tội đã khởi tố",
+  ],
+  "cv-41-2001-khxx": [
+    "Căn cứ hoãn, tạm đình chỉ chấp hành hình phạt tù; kết luận giám định y khoa",
+    "Trường hợp là người lao động duy nhất trong gia đình",
+  ],
+  "cv-93-2000-khxx": [
+    "Thẩm quyền xét xử khi BLHS 1999 quy định khung hình phạt nhẹ hơn (Điều 7)",
+    "Viện kiểm sát thay đổi cáo trạng, chuyển vụ án cho Tòa án cấp huyện",
+  ],
+  "cv-34-2000-khxx": [
+    "Hành vi có thêm dấu hiệu cấu thành bắt buộc theo BLHS 1999: khi nào còn bị truy cứu",
+    "Ví dụ về tội đánh bạc (Điều 248)",
+  ],
+  "cv-24-2000-khxx": [
+    "Phó Chánh án ký thay khi Tòa án chưa có Chánh án",
+    "Các quyết định thuộc thẩm quyền của Chánh án trong quá trình giải quyết vụ án",
+  ],
+  "cv-133-1999-khxx": [
+    "Tòa án chưa có Chánh án, Phó Chánh án: thẩm quyền ký quyết định tạm giam, tạm tha",
+    "Xét xử trong thời gian chuyển tiếp nhiệm kỳ Hội đồng nhân dân, Hội thẩm",
+  ],
+  "cv-77-1999-khxx": [
+    "Quyết định hình phạt dưới mức thấp nhất của khung (khoản 3 Điều 38 BLHS 1985)",
+    "Khung có mức thấp nhất là 3 tháng tù: giảm tiếp hay chuyển loại hình phạt",
+  ],
+  "cv-73-1999-khxx": [
+    "Cách hiểu “mỗi năm” khi xét giảm thời hạn chấp hành hình phạt tù",
+    "Truy nã, đình nã bị cáo",
+  ],
+  "cv-53-1999-khxx": [
+    "Tội vi phạm quy định về quản lý, bảo vệ rừng (Điều 181 BLHS 1985)",
+    "Xác định mức thiệt hại, thực vật, động vật rừng quý hiếm nhóm I, nhóm II",
+  ],
+  "cv-24-1999-khxx": [
+    "“Thấy người khác” đang nguy hiểm (Điều 107 BLHS 1985); bản chất của miễn trách nhiệm hình sự",
+    "Tiền chiếm đoạt dùng mua vé số trúng thưởng; phạt tiền kèm án tử hình về ma túy",
+    "Hồ sơ thi hành án phạt tù; hiệu lực bản án khi xét xử vắng mặt",
+    "Một số vấn đề dân sự, hôn nhân gia đình, hành chính",
+  ],
+  "cv-16-1999-khxx": [
+    "Tội phạm về ma túy: “dụng cụ”, “phương tiện” sử dụng, “tổ chức” sử dụng, phạt tiền",
+    "“Phạm tội nhiều lần”, “đối với nhiều người” khi người phạm tội tự khai; nhiều tình tiết giảm nhẹ",
+    "Vay nợ dây dưa không trả: dân sự hay hình sự; đốt nương gây cháy rừng",
+    "Tái phạm nguy hiểm khi phạm hai tội; gây rối kèm hủy hoại tài sản",
+    "Nhiều vấn đề dân sự, tố tụng dân sự, kinh tế, hành chính",
+  ],
+  "cv-5-1999-khxx": [
+    "Giá trị tài sản bị chiếm giữ trái phép để xác định khung hình phạt (Điều 136, 159 BLHS 1985)",
+  ],
+  "cv-42-1998-khxx": [
+    "Người bị hại kháng cáo nhiều lần vắng mặt tại phiên tòa phúc thẩm",
+    "Vắng mặt có lý do chính đáng và không chính đáng: xét xử hay hoãn phiên tòa",
+  ],
+  "cv-98-1997-khxx": [
+    "Xử lý tiền, tài sản bị chiếm đoạt khi chưa tìm được chủ sở hữu",
+    "Trả lại, tạm giữ hay sung công quỹ Nhà nước",
+  ],
+  "cv-7-1997-khxx": [
+    "Viện kiểm sát yêu cầu Tòa án chuyển hồ sơ để kiểm sát xét xử: phạm vi, thủ tục giao nhận",
+    "Việc Viện kiểm sát lập đoàn kiểm tra hoạt động xét xử của Tòa án",
+  ],
+  "cv-33-1996-khxx": [
+    "Thời hạn phạt tù bằng thời gian đã tạm giam: quyết định hình phạt, trả tự do tại phiên tòa",
+    "Ra quyết định thi hành án khi người bị kết án đã chấp hành xong",
+  ],
+  "tb-585-2026-bcdtk": [
+    "Yêu cầu triển khai thống kê hình sự liên ngành theo Thông tư liên tịch mới",
+    "Phạm vi, lộ trình thí điểm; quy trình lập, đối chiếu, ký số liệu",
+    "Phân quyền tài khoản, ký số, an ninh dữ liệu",
+    "Phân công trách nhiệm của từng cơ quan",
+  ],
+  "cv-972-2026-v14": [
+    "Đánh giá dấu hiệu tội cướp tài sản khi mục đích lấy tài sản là che giấu hành vi (Điều 168 BLHS)",
+    "Xem xét tội hủy hoại hoặc cố ý làm hư hỏng tài sản (Điều 178); giá trị thiệt hại",
+    "Tình tiết giảm nhẹ trách nhiệm hình sự",
+  ],
+  "hd-24-2026-hdln": [
+    "Xử lý sản xuất, buôn bán, vận chuyển, tàng trữ N₂O (khí cười)",
+    "Áp dụng Điều 190, 191 BLHS; điều kiện truy cứu trách nhiệm hình sự",
+    "Căn cứ, phương pháp xác định giá trị hàng hóa N₂O",
+  ],
+  "ct-1-2026-vkstc": [
+    "Xây dựng Ngành, công tác cán bộ, kỷ luật công vụ; củng cố VKSND khu vực",
+    "Công tố theo yêu cầu 4S, kiểm sát hoạt động tư pháp theo yêu cầu 4T; bám sát Công an cấp xã",
+    "Triển khai BLHS, BLTTHS năm 2026; xây dựng Luật Tổ chức VKSND (sửa đổi)",
+    "Tố tụng công ích dân sự, hành chính; nâng tỷ lệ kháng nghị phúc thẩm ngang cấp được chấp nhận",
+    "Chuyển đổi số là nhiệm vụ trọng tâm, đột phá",
+  ],
+  "kh-221-2026-vkstc": [
+    "Phổ biến điểm mới của BLHS, BLTTHS 2026 và các luật, nghị quyết liên quan",
+    "Áp dụng quy định có lợi, hiệu lực thi hành; rà soát vụ việc, vụ án đang giải quyết",
+    "Chuẩn bị tổ chức, cán bộ do thay đổi thẩm quyền điều tra",
+    "Sửa đổi quy chế, quy trình, biểu mẫu; tập huấn chuyên sâu",
+  ],
+  "hd-23-2026-vkstc": [
+    "Số hóa, đánh bút lục, đặt tên, định dạng tệp trong hồ sơ kiểm sát điện tử",
+    "Tài liệu thuộc bí mật nhà nước; lưu trữ hồ sơ",
+    "Chuẩn bị và trình chiếu tài liệu, chứng cứ, lời khai tại phiên tòa",
+  ],
+  "kh-54-2026-vkstc": [
+    "Hoàn thiện, đưa nền tảng quản lý án hình sự (QLAHS) vào sử dụng toàn Ngành",
+    "Ký số, số hóa hồ sơ, hồ sơ điện tử; mốc thực hiện theo từng quý năm 2026",
+    "Kết nối, chia sẻ dữ liệu giữa các cơ quan tố tụng; danh mục dữ liệu dùng chung",
+    "An toàn thông tin, đào tạo, phân công thực hiện",
+  ],
+  "bang-so-sanh-blhs-2015-2026": [
+    "Đối chiếu từng điều giữa BLHS 2015 (đã sửa đổi) và BLHS 2026",
+    "Phần chung: loại trừ, miễn trách nhiệm hình sự, hình phạt, xóa án tích, người chưa thành niên, pháp nhân",
+    "Phần các tội phạm: thay đổi về dấu hiệu định tội, định khung, mức hình phạt",
+  ],
+  "tt-15-2026-vkstc": [
+    "Quản lý hoạt động giám định tư pháp trong ngành Kiểm sát",
+    "Phòng Giám định kỹ thuật hình sự: cơ cấu, nhiệm vụ",
+    "Bổ nhiệm, miễn nhiệm, cấp và thu hồi thẻ giám định viên",
+    "Chi phí giám định; chứng chỉ bồi dưỡng nghiệp vụ",
+  ],
+  "ct-5-2026-vkstc": [
+    "Trách nhiệm của người đứng đầu đối với công tác kiến nghị",
+    "Phát hiện, tích lũy, tổng hợp vi phạm; kiến nghị theo vụ việc và kiến nghị chung",
+    "Theo dõi, đôn đốc việc thực hiện kiến nghị",
+    "Kiến nghị khi thí điểm khởi kiện dân sự công ích (Nghị quyết 205/2025/QH15)",
+  ],
+  "ct-3-2017-vkstc": [
+    "Trách nhiệm của Viện kiểm sát cấp dưới khi thỉnh thị, thực hiện ý kiến trả lời",
+    "Trách nhiệm, thời hạn, nội dung trả lời của Viện kiểm sát cấp trên",
+    "Hướng dẫn, giải đáp vướng mắc; khi nào ban hành thông báo rút kinh nghiệm",
+  ],
+  "qd-46-2017-vkstc": [
+    "Việc phải làm, không được làm của Kiểm sát viên tại phiên tòa, phiên họp",
+    "Cách xưng hô với Hội đồng xét xử, người tham gia tố tụng",
+    "Tư thế, lời nói, thái độ khi xét hỏi, tranh luận; xử lý tình huống bất ngờ",
+    "Phụ lục các phiên tòa, phiên họp Viện kiểm sát phải tham gia",
+  ],
+  "so-tay-xnc-iuu-vu-khi-2026-vkstc": [
+    "Án xuất nhập cảnh (Điều 347–350 BLHS): phân biệt tội danh, yếu tố vụ lợi, trách nhiệm chủ khách sạn, lái xe",
+    "Khai thác thủy sản bất hợp pháp (IUU): thiết bị giám sát hành trình, giấy tờ giả, phối hợp, tương trợ tư pháp",
+    "Vũ khí quân dụng, vật liệu nổ (Điều 304, 305 BLHS): linh kiện, súng hỏng, dao có tính sát thương cao, giám định",
+    "Ví dụ vụ án và kiến nghị phòng ngừa tội phạm",
+  ],
+  "hd-8-2026-vkstc": [
+    "Kiểm sát việc quản lý, phòng ngừa đưa ma túy vào cơ sở giam giữ",
+    "Kiểm sát thu giữ, xử lý vật cấm là ma túy; xử lý phạm nhân vi phạm",
+    "Xác định trách nhiệm của cán bộ, chiến sĩ cơ sở giam giữ",
+  ],
+  "qd-382-2026-vkstc": [
+    "Các bước trực tiếp kiểm sát trại tạm giam, phân trại, buồng tạm giữ",
+    "Kỹ năng kiểm sát hồ sơ, buồng giam, chế độ; gặp, hỏi người bị tạm giữ, tạm giam",
+    "Quyết định trả tự do và kiểm sát việc thi hành",
+    "Công bố dự thảo kết luận, kháng nghị, kiến nghị",
+  ],
+  "qd-333-2026-vkstc": [
+    "Phương thức kiểm sát thi hành án phạt tù tại cơ sở giam giữ phạm nhân",
+    "Kiểm sát hồ sơ phạm nhân; tuần tra, kiểm soát, quản lý giam giữ",
+    "Kiểm sát chế độ ăn, ở, gặp thân nhân; phạm nhân chết",
+    "Kiểm sát tạm đình chỉ, giảm thời hạn, tha tù trước thời hạn",
+  ],
+  "qc-14-2026-vkstc": [
+    "Kiểm sát tiếp nhận, quản lý, chế độ của người bị tạm giữ, tạm giam",
+    "Kiểm sát thi hành án phạt tù, tử hình, án treo và các hình phạt, biện pháp khác",
+    "Kiểm sát biện pháp cấm đi khỏi nơi cư trú",
+    "Phương thức kiểm sát, quản lý tình hình; hệ thống biểu mẫu",
+  ],
+  "ttlt-1-2025-tandtc": [
+    "Sửa đổi các TTLT về tạm đình chỉ, giảm thời hạn, rút ngắn thời gian thử thách, miễn chấp hành án",
+    "Thẩm quyền, trình tự theo tổ chức cơ quan mới",
+    "Thay thế một số mẫu văn bản",
+  ],
+  "hd-23-2022-vkstc": [
+    "Kiểm sát việc xét, quyết định hoãn, tạm đình chỉ chấp hành án phạt tù",
+    "Kiểm sát việc thi hành quyết định; quản lý, giám sát người được hoãn, tạm đình chỉ",
+    "Quản lý, xử lý tình hình; báo cáo, biểu thống kê",
+  ],
+  "qd-5-2022-vkstc": [
+    "Quy trình kiểm sát xét giảm thời hạn chấp hành án phạt tù",
+    "Quy trình kiểm sát xét tha tù trước thời hạn có điều kiện",
+    "Kháng nghị, kiến nghị đối với quyết định giảm án, tha tù",
+    "Kiểm sát rút ngắn thời gian thử thách",
+  ],
+  "ttlt-3-2021-tandtc": [
+    "Rút ngắn thời gian thử thách cho người được tha tù trước thời hạn có điều kiện",
+    "Rút ngắn thời gian thử thách cho người hưởng án treo",
+    "Hồ sơ, trình tự đề nghị, phiên họp, quyết định; biểu mẫu",
+  ],
+  "ttlt-4-2021-tandtc": [
+    "Giảm, miễn chấp hành án phạt cải tạo không giam giữ: hồ sơ, phiên họp",
+    "Miễn chấp hành thời hạn cấm cư trú, quản chế còn lại",
+    "Biểu mẫu quyết định",
+  ],
+  "ttlt-2-2021-tandtc": [
+    "Tạm đình chỉ chấp hành án phạt tù: hồ sơ, thẩm quyền, hủy quyết định",
+    "Xét giảm thời hạn chấp hành án phạt tù: thẩm định hồ sơ, phiên họp, quyết định",
+    "Các biểu mẫu kèm theo",
+  ],
+  "hd-27-2020-vkstc": [
+    "Kiểm sát Tòa án giao, gửi bản án, quyết định",
+    "Kiểm sát việc ra, ủy thác, gửi quyết định thi hành án hình sự",
+    "Phối hợp giữa các đơn vị kiểm sát; phát hiện, xử lý vi phạm",
+  ],
+  "cv-276-2018-tandtc": [
+    "Người hưởng án treo trước 01/01/2018 bỏ đi khỏi nơi cư trú, vi phạm nghĩa vụ",
+    "Có buộc chấp hành hình phạt tù của bản án đã cho hưởng án treo hay không",
+  ],
+  "cv-41-2004-khxx": [
+    "Trường hợp Tòa án xử sơ thẩm ủy thác ra quyết định thi hành án phạt tù",
+    "Người bị kết án bỏ trốn: trách nhiệm áp giải, truy nã",
+  ],
+  "cv-99-2003-khxx": [
+    "Hoãn chấp hành hình phạt tù cho phụ nữ có thai, nuôi con dưới 36 tháng tuổi",
+    "Trường hợp phạm tội trong thời gian được hoãn",
+  ],
+  "cv-96-2002-khxx": [
+    "Hoãn chấp hành hình phạt tù đối với phụ nữ đang nuôi con dưới 36 tháng tuổi",
+    "Các trường hợp không nên cho hoãn",
+  ],
+  "cv-90-2000-khxx": [
+    "Tạm đình chỉ chấp hành hình phạt tù vì bệnh nặng",
+    "Áp dụng Điều 62 BLHS 1999 và Điều 232 BLTTHS",
+  ],
+  "cv-35-2000-khxx": [
+    "Thời hạn, căn cứ ra quyết định thi hành án phạt tù",
+    "Cơ quan Công an yêu cầu cung cấp tài liệu về thời gian tạm giam, quyết định tạm tha",
+  ],
+  "cv-29-2000-khxx": [
+    "Thẩm quyền ký quyết định thi hành án khi Tòa án chưa có Chánh án",
+  ],
+  "cv-12-2000-khxx": [
+    "Phó Chánh án ký thay quyết định thi hành án phạt tù",
+    "Người bị kết án bỏ trốn: ai ra lệnh truy nã, nội dung lệnh truy nã",
+  ],
+  "qc-259-2023-vkstc": [
+    "Kiểm sát tạm giữ, tạm giam: tiếp nhận, chế độ, khiếu nại, tố cáo",
+    "Kiểm sát Tòa án gửi bản án, ra quyết định thi hành án; hoãn, tạm đình chỉ, đình chỉ, giảm án, tha tù",
+    "Kiểm sát thi hành án tử hình, án treo, cấm cư trú, trục xuất; pháp nhân thương mại",
+    "Kiểm sát biện pháp tư pháp, đặc xá",
+    "Phương thức kiểm sát, kháng nghị, kiến nghị; quản lý tình hình; biểu mẫu",
+  ],
+  "hd-27-2026-vkstc": [
+    "Rà soát án tử hình chưa thi hành về 5 tội đã bỏ hình phạt tử hình theo BLHS 2026",
+    "Rà soát người đang bị tạm giữ, tạm giam, chấp hành án về hành vi không còn là tội phạm; miễn phần hình phạt còn lại",
+    "Xóa án tích theo quy định mới",
+    "Từ 01/3/2027: rà soát tạm giam về tội ít nghiêm trọng theo BLTTHS 2026",
+  ],
+  "tt-14-2026-vkstc": [
+    "Thời hạn lưu trữ hồ sơ, tài liệu giấy, điện tử trong Viện kiểm sát",
+    "Bảng thời hạn theo nhóm: án hình sự, dân sự, hành chính, thi hành án, tương trợ tư pháp",
+    "Hiệu lực từ ngày 18/9/2026",
+  ],
+  "tb-102-2026-vkstc": [
+    "Xây dựng Đảng gắn với xây dựng Ngành; hoàn thiện quy chế, nguồn nhân lực",
+    "Khắc phục hạn chế 6 tháng đầu năm 2026, trong đó có án đình chỉ do không cấu thành tội phạm",
+    "Giao nhiệm vụ đột phá cho từng đơn vị",
+  ],
+  "qd-337-2025-vkstc": [
+    "Phân công giải quyết đơn đề nghị, kiến nghị kháng nghị giám đốc thẩm, tái thẩm tại VKSND tối cao",
+    "Trách nhiệm của lãnh đạo Viện, Kiểm sát viên VKSND tối cao, vụ nghiệp vụ",
+    "Vụ án, vụ việc đã có thông báo không kháng nghị",
+  ],
+  "qd-358-2025-vkstc": [
+    "Hệ thống chỉ tiêu thống kê đánh giá nghiệp vụ ngành Kiểm sát",
+    "Chế độ báo cáo thống kê nghiệp vụ",
+    "Áp dụng từ kỳ báo cáo tháng 10/2025; thay Quyết định 140/2025",
+  ],
+  "qd-359-2020-vkstc": [
+    "Danh mục 66 mẫu sổ nghiệp vụ",
+    "Sổ về tố giác, điều tra, truy tố, xét xử hình sự, bồi thường",
+    "Sổ về tạm giữ, tạm giam, thi hành án hình sự; người chưa thành niên",
+    "Sổ về dân sự, hành chính, thi hành án dân sự, khiếu tố",
+  ],
+  "tb-600-2026-vkstc": [
+    "Lạm dụng tín nhiệm chiếm đoạt tài sản: chứng cứ chứng minh việc giao nhận tiền khi chỉ có lời khai",
+    "Căn cứ để cấp phúc thẩm hủy án sơ thẩm, điều tra lại",
+  ],
+  "tb-589-2026-vkstc": [
+    "Tổ chức sử dụng trái phép chất ma túy: đánh giá ý thức chủ quan và hành vi hỗ trợ phương tiện, cảnh giới",
+    "Báo cáo, xin ý kiến cấp trên khi liên ngành chưa thống nhất",
+  ],
+  "tb-583-2026-vkstc": [
+    "Kiểm sát việc hoãn chấp hành án phạt tù khi Viện kiểm sát không phải là bên đề nghị",
+    "Yêu cầu Tòa án sao gửi hồ sơ; xác minh điều kiện được hoãn",
+  ],
+  "tb-534-2026-vkstc": [
+    "Quản lý, theo dõi án ma túy tạm đình chỉ, án trả hồ sơ để điều tra bổ sung",
+    "Cách xây dựng thông báo rút kinh nghiệm: hành vi vi phạm, chủ thể, trách nhiệm kiểm sát, nguyên nhân",
+  ],
+  "tb-474-2026-vkstc": [
+    "Dùng dao có tính sát thương cao gây thương tích dưới 11%: Điều 304 hay Điều 134 BLHS",
+    "Căn cứ đình chỉ điều tra: khoản 4 Điều 157, Điều 230 BLTTHS và Điều 29 BLHS",
+  ],
+  "tb-379-2026-vkstc": [
+    "Dùng dao có tính sát thương cao gây thương tích: xử lý đồng thời Điều 304 và Điều 134 BLHS",
+    "Có tiếp tục lấy tình tiết dùng dao làm tình tiết định khung tội cố ý gây thương tích",
+  ],
+  "tb-362-2026-vkstc": [
+    "Phân biệt chứa chấp tài sản do người khác phạm tội mà có với đồng phạm chiếm đoạt tài sản",
+    "Kháng nghị giám đốc thẩm hay kiến nghị khi sai tội danh nhưng tính chất không lớn",
+  ],
+  "tb-270-2026-vkstc": [
+    "Phân biệt “Đánh bạc” và “Tổ chức đánh bạc”; bỏ lọt hành vi phạm tội ở cấp phúc thẩm",
+  ],
+  "tb-239-2026-vkstc": [
+    "Căn cứ đình chỉ do không phạm tội, miễn trách nhiệm hình sự theo Điều 29 BLHS",
+    "Phạm tội khi dùng rượu, bia, chất kích thích (Điều 13 BLHS)",
+    "Cân nhắc tính chất, nhân thân trước khi khởi tố bị can",
+  ],
+  "tb-162-2026-vkstc": [
+    "Tàng trữ, mua bán vũ khí quân dụng: tình tiết “vật phạm pháp có số lượng lớn” (điểm g khoản 2 Điều 304 BLHS)",
+    "Tình tiết định khung “tái phạm nguy hiểm”",
+  ],
+  "tb-128-2026-vkstc": [
+    "Đưa hối lộ, nhận hối lộ: xe ô tô dùng để di chuyển có phải phương tiện phạm tội",
+    "Áp dụng biện pháp tư pháp tịch thu tài sản",
+  ],
+  "tb-129-2026-vkstc": [
+    "Tổ chức đánh bạc, đánh bạc: tịch thu nhà đất sung công quỹ khi tài sản liên quan đến gia đình bị cáo",
+  ],
+  "tb-7-2026-vkstc": [
+    "Chuyển vụ án để điều tra theo thẩm quyền (Điều 169 BLTTHS)",
+    "Việc Viện kiểm sát phải làm khi Cơ quan điều tra không chuyển vụ án theo yêu cầu",
+  ],
+  "tb-90-2026-vkstc": [
+    "Phân biệt “Dâm ô” với “Hiếp dâm người dưới 16 tuổi”",
+    "“Hành vi quan hệ tình dục khác” theo Nghị quyết 06/2019/NQ-HĐTP",
+  ],
+  "tb-66-2026-vkstc": [
+    "Căn cứ đình chỉ theo khoản 1, khoản 2 Điều 157 BLTTHS; tuổi chịu trách nhiệm hình sự",
+    "Hồ sơ gửi Vụ nghiệp vụ thẩm định việc đình chỉ",
+  ],
+  "tb-291-2025-vkstc": [
+    "Nuôi, nhốt, mua bán động vật nguy cấp có nguồn gốc gây nuôi: đánh giá tính chất nguy hiểm (Điều 244 BLHS)",
+    "Áp dụng sai danh mục, nghị định đã thay đổi; sự cần thiết của việc tạm giam",
+    "Phát hiện vi phạm qua kiểm sát bản án sơ thẩm",
+  ],
+  "tb-264-2025-vkstc": [
+    "Giao cấu với người từ đủ 13 đến dưới 16 tuổi: quyết định hình phạt khi hai bên đã kết hôn, có con chung",
+    "Căn cứ quyết định hình phạt, mục đích của hình phạt (Điều 31, 50 BLHS)",
+  ],
+  "tb-261-2025-vkstc": [
+    "Cho hưởng án treo khi bị cáo phạm nhiều tội, không có tình tiết giảm nhẹ mới theo khoản 1 Điều 51 BLHS",
+    "Điều kiện không cho hưởng án treo theo Nghị quyết 02/2018/NQ-HĐTP",
+  ],
+  "tb-259-2025-vkstc": [
+    "Giết người: tình tiết “có tính chất côn đồ” khi bị hại có hành vi trái pháp luật, lặp lại nhiều lần",
+  ],
+  "tb-242-2025-vkstc": [
+    "Quản lý án tạm đình chỉ về tội vận chuyển trái phép vật liệu nổ",
+    "Áp dụng BLHS 1999 hay 2015 với hành vi xảy ra trước ngày 01/7/2016; thời hiệu truy cứu",
+  ],
+  "tb-239-2025-vkstc": [
+    "Tách, chuyển thông tin về tội phạm xâm phạm hoạt động tư pháp cho Cơ quan điều tra VKSND tối cao",
+    "Thực hành quyền công tố, kiểm sát xét xử sơ thẩm vụ án do VKSND tối cao phân công",
+  ],
+  "tb-145-2025-vkstc": [
+    "Mua bán trái phép chất ma túy: viện dẫn đủ các tình tiết định khung ở khoản 2 Điều 251 BLHS trong cáo trạng",
+    "Trách nhiệm của Kiểm sát viên, lãnh đạo Viện",
+  ],
+  "tb-85-2025-vkstc": [
+    "Thời hạn kiểm sát quyết định đình chỉ điều tra",
+    "Thời hạn, nơi gửi báo cáo việc đình chỉ theo quy định của Ngành",
+  ],
+  "tb-20-2025-vkstc": [
+    "Viện dẫn điều luật trong cáo trạng không đúng Điều 243 BLTTHS (án tham ô tài sản)",
+    "Biện pháp tư pháp, quyết định xử lý vụ án ghi trong cáo trạng",
+  ],
+  "tb-6-2025-vkstc": [
+    "Xác định khối lượng ma túy để truy tố: khối lượng thu giữ hay khối lượng quy đổi theo hàm lượng",
+  ],
+  "tb-257-2024-vkstc": [
+    "Sử dụng giấy chứng nhận quyền sử dụng đất giả để vay ngân hàng: ý thức của người cùng đứng vay, có đồng phạm không",
+    "Căn cứ hủy án sơ thẩm để điều tra lại",
+  ],
+  "tb-225-2024-vkstc": [
+    "Tham ô tài sản trong doanh nghiệp, tổ chức ngoài Nhà nước: viện dẫn khoản 6 Điều 353 BLHS",
+    "Yêu cầu của cáo trạng theo Điều 243 BLTTHS và Mẫu số 144/HS",
+  ],
+  "tb-216-2024-vkstc": [
+    "Đình chỉ điều tra không đúng căn cứ; hủy bỏ quyết định đình chỉ",
+    "Kiểm tra, báo cáo đánh giá việc đình chỉ do không phạm tội, miễn trách nhiệm hình sự",
+  ],
+  "tb-202-2024-vkstc": [
+    "Giết người có tính chất côn đồ khi bị hại có lỗi trước: quyết định hình phạt",
+    "Có xử lý thêm tội gây rối trật tự công cộng",
+  ],
+  "tb-201-2024-vkstc": [
+    "Giết người: đánh giá động cơ, tính chất hành vi khi xem xét giảm hình phạt tử hình ở cấp phúc thẩm",
+  ],
+  "tb-7857-2024-vkstc": [
+    "Bị can thực hiện hai hành vi chiếm đoạt khác nhau: xử lý một tội hay hai tội (tham ô, lừa đảo)",
+    "Bỏ lọt tội phạm do chưa bám sát cấu thành tội phạm",
+  ],
+  "tb-129-2024-vkstc": [
+    "Bắt, tạm giữ, tạm giam: căn cứ áp dụng, hủy bỏ biện pháp ngăn chặn",
+    "Hạn chế của Viện kiểm sát khi kiểm sát quyết định tố tụng thiếu căn cứ",
+  ],
+  "tb-126-2024-vkstc": [
+    "Cưỡng đoạt tài sản: xác định số tiền theo giá trị muốn chiếm đoạt hay đã chiếm đoạt được",
+    "Ép viết giấy vay nợ để đòi nợ thay",
+  ],
+  "tb-125-2024-vkstc": [
+    "Án ma túy có hành vi truy xét: chứng minh, truy tố đủ khối lượng ma túy ngoài lần bị bắt quả tang",
+  ],
+  "tb-113-2024-vkstc": [
+    "Bồi thường oan: thiệt hại về tinh thần, vật chất khi người bị thiệt hại đã chết (Điều 25, 27 Luật TNBTCNN)",
+    "Xem xét trách nhiệm hoàn trả",
+    "Báo cáo, số liệu về giải quyết bồi thường",
+  ],
+  "tb-107-2024-vkstc": [
+    "Thẩm quyền thụ lý, truy tố của cấp tỉnh đối với vụ án đơn giản, ít nghiêm trọng",
+    "Cách ghi tội danh ghép của Điều 341 BLHS trong cáo trạng",
+  ],
+  "tb-99-2024-vkstc": [
+    "Tòa án trả hồ sơ yêu cầu khởi tố thêm tội danh, người phạm tội mới trong án ma túy",
+    "Bỏ sót hành vi tàng trữ, tổ chức sử dụng trái phép chất ma túy",
+  ],
+  "tb-79-2024-vkstc": [
+    "Khởi tố người không thực hiện hành vi phạm tội, khởi tố sai tội danh phải đình chỉ",
+    "Thu thập, đánh giá chứng cứ trước khi phê chuẩn khởi tố bị can",
+  ],
+  "tb-251-2023-vkstc": [
+    "Xác định khoảng thời gian tính thiệt hại về tinh thần khi bồi thường oan (Điều 27 Luật TNBTCNN)",
+    "Áp dụng Điều 11 Nghị định 68/2018/NĐ-CP",
+  ],
+  "tb-249-2023-vkstc": [
+    "Xác minh lý lịch bị can, bị cáo trong vụ án có thể áp dụng hình phạt tử hình",
+    "Bị án khai sai lai lịch: trách nhiệm của các cơ quan tố tụng hai cấp",
+  ],
+  "tb-243-2023-vkstc": [
+    "Kiểm sát bản án: sửa chữa, bổ sung bản án, trừ thời gian tạm giam",
+    "Kháng nghị phúc thẩm, báo cáo cấp trên khi phát hiện vi phạm",
+  ],
+  "tb-236-2023-vkstc": [
+    "Tuyên không chính xác tên tội danh (Điều 165 BLHS 1999)",
+    "Người phạm tội do lỗi vô ý, không chiếm đoạt có phải liên đới bồi thường",
+  ],
+  "tb-237-2023-vkstc": [
+    "Tham ô, lừa đảo: hoàn trả tiền bị chiếm đoạt cho ngân hàng, trách nhiệm của người nhận tiền qua tài khoản",
+    "Căn cứ đề nghị hủy án để điều tra lại về dân sự",
+  ],
+  "tb-223-2023-vkstc": [
+    "Phân biệt tàng trữ với mua bán trái phép chất ma túy khi bị can khai mua để bán lại",
+  ],
+  "tb-166-2023-vkstc": [
+    "Mức hình phạt tối đa đối với người từ đủ 14 đến dưới 18 tuổi phạm tội chưa đạt (Điều 101, 102 BLHS)",
+    "Trách nhiệm của Kiểm sát viên, lãnh đạo đơn vị khi bản án bị kháng nghị giám đốc thẩm",
+  ],
+  "tb-135-2023-vkstc": [
+    "Lỗi trong cáo trạng so với Mẫu số 144/HS: thứ tự, Tòa án có thẩm quyền, người bào chữa",
+  ],
+  "tb-119-2023-vkstc": [
+    "Đào tạo, cấp văn bằng khi chưa được phép: vi phạm hành chính hay tội phạm",
+    "Viện kiểm sát yêu cầu khởi tố vụ án; đình chỉ điều tra theo Điều 29 BLHS",
+  ],
+  "tb-111-2023-vkstc": [
+    "Hiếp dâm người dưới 10 tuổi: có coi là phạm tội chưa đạt (Nghị quyết 06/2019)",
+    "Áp dụng Điều 57 BLHS và mức hình phạt",
+  ],
+  "tb-102-2023-vkstc": [
+    "Mức hình phạt tối đa đối với người từ đủ 16 đến dưới 18 tuổi phạm tội giết người chưa đạt (Điều 101, 102 BLHS)",
+    "Trách nhiệm của lãnh đạo, Kiểm sát viên khi không phát hiện vi phạm",
+  ],
+  "tb-93-2023-vkstc": [
+    "Lừa đảo: tiền chiếm đoạt đã dùng trả nợ ngân hàng để lấy giấy chứng nhận quyền sử dụng đất",
+    "Nghĩa vụ hoàn trả của bị cáo và của ngân hàng (Điều 48 BLHS)",
+  ],
+  "tb-94-2023-vkstc": [
+    "Hủy hoại tài sản: xác định bị hại khi tài sản dựng trên đất tranh chấp, lối đi chung",
+    "Vi phạm về phân công Kiểm sát viên; khi nào cần kháng nghị",
+  ],
+  "tb-39-2023-vkstc": [
+    "Xác định khối lượng ma túy vận chuyển khi bị cáo không thành khẩn khai báo",
+    "Quyết định hình phạt theo khoản 4 Điều 250 BLHS",
+  ],
+  "tb-19-2023-vkstc": [
+    "Dùng biên bản, con dấu giả để lừa đảo: xem xét thêm tội làm giả, sử dụng tài liệu giả (Điều 341 BLHS)",
+    "Trách nhiệm của cán bộ giải phóng mặt bằng: dấu hiệu thiếu trách nhiệm",
+  ],
+  "tb-271-2022-vkstc": [
+    "Làm giả tài liệu để che giấu hành vi tham ô đã thực hiện: có xử lý thêm tội theo Điều 341 BLHS",
+  ],
+  "tb-267-2022-vkstc": [
+    "Giả mạo trong công tác và lừa đảo chiếm đoạt tài sản: bỏ lọt hành vi phạm tội",
+  ],
+  "tb-260-2022-vkstc": [
+    "Hiếp dâm trẻ em: tình tiết “phạm tội đối với người lệ thuộc” (điểm h khoản 1 Điều 48 BLHS 1999)",
+    "Mức hình phạt theo khoản 4 Điều 112 BLHS 1999",
+  ],
+  "tb-253-2022-vkstc": [
+    "Bắt cóc nhằm chiếm đoạt tài sản: tình tiết định khung “có tổ chức”",
+    "Đề nghị áp dụng Điều 54 BLHS không phù hợp tính chất hành vi",
+  ],
+  "tb-256-2022-vkstc": [
+    "Chỉ xử lý gây rối trật tự công cộng, bỏ lọt tội giết người",
+  ],
+  "tb-204-2022-vkstc": [
+    "Không khởi tố vụ án tai nạn giao thông: yêu cầu xác minh đầy đủ (Điều 157 BLTTHS)",
+    "Giải quyết khiếu nại: trưng cầu giám định để làm rõ nguyên nhân tử vong",
+  ],
+  "tb-165-2022-vkstc": [
+    "Tình tiết “cố tình thực hiện tội phạm đến cùng”, “có tính chất côn đồ” trong cáo trạng",
+    "Sử dụng tài liệu giả để phạm tội khác: chọn khung hình phạt ở khoản 3 Điều 341 BLHS",
+  ],
+  "tb-126-2022-vkstc": [
+    "Tổ chức đánh bạc bằng số đề: phân hóa vai trò cầm đầu và người giúp việc khi quyết định hình phạt",
+  ],
+  "tb-87-2022-vkstc": [
+    "Đánh bạc từ 02 lần trở lên: tình tiết tăng nặng và điều kiện hưởng án treo (Nghị quyết 02/2018/NQ-HĐTP)",
+  ],
+  "tb-84-2022-vkstc": [
+    "Bị cáo rút kháng cáo nhưng còn kháng nghị: phạm vi xét xử phúc thẩm (Điều 345 BLTTHS)",
+    "Trách nhiệm của Kiểm sát viên tại phiên tòa phúc thẩm",
+  ],
+  "tb-57-2022-vkstc": [
+    "Cách xác định số tiền bị chiếm đoạt trong án xâm phạm sở hữu, lừa đảo",
+  ],
+  "tb-278-2021-vkstc": [
+    "Người bị buộc tội dưới 18 tuổi: bảo đảm quyền bào chữa, người đại diện (Điều 76 BLTTHS)",
+    "Vi phạm khi lập biên bản bắt người phạm tội quả tang",
+    "Giá trị của lời khai nhận tội lấy trái thủ tục",
+  ],
+  "tb-231-2021-vkstc": [
+    "Cáo trạng ghi tội danh không khớp hành vi (Điều 348 BLHS)",
+    "Phần nội dung, kết luận của cáo trạng chưa đúng mẫu",
+  ],
+  "tb-229-2021-vkstc": [
+    "Giết 02 người trở lên, có tính chất côn đồ: áp dụng tình tiết giảm nhẹ khi bị cáo không nhận tội",
+  ],
+  "tb-226-2021-vkstc": [
+    "Xác định tuổi, năng lực chịu trách nhiệm hình sự trước khi khởi tố bị can",
+    "Chuyển hồ sơ, ủy thác điều tra trong án ma túy có người dưới 18 tuổi",
+  ],
+  "tb-227-2021-vkstc": [
+    "Khởi tố vụ án ma túy khi chưa trưng cầu giám định (khoản 5 Điều 206 BLTTHS)",
+    "Viện kiểm sát hủy bỏ quyết định khởi tố trái pháp luật của cơ quan Biên phòng",
+  ],
+  "tb-223-2021-vkstc": [
+    "Áp dụng hình phạt tiền đối với người tổ chức đánh bạc, đánh bạc",
+    "Đề nghị mức hình phạt của Viện kiểm sát",
+  ],
+  "tb-213-2021-vkstc": [
+    "Vụ án tử hình về ma túy có đề nghị giảm hình phạt của Cơ quan điều tra: xem xét tình tiết giảm nhẹ",
+  ],
+  "tb-212-2021-vkstc": [
+    "Giết người có đồng phạm: vai trò khởi xướng, phạm tội tích cực khi quyết định hình phạt",
+  ],
+  "tb-188-2021-vkstc": [
+    "Đánh bạc: đề nghị và cho hưởng án treo không đủ điều kiện",
+    "Kiểm sát bản án, kháng nghị phúc thẩm",
+  ],
+  "tb-131-2021-vkstc": [
+    "Ai có quyền kháng cáo tăng hình phạt về tội che giấu tội phạm",
+    "Tòa án phúc thẩm tăng hình phạt khi không có kháng cáo, kháng nghị hợp lệ",
+  ],
+  "tb-111-2021-vkstc": [
+    "Tiền phạm tội mà có đã chuyển thành tiền cọc, nhà đất: có phải là vật chứng",
+    "Kê biên để bảo đảm bồi thường cho ngân hàng bị chiếm đoạt",
+  ],
+  "tb-86-2021-vkstc": [
+    "Hàng giả là thực phẩm: tình tiết “phạm tội 02 lần trở lên”",
+    "Áp dụng tình tiết giảm nhẹ bồi thường, khắc phục hậu quả",
+  ],
+  "tb-73-2021-vkstc": [
+    "Khai thác cát trái phép khi đã bị xử phạt vi phạm hành chính; mức xử lý",
+  ],
+  "tb-891-2020-vkstc": [
+    "Thỉnh thị không đúng thẩm quyền ký, không gửi đủ hồ sơ, tài liệu",
+    "Các ví dụ báo cáo thỉnh thị của địa phương",
+  ],
+  "tb-881-2020-vkstc": [
+    "Trưng cầu giám định động vật hoang dã, mẫu vật CITES",
+    "Cơ quan giám định có thẩm quyền từ khi Nghị định 06/2019/NĐ-CP có hiệu lực",
+  ],
+  "tb-866-2020-vkstc": [
+    "Giáo viên dâm ô học sinh cùng trường nhưng không trực tiếp dạy: “người có trách nhiệm giáo dục”",
+    "Áp dụng tình tiết giảm nhẹ điểm x khoản 1 Điều 51 BLHS",
+  ],
+  "tb-678-2020-vkstc": [
+    "Mua bán ma túy của người đủ 14 đến dưới 16 tuổi: cộng khối lượng nhiều lần, tình tiết “đối với 02 người trở lên”",
+    "Giám định khối lượng thảo mộc tẩm ma túy",
+  ],
+  "tb-426-2020-vkstc": [
+    "Giết người chưa đạt đe dọa tính mạng nhiều người trong gia đình: mức hình phạt",
+    "Viện kiểm sát rút một phần kháng nghị tại phiên tòa phúc thẩm",
+  ],
+  "tb-207-2020-vkstc": [
+    "Tổ chức đánh bạc, đánh bạc nhiều lần: tình tiết tăng nặng và điều kiện hưởng án treo",
+  ],
+  "tb-982-2019-vkstc": [
+    "Đình chỉ do không phạm tội, miễn trách nhiệm hình sự không đúng; kiểm điểm trách nhiệm",
+    "Phân tích nguyên nhân, chế độ báo cáo",
+  ],
+  "tb-959-2019-vkstc": [
+    "Tố giác hiếp dâm: kéo dài thời hạn giải quyết, khiếu nại quyết định không khởi tố vụ án",
+  ],
+  "tb-977-2019-vkstc": [
+    "Cấp phúc thẩm không xem xét kháng nghị của Viện kiểm sát trong án xâm hại tình dục trẻ em (Điều 330, 345 BLTTHS)",
+  ],
+  "tb-961-2019-vkstc": [
+    "Có dấu hiệu tội phạm nhưng xử lý hành chính, không khởi tố hoặc không chuyển cơ quan có thẩm quyền",
+    "Kiểm sát tiếp nhận, phân loại, giải quyết nguồn tin",
+  ],
+  "tb-929-2019-vkstc": [
+    "Nâng khống giá trị nhà để bán cho ngân hàng: cố ý làm trái hay lạm dụng tín nhiệm chiếm đoạt tài sản",
+    "Áp dụng biện pháp ngăn chặn, thu hồi tài sản trong đại án ngân hàng",
+  ],
+  "tb-892-2019-vkstc": [
+    "Giết người, cố ý gây thương tích có đông người tham gia: bỏ lọt tội gây rối trật tự công cộng",
+    "Căn cứ giảm nhẹ hình phạt ở cấp phúc thẩm",
+  ],
+  "tb-882-2019-vkstc": [
+    "Khởi tố bị can chỉ dựa trên lời khai nhận tội trong án ma túy",
+    "Biên bản hỏi cung bị viết thêm nội dung",
+  ],
+  "tb-885-2019-vkstc": [
+    "Lập khống chứng từ, giả chữ ký để rút tiền của công ty: xác định số tiền chiếm đoạt",
+    "Trả lại một phần tiền trước khi bị phát hiện có làm thay đổi khung hình phạt",
+  ],
+  "tb-881-2019-vkstc": [
+    "Mua bán ma túy khối lượng đặc biệt lớn: thành tích của cha mẹ vợ có là tình tiết giảm nhẹ để giảm án tử hình",
+  ],
+  "tb-884-2019-vkstc": [
+    "Mua bán ma túy khối lượng đặc biệt lớn: thành tích của cha mẹ vợ có là tình tiết giảm nhẹ để giảm án tử hình",
+  ],
+  "tb-786-2019-vkstc": [
+    "Vụ án đình chỉ từ lâu do không chứng minh được tội phạm: cơ quan nào phải bồi thường",
+    "Thụ lý đơn yêu cầu bồi thường; trách nhiệm của lãnh đạo Viện",
+  ],
+  "tb-777-2019-vkstc": [
+    "Tách hành vi làm giả tài liệu ra khỏi vụ án lừa đảo chiếm đoạt tài sản",
+    "Bỏ lọt tội phạm, người phạm tội",
+  ],
+  "tb-713-2019-vkstc": [
+    "Bồi thường oan vụ việc xảy ra đã lâu, hồ sơ thất lạc: khôi phục tài liệu, xác định thiệt hại",
+  ],
+  "tb-576-2018-vkstc": [
+    "Giết người: làm rõ hành vi của từng người tham gia, tách vụ án để xử lý sau",
+    "Kháng cáo về bỏ lọt tội phạm, mức bồi thường",
+  ],
+  "tb-577-2018-vkstc": [
+    "Tổng hợp hình phạt của nhiều bản án đối với bị cáo chưa thành niên sai, cấp phúc thẩm không phát hiện",
+  ],
+  "tb-563-2018-vkstc": [
+    "Nhận thế chấp xe rồi không giao tiền, đòi tiền chuộc xe: lừa đảo hay tội danh khác",
+    "Đánh giá ý thức chiếm đoạt, thủ đoạn gian dối",
+  ],
+  "tb-554-2018-vkstc": [
+    "Giết người: làm rõ bị hại có đánh trước hay không để đánh giá “tính chất côn đồ”",
+    "Bỏ sót vai trò của người tham gia khác",
+  ],
+  "tb-513-2018-vkstc": [
+    "Người chưa thành niên phạm tội giết người, cướp tài sản, cha mẹ đã chết: ai có trách nhiệm bồi thường",
+    "Xác định người đại diện, người giám hộ tham gia tố tụng",
+  ],
+  "tb-368-2017-vkstc": [
+    "Mua bán heroin: có bắt buộc giám định hàm lượng tinh chất",
+    "Hủy án sơ thẩm để điều tra lại khi chưa cần thiết (TTLT 17/2007)",
+  ],
+  "tb-314-2017-vkstc": [
+    "Kiểm sát viên rút một phần quyết định truy tố của VKSND tối cao tại phiên tòa sơ thẩm",
+    "Trách nhiệm báo cáo của Viện kiểm sát được ủy quyền",
+  ],
+  "tb-138-2017-vkstc": [
+    "Vi phạm quy định về xây dựng gây hậu quả nghiêm trọng: cho hưởng án treo không đúng",
+    "Áp dụng Điều 47 BLHS 1999",
+  ],
+  "tb-239-2015-vkstc": [
+    "Đánh bạc: quyết định hình phạt dưới mức thấp nhất của khung (Điều 47 BLHS 1999)",
+    "Điều kiện hưởng án treo (Điều 60); kháng nghị phúc thẩm",
+  ],
+  "tb-529-2014-vkstc": [
+    "Giết người “có tính chất côn đồ”: các vụ án áp dụng sai bị sửa, hủy",
+    "Phân biệt khoản 1 và khoản 2 Điều 93 BLHS 1999",
+  ],
+  "tb-509-2014-vkstc": [
+    "Kháng nghị phúc thẩm bản án tuyên không phạm tội",
+    "Thế nào là “người thi hành công vụ”, người có chức vụ, quyền hạn (Điều 277 BLHS 1999)",
+  ],
+  "tb-457-2014-vkstc": [
+    "Xử lý tiền thu lợi bất chính: sung công quỹ hay trả lại người đã nộp",
+    "Cấp giấy chứng nhận kiểm dịch trái quy định; lỗi của người nộp tiền",
+  ],
+  "tb-448-2014-vkstc": [
+    "Mua bán ma túy: áp dụng Điều 20, 53 BLHS 1999 về đồng phạm",
+    "Viện dẫn tình tiết định khung tại khoản 4 Điều 194",
+  ],
+  "tb-431-2014-vkstc": [
+    "Giết người vì nguyên cớ nhỏ nhặt: tình tiết “có tính chất côn đồ”",
+    "Bản án viện dẫn điều luật mâu thuẫn với nhận định",
+  ],
+  "tb-400-2014-vkstc": [
+    "Giết người: lời khai mâu thuẫn về tư thế, hung khí chưa được làm rõ",
+    "Vi phạm thủ tục của Hội đồng xét xử sơ thẩm; kiểm sát bản án sát hạn kháng nghị",
+  ],
+  "tb-37-2026-tbrkn": [
+    "Liềm có phải là “dao có tính sát thương cao”, vũ khí quân dụng",
+    "Căn cứ truy cứu trách nhiệm hình sự, quyết định hình phạt, xử lý vật chứng",
+  ],
+  "tb-28-2026-vpt1": [
+    "Cưỡng đoạt tài sản khi chưa đủ 16 tuổi: tuổi chịu trách nhiệm hình sự (khoản 2 Điều 12 BLHS)",
+    "Biên bản phiên tòa, biên bản nghị án, bản án có sai sót phải hủy",
+  ],
+  "tb-27-2026-tbrkn": [
+    "Giết người do mâu thuẫn vay nợ: tình tiết “phạm tội vì động cơ đê hèn” (Nghị quyết 04/2025/NQ-HĐTP)",
+    "Áp dụng tình tiết tăng nặng không phù hợp",
+  ],
+  "tb-24-2026-vpt1": [
+    "Thuê xe tự lái rồi đem bán: ai là bị hại, người thuê xe hay người mua xe",
+    "Xác định giá trị tài sản bị chiếm đoạt để định khung (Điều 174 BLHS)",
+  ],
+  "tb-227-2026-vpt3": [
+    "Cướp tài sản: áp dụng sai điểm, khoản của điều luật",
+    "Áp dụng Điều 54 BLHS không đúng; bị cáo có nhân thân xấu",
+  ],
+  "tb-228-2026-vpt3": [
+    "Mua bán trái phép hóa đơn, vận chuyển trái phép tiền tệ qua biên giới: đánh giá quy mô, vai trò",
+    "Hình phạt quá nhẹ đối với người chủ mưu",
+    "Trách nhiệm báo cáo, kháng nghị khi Tòa án tuyên khác quan điểm truy tố",
+  ],
+  "tb-229-2026-vpt3": [
+    "Vi phạm quy định về bồi thường, hỗ trợ, tái định cư: có dấu hiệu bỏ lọt người phạm tội",
+    "Làm rõ trách nhiệm từng người tham dự cuộc họp, ký hồ sơ",
+  ],
+  "tb-231-2026-vpt3": [
+    "Bị cáo hạn chế khả năng nhận thức: bắt buộc có người bào chữa, người đại diện (Điều 76, 77 BLTTHS)",
+    "Xét xử vắng mặt người bào chữa chỉ định",
+    "Bỏ lọt người thực hiện hành vi phạm tội",
+  ],
+  "tb-233-2026-vpt3": [
+    "Lừa đảo bằng nhà, đất đứng tên giùm: trách nhiệm của người đứng tên, cùng ký hợp đồng",
+    "Dấu hiệu bỏ lọt tội phạm, người phạm tội",
+  ],
+  "tb-235-2026-vpt3": [
+    "Không thụ lý, giải quyết khiếu nại trong tố tụng hình sự: hậu quả đối với vụ án",
+    "Ý thức chiếm đoạt khi nghĩa vụ dân sự đã hoàn tất",
+  ],
+  "tb-236-2026-vpt3": [
+    "Trách nhiệm bồi thường của từng người trong vụ án đồng phạm (Điều 48 BLHS, Bộ luật Dân sự)",
+    "Xác định bồi thường theo mức độ lỗi",
+  ],
+  "tb-237-2026-vpt3": [
+    "Công chứng hợp đồng trái pháp luật: trách nhiệm bồi thường của văn phòng công chứng",
+    "Tách thiệt hại của bị hại sang vụ kiện dân sự khác",
+  ],
+  "tb-110-2026-tbrkn": [
+    "Người mua tài sản do lừa đảo mà có: khi nào là người thứ ba ngay tình",
+    "Tuyên giao dịch vô hiệu (Điều 123 Bộ luật Dân sự), xử lý tài sản",
+  ],
+  "tb-111-2026-tbrkn": [
+    "Cho uống thuốc hướng thần rồi rủ đánh bạc gian lận để lấy tiền: cướp tài sản hay tội danh khác",
+  ],
+  "tb-80-2026-vpt3": [
+    "Cà phê không có caffeine: hàng giả là thực phẩm (Điều 193 BLHS)",
+    "Xác định khung hình phạt; cho hưởng án treo",
+  ],
+  "tb-81-2026-vpt3": [
+    "Lừa đảo bằng thủ đoạn hứa “lo” vụ việc: xác định số tiền chiếm đoạt",
+    "Khung hình phạt tại Điều 174 BLHS; trách nhiệm kháng nghị phúc thẩm",
+  ],
+  "tb-82-2026-vpt3": [
+    "Hủy hoại tài sản trên đất tranh chấp: chứng minh quyền sở hữu, quyền sử dụng đất",
+    "Dấu hiệu làm giả văn bản phân chia tài sản chưa được điều tra",
+    "Vi phạm thủ tục khi thu thập chứng cứ",
+  ],
+  "tb-24-2025-vpt3": [
+    "Kháng nghị phúc thẩm quá hạn: cách tính thời hạn của Viện kiểm sát cùng cấp (Điều 337 BLTTHS)",
+    "Trách nhiệm kiểm sát bản án, báo cáo lãnh đạo Viện",
+  ],
+  "tb-20-2025-vks": [
+    "Cố ý gây thương tích: chưa chứng minh đủ những vấn đề phải chứng minh",
+    "Vi phạm khi đối chất, thực nghiệm điều tra, tách vụ án",
+  ],
+  "tb-6-2025-vpt2": [
+    "Buôn lậu: tình tiết “tự thú” khi khai thêm một lô hàng",
+    "Hình phạt đối với người chủ mưu, cầm đầu",
+  ],
+  "tb-11-2025-vpt2": [
+    "Ấn định thời gian thử thách án treo cho người chưa thành niên (Điều 124 Luật Tư pháp người chưa thành niên)",
+    "Mua bán trái phép vũ khí quân dụng (Điều 304 BLHS)",
+  ],
+  "tb-10-2025-vpt1": [
+    "Khai thác rừng trái phép: điều kiện cho hưởng án treo",
+    "Trả lại cưa xăng dùng để phạm tội có đúng không (Điều 47 BLHS)",
+  ],
+  "tb-11-2025-vpt1": [
+    "Mua bán ma túy có bị cáo dưới 18 tuổi: quyết định hình phạt (Điều 91, 98, 101 BLHS)",
+    "Không viện dẫn Điều 17, 58 BLHS về đồng phạm",
+  ],
+  "tb-9-2025-vpt1": [
+    "Giết trẻ em: đánh giá mục đích tước đoạt tính mạng, tính chất côn đồ",
+    "Mức hình phạt khi có nhiều tình tiết định khung",
+  ],
+  "tb-11-2025-vc1": [
+    "Phạm tội mới trong thời gian thử thách án treo: tổng hợp hình phạt (khoản 5 Điều 65, Điều 56 BLHS)",
+    "Cho vay lãi nặng trong giao dịch dân sự",
+  ],
+  "tb-10-2025-vc1": [
+    "Chuẩn bị dụng cụ, đưa thẻ chia ma túy cho nhóm cùng sử dụng: có là đồng phạm tổ chức sử dụng",
+    "Dấu hiệu bỏ lọt tội phạm (Điều 255 BLHS)",
+  ],
+  "tb-16-2025-vc2": [
+    "Tổng hợp hình phạt của nhiều bản án: tổng hợp hai lần hoặc bỏ sót bản án trước",
+  ],
+  "tb-7-2025-vc1": [
+    "Làm giả giấy tờ để vay, cầm cố chiếm đoạt tiền: xử lý thêm tội lừa đảo chiếm đoạt tài sản",
+    "Phân biệt Điều 341 và Điều 174 BLHS",
+  ],
+  "tb-12-2025-vc2": [
+    "Lừa đảo: người nhận tiền từ bị cáo có phải tham gia tố tụng và trả lại tiền cho bị hại",
+    "Áp dụng khoản 2 Điều 47, khoản 1 Điều 48 BLHS, Điều 106 BLTTHS",
+  ],
+  "tb-13-2025-vc2": [
+    "Tham ô tài sản: hình phạt bổ sung (khoản 5 Điều 353 BLHS)",
+    "Tiền tham ô đã dùng trả nợ cho người khác: ai phải hoàn trả cho bị hại (Điều 47, 48 BLHS)",
+  ],
+  "tb-5-2025-vc1": [
+    "Giết người: “tái phạm nguy hiểm” là tình tiết định khung (điểm p khoản 1 Điều 123 BLHS)",
+    "Truy tố đủ tình tiết định khung, trong đó có tính chất côn đồ",
+  ],
+  "tb-4-2024-vc1": [
+    "Nhiều người cùng đánh gây thương tích, vụ án tạm đình chỉ lâu năm: làm rõ đồng phạm",
+    "Tách hồ sơ, thời hiệu truy cứu trách nhiệm hình sự",
+  ],
+  "tb-1-2024-vks": [
+    "Người từ đủ 14 đến dưới 16 tuổi giết người chưa đạt: mức hình phạt tối đa (Điều 101, 102 BLHS)",
+  ],
+  "tb-106-2024-vc1": [
+    "Cho hưởng án treo mà vẫn tuyên trừ thời gian tạm giữ (Nghị quyết 01/2022/NQ-HĐTP)",
+    "Xử lý vật chứng trong án sử dụng tài liệu giả",
+  ],
+  "tb-102-2024-vc1": [
+    "Có được cộng số tiền của hai lần đánh bạc để định khung (điểm b khoản 2 Điều 321 BLHS)",
+    "Áp dụng Nghị quyết 01/2010/NQ-HĐTP",
+  ],
+  "tb-93-2024-tbrkn": [
+    "Hình phạt không tương xứng trong án ma túy: không phân hóa vai trò, nhân thân",
+    "So sánh hai bản án sơ thẩm",
+  ],
+  "tb-84-2024-vc1": [
+    "Giải quyết lại phần dân sự trong vụ án hình sự: án phí hình sự",
+    "Người kế thừa quyền, nghĩa vụ tố tụng của bị cáo đã chết",
+  ],
+  "tb-77-2024-vc2": [
+    "Lừa đảo vay vốn ngân hàng: không đưa công ty nhận tiền vào tham gia tố tụng",
+    "Đã có bản án dân sự về cùng giao dịch: xử lý thế nào khi phát hiện tội phạm",
+  ],
+  "tb-75-2024-vc2": [
+    "Tịch thu xe ô tô là tài sản chung vợ chồng dùng vào việc phạm tội: một phần hay toàn bộ giá trị",
+    "Áp dụng Điều 47 BLHS, Điều 106 BLTTHS",
+  ],
+  "tb-76-2024-vc1": [
+    "Cướp tài sản: hình phạt khi bị hại có một phần lỗi; áp dụng Điều 54 BLHS",
+    "Xác định “tái phạm”, phạm tội 02 lần trở lên",
+  ],
+  "tb-73-2024-vc1": [
+    "Nhận số đề qua nhiều thư ký, trả hoa hồng: “Đánh bạc” hay “Tổ chức đánh bạc”",
+  ],
+  "tb-62-2024-vc2": [
+    "Người dưới 18 tuổi bị kết án về tội ít nghiêm trọng có bị coi là có án tích (Điều 107 BLHS)",
+    "Áp dụng sai tình tiết “tái phạm”",
+  ],
+  "tb-65-2024-vc1": [
+    "Tách vụ án khi các hành vi liên tiếp, có quan hệ nhân quả với nhau",
+    "Điều kiện tách vụ án theo BLTTHS",
+  ],
+  "tb-56-2024-vc2": [
+    "Đánh bạc: áp dụng đồng thời “phạm tội 02 lần trở lên” và “phạm tội lần đầu, ít nghiêm trọng”",
+    "Điều kiện hưởng án treo",
+  ],
+  "tb-60-2024-vc1": [
+    "Mua bán, tàng trữ ma túy: cân nhắc khối lượng trong khung để quyết định hình phạt",
+    "Viện kiểm sát kháng nghị giảm hình phạt",
+  ],
+  "tb-51-2024-tbrkn": [
+    "Trốn thuế: đưa pháp nhân vào tham gia tố tụng, buộc truy nộp tiền thuế",
+  ],
+  "tb-48-2024-tbrkn": [
+    "Rủ rê người chưa đủ 18 tuổi cùng giết người: tình tiết “xúi giục người dưới 18 tuổi phạm tội”",
+    "Giết người kèm hủy hoại tài sản: tổng hợp hình phạt",
+  ],
+  "tb-41-2024-vc2": [
+    "Giết người có tổ chức, nhiều bị cáo: hình phạt quá nhẹ so với vai trò",
+  ],
+  "tb-39-2024-vc1": [
+    "Mua bán trái phép chất ma túy: đánh giá “phạm tội thụ động, chưa hưởng lợi”",
+    "Mức hình phạt theo khoản 4 Điều 251 BLHS",
+  ],
+  "tb-35-2024-tbrkn": [
+    "Hiếp dâm người dưới 16 tuổi: tình tiết “đối với người mà người phạm tội có trách nhiệm chăm sóc, giáo dục”",
+    "Điều kiện áp dụng khoản 1 Điều 54 BLHS",
+    "Lừa đảo chiếm đoạt tài sản là tội có cấu thành vật chất: xác định phạm tội chưa đạt",
+  ],
+  "tb-36-2024-vc1": [
+    "Hiếp dâm người dưới 16 tuổi: tình tiết “đối với người mà người phạm tội có trách nhiệm chăm sóc, giáo dục”",
+    "Quyết định hình phạt dưới khung không đúng khoản 1 Điều 54 BLHS",
+  ],
+  "tb-34-2024-vc1": [
+    "Đâm vào vùng trọng yếu gây thấu ngực, thủng cơ hoành: cố ý gây thương tích hay giết người",
+  ],
+  "tb-32-2024-vc1": [
+    "Tưới chất cháy, đốt gây chết người: giết người có tính chất côn đồ kèm hủy hoại tài sản",
+    "Hình phạt cho từng tội và hình phạt chung",
+  ],
+  "tb-33-2024-vc1": [
+    "Giết người có tính chất côn đồ kèm hủy hoại tài sản bằng chất dễ cháy, nổ",
+    "Hình phạt không tương xứng; kháng nghị tăng hình phạt",
+  ],
+  "tb-30-2024-vc1": [
+    "Chưa thi hành xong án phí của bản án cũ: có bị coi là “tái phạm”",
+    "Bản án sơ thẩm ghi thiếu thông tin bị hại (Điều 260 BLTTHS)",
+  ],
+  "tb-23-2024-vc1": [
+    "Xác định bị hại hay người có quyền lợi, nghĩa vụ liên quan trong án lừa đảo (Điều 62 BLTTHS)",
+    "Dấu hiệu bỏ lọt đồng phạm",
+  ],
+  "tb-33-2024-vc2": [
+    "Tổ chức sử dụng trái phép chất ma túy: truy tố sai khung hình phạt (Điều 255 BLHS)",
+    "Viện kiểm sát không chấp nhận trả hồ sơ, dẫn đến bỏ lọt hành vi phạm tội",
+  ],
+  "tb-34-2024-vc2": [
+    "Góp tiền mua ma túy cùng sử dụng: “Tàng trữ” hay “Tổ chức sử dụng”",
+    "Hủy cả quyết định đình chỉ xét xử phúc thẩm để điều tra lại",
+  ],
+  "tb-26-2024-vc2": [
+    "Đổ đất ra đường gây tai nạn chết người: trách nhiệm của chủ đất và lái xe chở đất",
+    "Lỗi vô ý và vấn đề đồng phạm",
+  ],
+  "tb-21-2024-vc2": [
+    "Tai nạn giao thông làm chết 02 người: điều kiện cho hưởng án treo (khoản 2 Điều 260 BLHS)",
+  ],
+  "tb-24-2024-vc2": [
+    "Thuê xe tự lái đem cầm cố: “Lừa đảo” hay “Lạm dụng tín nhiệm chiếm đoạt tài sản”",
+    "Nhập vụ án khi bị cáo có hành vi cùng loại ở địa phương khác",
+  ],
+  "tb-18-2024-vc2": [
+    "Hô hào “giết chết” để đồng bọn dùng hung khí: trách nhiệm của người khởi xướng",
+    "Xác định khung hình phạt tội giết người, cố ý gây thương tích; bỏ lọt người phạm tội",
+  ],
+  "tb-13-2024-vc1": [
+    "Chủ quán để người khác bán ma túy cho khách nhưng không hưởng lợi: vai trò đồng phạm",
+    "Phân hóa hình phạt theo mức độ tham gia thực tế",
+  ],
+  "tb-11-2024-vc1": [
+    "Mua bán trái phép chất ma túy: lựa chọn giữa tù chung thân và tử hình",
+    "Áp dụng Nghị quyết 01/2001/NQ-HĐTP",
+  ],
+  "tb-12-2024-vc2": [
+    "Tai nạn giao thông trên đèo dốc, không đúng phần đường, không giảm tốc độ: đánh giá lỗi",
+    "Cho hưởng án treo không đúng",
+  ],
+  "tb-6-2024-vc2": [
+    "Dùng ô tô đâm vào xe mô tô chở nhiều người: các tình tiết định khung tội giết người",
+    "Hình phạt khi phạm tội với nhiều tình tiết định khung",
+  ],
+  "tb-75-2023-vc2": [
+    "Giết người: thêm tình tiết định khung “vì động cơ đê hèn” (điểm q khoản 1 Điều 123 BLHS)",
+    "Tự thú và mức hình phạt",
+  ],
+  "tb-93-2023-vc1": [
+    "Người từ đủ 16 đến dưới 18 tuổi phạm tội chưa đạt: bỏ sót khoản 3 Điều 102 BLHS",
+    "Các điều luật phải viện dẫn khi quyết định hình phạt",
+  ],
+  "tb-87-2023-vc1": [
+    "Làm giả tài liệu để chiếm đoạt tiền: bỏ lọt tội “Lừa đảo chiếm đoạt tài sản”",
+  ],
+  "tb-89-2023-tbrkn": [
+    "Giảm thời hạn chấp hành án phạt tù khi phạm nhân chưa nộp khoản tiền truy thu theo bản án khác",
+    "Hủy quyết định giảm án",
+  ],
+  "tb-76-2023-vc1": [
+    "Rủ nhau góp tiền, thuê phòng, chia ma túy cùng sử dụng: “Tàng trữ” hay “Tổ chức sử dụng”",
+  ],
+  "tb-61-2023-vc2": [
+    "Giết người có bị cáo dưới 18 tuổi: áp dụng khoản 3 Điều 102 BLHS, không chỉ Điều 57",
+    "Bỏ sót tình tiết định khung; đề nghị mức án trái luật",
+  ],
+  "tb-62-2023-kn": [
+    "“Tái phạm nguy hiểm” là tình tiết định khung hay tăng nặng trong tội giết người (Điều 123 BLHS)",
+  ],
+  "tb-70-2023-vc1": [
+    "Giết người do bị hại có hành vi trái pháp luật trước: có phải “có tính chất côn đồ”",
+    "Chuyển từ khoản 1 sang khoản 2 Điều 123 BLHS",
+  ],
+  "tb-65-2023-vc1": [
+    "Nhờ vay hộ tiền rồi không trả, gán nợ bằng đất: làm rõ ý thức chiếm đoạt",
+    "Ranh giới giữa quan hệ dân sự với lạm dụng tín nhiệm chiếm đoạt tài sản",
+  ],
+  "tb-67-2023-tbrkn": [
+    "Đánh, bắt giữ người để ép trả nợ: “Bắt, giữ người trái pháp luật” hay “Cướp tài sản”",
+  ],
+  "tb-69-2023-vc1": [
+    "Lừa đảo qua bói toán: giấy nhận nợ lớn hơn số tiền quy kết chưa được làm rõ",
+    "Thu thập, đánh giá chứng cứ về số tiền chiếm đoạt",
+  ],
+  "tb-66-2023-vc1": [
+    "Dùng dao đâm nhiều nhát vào bụng, sườn: cố ý gây thương tích hay giết người",
+  ],
+  "tb-61-2023-vc1": [
+    "Giữ người trái pháp luật: dấu hiệu bỏ lọt tội môi giới mại dâm",
+    "Không cho đối chất, chưa làm rõ mâu thuẫn lời khai",
+  ],
+  "tb-60-2023-vc1": [
+    "Người từ đủ 16 đến dưới 18 tuổi phạm tội giết người chưa đạt: áp dụng khoản 3 Điều 102 BLHS",
+    "Không viện dẫn Điều 15 BLHS",
+  ],
+  "tb-40-2023-vc1": [
+    "Tiếp tục đánh nạn nhân khi đồng bọn đang đâm: đồng phạm giết người hay gây rối trật tự công cộng",
+  ],
+  "tb-39-2023-vc1": [
+    "Phân biệt “Cướp tài sản” với “Cướp giật tài sản”",
+    "Tình tiết định khung “phạm tội đối với người dưới 16 tuổi”",
+  ],
+  "tb-50-2023-vc2": [
+    "Án tích của người dưới 18 tuổi (Điều 107 BLHS): không được tính là tiền án",
+    "Áp dụng sai tình tiết “tái phạm”",
+  ],
+  "tb-46-2023-vc2": [
+    "Cho vay lãi nặng: trả lại khoản tiền lãi vượt quá cho người vay (Nghị quyết 01/2021/NQ-HĐTP)",
+    "Thông báo sửa chữa, bổ sung bản án không đúng thực tế",
+  ],
+  "tb-31-2023-vc1": [
+    "Người dưới 16 tuổi phạm tội chưa đạt: áp dụng Điều 101, khoản 3 Điều 102 BLHS",
+    "Mức án vượt quá giới hạn",
+  ],
+  "tb-36-2023-vc2": [
+    "Lừa đảo 03 lần, số tiền rất lớn: đề nghị mức án quá nhẹ, áp dụng hình phạt dưới khung",
+  ],
+  "tb-30-2023-vc2": [
+    "“Tích cực hợp tác với cơ quan có trách nhiệm” (điểm t khoản 1 Điều 51 BLHS): khi nào được áp dụng",
+    "Nhân thân bị cáo phạm tội khi đang chờ xét xử",
+  ],
+  "tb-29-2023-vc2": [
+    "Tàng trữ ma túy: bỏ lọt hành vi “Tổ chức sử dụng trái phép chất ma túy” và đồng phạm",
+  ],
+  "tb-11-2023-vc1": [
+    "Cướp giật tài sản: áp dụng tình tiết định khung điểm c khoản 2 Điều 171 BLHS không đúng",
+    "Tự khai ra các lần phạm tội trước: tình tiết “tự thú”",
+  ],
+  "tb-10-2023-vc1": [
+    "Miễn hình phạt trong án chức vụ: đối tượng được hưởng chính sách khoan hồng đặc biệt (Nghị quyết 03/2020/NQ-HĐTP)",
+    "Điều kiện miễn hình phạt theo Điều 59 BLHS",
+  ],
+  "tb-9-2023-vc1": [
+    "Phân biệt “Đánh bạc” với “Tổ chức đánh bạc” (Điều 321, 322 BLHS)",
+    "Truy tố tội danh không phù hợp hành vi trong vụ án có nhiều tội",
+  ],
+  "tb-16-2023-vc2": [
+    "Điều khiển ô tô để cứu người, thao tác sai làm chết người: vi phạm giao thông hay vô ý làm chết người",
+  ],
+  "tb-88-2022-vc1": [
+    "Bắt, giữ người trái pháp luật: bỏ lọt hành vi tổ chức sử dụng trái phép chất ma túy",
+    "Hủy án sơ thẩm để điều tra lại",
+  ],
+  "tb-81-2022-vc1": [
+    "Khoản tiền bị hại đã giao: trả lại cho bị hại hay tịch thu sung ngân sách",
+    "Ai phải chịu án phí dân sự có giá ngạch",
+  ],
+  "tb-82-2022-vc1": [
+    "Làm giả đăng ký xe để vay tiền: bỏ lọt tội “Lừa đảo chiếm đoạt tài sản” (Điều 174, 341 BLHS)",
+    "Thời điểm tội lừa đảo hoàn thành",
+  ],
+  "tb-79-2022-tbrkn": [
+    "Bàn bạc, cùng mua ma túy về sử dụng: “Tàng trữ” hay “Tổ chức sử dụng trái phép chất ma túy”",
+  ],
+  "tb-72-2022-vc1": [
+    "Dùng nhà mình để cùng đánh bạc, không thu tiền hồ: có phạm thêm tội “Gá bạc”",
+    "Đánh giá chứng cứ khi định tội",
+  ],
+  "tb-71-2022-vc1": [
+    "Phân biệt “Cố ý gây thương tích” với “Giết người” có tính chất côn đồ",
+  ],
+  "tb-69-2022-vc1": [
+    "Người phạm tội dùng họ tên, lý lịch, giấy phép lái xe giả: kết án nhầm người",
+    "Xác minh lý lịch bị can trong án giao thông",
+  ],
+  "tb-68-2022-vc1": [
+    "Phân biệt “Tổ chức đánh bạc” với “Đánh bạc”",
+    "Tình tiết sử dụng mạng internet, phương tiện điện tử để phạm tội",
+  ],
+  "tb-69-2022-vc2": [
+    "Án phí dân sự trong vụ án hình sự: nguyên đơn dân sự chịu án phí với phần yêu cầu không được chấp nhận",
+    "Bồi thường thiệt hại tài sản trong vụ tai nạn giao thông",
+  ],
+  "tb-53-2022-vc1": [
+    "Tổ chức sử dụng trái phép chất ma túy: điều kiện miễn hình phạt (Điều 54, 59 BLHS)",
+    "Chỉ có một tình tiết giảm nhẹ ở khoản 1 Điều 51",
+  ],
+  "tb-54-2022-vc2": [
+    "Giả vờ mua hàng để được giao tài sản rồi chiếm đoạt: “Cướp giật” hay “Lừa đảo chiếm đoạt tài sản”",
+  ],
+  "tb-55-2022-vc2": [
+    "Đánh bạc gian lận để lấy tiền: “Đánh bạc” hay “Lừa đảo chiếm đoạt tài sản”",
+  ],
+  "tb-57-2022-vc2": [
+    "Cách tính thời hạn xóa án tích (Điều 73 BLHS)",
+    "Trộm cắp tài sản: bỏ sót tình tiết tái phạm nguy hiểm, áp dụng sai khung hình phạt",
+  ],
+  "tb-50-2022-vc1": [
+    "Xác định số tiền đánh bạc khi một người đánh với nhiều người",
+    "Tịch thu tiền dùng để đánh bạc",
+  ],
+  "tb-49-2022-vc1": [
+    "Giết người chưa đạt, bị cáo dưới 18 tuổi: áp dụng khoản 3 Điều 102 BLHS",
+  ],
+  "tb-46-2022-vc1": [
+    "Lợi dụng chức vụ ở doanh nghiệp, gian dối nhiều lần để chiếm đoạt: mức hình phạt",
+    "Hình phạt theo khoản 4 Điều 174 BLHS",
+  ],
+  "tb-39-2022-vc1": [
+    "Hủy một phần bản án sơ thẩm trong vụ án đồng phạm: căn cứ, phạm vi hủy",
+  ],
+  "tb-37-2022-vc1": [
+    "Phân biệt “Dâm ô” với “Hiếp dâm người dưới 16 tuổi”",
+    "Đánh giá lời khai bị cáo thay đổi, lời khai ổn định của bị hại",
+  ],
+  "tb-34-2022-vc1": [
+    "Lập lý lịch bị can không đúng mẫu",
+    "Hỏi cung có người phiên dịch: chữ ký trên biên bản (Điều 184 BLTTHS)",
+    "Điều tra viên đã bị thay đổi vẫn tham gia hỏi cung",
+  ],
+  "tb-38-2022-vc2": [
+    "Người từ đủ 14 đến dưới 16 tuổi đồng phạm giết người chưa đạt: giới hạn hình phạt tù",
+  ],
+  "tb-31-2022-vc1": [
+    "Kế toán kho sửa tài liệu để che giấu hàng thất thoát: xem xét trách nhiệm hình sự",
+    "Dấu hiệu bỏ lọt tội phạm trong án lạm dụng tín nhiệm chiếm đoạt tài sản",
+  ],
+  "tb-32-2022-vc1": [
+    "Đưa nhiều người từ nước ngoài vào Việt Nam trái phép: xác định khung hình phạt, hành vi từng người",
+    "Bỏ lọt hành vi phạm tội",
+  ],
+  "tb-35-2022-vc1": [
+    "Người mua tài sản trộm cắp: đồng phạm trộm cắp hay tiêu thụ tài sản do người khác phạm tội mà có",
+    "Làm rõ ý thức chủ quan; xử lý vật chứng",
+  ],
+  "tb-30-2022-vc1": [
+    "Đe dọa, khống chế để lấy tiền: xác định tội danh trong án cưỡng đoạt tài sản",
+    "Bỏ lọt hành vi bắt, giữ người trái pháp luật",
+  ],
+  "tb-33-2022-vc1": [
+    "Giết người có nhiều người tham gia: đồng phạm bị truy tố khoản 2 Điều 123 BLHS có đúng không",
+    "Mức hình phạt của người giúp sức",
+  ],
+  "tb-28-2022-vc1": [
+    "Đánh bạc bằng lô, đề: truy thu tiền của người mua số đề (Điều 47 BLHS, Điều 106 BLTTHS)",
+  ],
+  "tb-29-2022-vc2": [
+    "Rủ nhiều người, trong đó có người dưới 18 tuổi cùng sử dụng ma túy: tội danh, tình tiết định khung (Điều 255 BLHS)",
+    "Trách nhiệm kháng nghị phúc thẩm",
+  ],
+  "tb-21-2022-tbrkn": [
+    "Áp dụng quy định có lợi cho người phạm tội (Nghị quyết 109/2015/QH13, 144/2016/QH13)",
+    "Đánh bạc: thay đổi mức tiền định tội khi BLHS 2015 thay BLHS 1999",
+  ],
+  "tb-20-2022-kn": [
+    "Dùng vũ lực, bắt người để đòi nợ: xác định tội danh",
+    "Tổng hợp hình phạt của nhiều bản án, trừ thời hạn tạm giữ (Nghị quyết 02/2018/NQ-HĐTP)",
+  ],
+  "tb-13-2022-kn": [
+    "Giết người sau khi quan hệ tình dục: dấu hiệu tội hiếp dâm chưa được xem xét",
+    "Chỉ dựa vào lời khai của bị cáo về sự đồng thuận",
+  ],
+  "tb-7-2022-vc1": [
+    "Tổ chức đánh bạc: cho người giữ vai trò chính hưởng án treo",
+    "Áp dụng thêm tình tiết giảm nhẹ ở cấp phúc thẩm",
+  ],
+  "tb-8-2022-vc1": [
+    "Hứa mua tài sản trước khi người khác đi trộm: đồng phạm trộm cắp hay tiêu thụ tài sản",
+    "Tình tiết tăng nặng “xúi giục người dưới 18 tuổi phạm tội”",
+  ],
+  "tb-9-2022-vc1": [
+    "Bán, cầm cố xe đang thế chấp ngân hàng khi khoản vay chưa đến hạn: ai là bị hại",
+    "Định tội danh lạm dụng tín nhiệm chiếm đoạt tài sản",
+  ],
+  "tb-3-2021-vc1": [
+    "Đánh bạc, tổ chức đánh bạc: áp dụng phạt tiền là hình phạt chính",
+  ],
+  "tb-80-2021-vc1": [
+    "Đánh bạc: phạt tiền đối với bị cáo có nhân thân xấu",
+  ],
+  "tb-73-2021-vc1": [
+    "Vừa làm, sử dụng giấy tờ giả vừa lừa đảo: khung hình phạt của Điều 341 BLHS",
+    "Thời điểm tội lừa đảo hoàn thành",
+  ],
+  "tb-72-2021-vc1": [
+    "Giết người với lỗi cố ý gián tiếp, bỏ mặc hậu quả: xác định khoản của Điều 123 BLHS",
+  ],
+  "tb-70-2021-vc1": [
+    "Tổ chức đánh bạc bằng số đề: người giữ vai trò chính, phạm tội nhiều lần",
+    "Mức hình phạt, điều kiện án treo",
+  ],
+  "tb-71-2021-vc1": [
+    "Tổ chức cho người khác xuất cảnh trái phép trong thời gian dịch Covid-19: đánh giá tính chất, vai trò",
+    "Mức hình phạt đối với bị cáo là đảng viên, cán bộ cơ sở",
+  ],
+  "tb-68-2021-vc1": [
+    "Giết người chưa đạt: mức hình phạt không quá ba phần tư (khoản 3 Điều 57 BLHS)",
+  ],
+  "tb-62-2021-vc1": [
+    "Bán ma túy một lần và còn tàng trữ để bán: có phải “phạm tội 02 lần trở lên” (Điều 251 BLHS)",
+    "Áp dụng TTLT 17/2007",
+  ],
+  "tb-55-2021-vc1": [
+    "Cho 02 người sử dụng ma túy tại nhà: khoản 1 hay khoản 2 Điều 256 BLHS",
+    "Tàng trữ ma túy: áp dụng BLHS 2015 cho hành vi sau 01/01/2018",
+  ],
+  "tb-53-2021-vc1": [
+    "Lừa đảo nhiều người: tách một số bị hại sang quan hệ dân sự có đúng không",
+    "Bỏ lọt hành vi phạm tội; mức hình phạt",
+  ],
+  "tb-50-2021-vc1": [
+    "Phân biệt “Cưỡng đoạt tài sản” với “Cướp tài sản”",
+    "Kháng nghị của Viện kiểm sát về tội danh",
+  ],
+  "tb-40-2021-vc1": [
+    "Cố ý gây thương tích: cấp phúc thẩm giảm hình phạt dưới khung khi không có tình tiết mới",
+    "Bị cáo nghiện ma túy, đang điều trị Methadone",
+  ],
+  "tb-39-2021-vc1": [
+    "Bán ma túy một lần và còn tàng trữ để bán: có phải “phạm tội 02 lần trở lên” (Điều 251 BLHS)",
+  ],
+  "tb-38-2021-vc1": [
+    "Lừa đảo qua kinh doanh chứng khoán: điều tra lại nhưng chưa làm rõ yêu cầu của bản án hủy",
+    "Nhiều tình tiết chứng minh tội phạm còn bỏ ngỏ",
+  ],
+  "tb-73-2021-vc2": [
+    "Nhiều lần chiếm đoạt tiền của doanh nghiệp tư nhân trước và sau khi BLHS 2015 có hiệu lực",
+    "“Lạm dụng tín nhiệm” hay “Tham ô tài sản” ở doanh nghiệp ngoài Nhà nước",
+  ],
+  "tb-37-2021-vc1": [
+    "Nhận tội thay người gây tai nạn giao thông",
+    "Làm rõ người điều khiển xe; mức hình phạt",
+  ],
+  "tb-35-2021-vc1": [
+    "Ghi sai nơi cư trú của bị cáo trong bản án sơ thẩm",
+    "Gửi quyết định đưa vụ án ra xét xử sai địa chỉ, xét xử phúc thẩm vắng mặt bị cáo",
+  ],
+  "tb-33-2021-vc1": [
+    "Tàng trữ ma túy theo điểm g khoản 2 Điều 249 BLHS: mức hình phạt, áp dụng Điều 54",
+  ],
+  "tb-32-2021-vc1": [
+    "Một hành vi thỏa mãn nhiều cấu thành tội phạm: xử lý về tội nặng hơn",
+    "Làm giả, sử dụng giấy tờ giả để lừa đảo: xử mấy tội (Công văn 233/TANDTC-PC, 50/TANDTC-PC)",
+  ],
+  "tb-34-2021-tbrkn": [
+    "Giao cấu nhiều lần từ khi bị hại dưới 13 tuổi: bỏ lọt tội “Hiếp dâm người dưới 16 tuổi”",
+    "Áp dụng tình tiết phạm tội nhiều lần",
+  ],
+  "tb-21-2021-vc1": [
+    "Một bản án bị tổng hợp hình phạt nhiều lần",
+    "Kiểm tra các bản án đã có hiệu lực của bị cáo",
+  ],
+  "tb-20-2021-vc1": [
+    "Mua bán trái phép hóa đơn: căn cứ miễn trách nhiệm hình sự (Điều 29 BLHS)",
+    "Nộp lại tiền thu lợi bất chính có phải là khắc phục hậu quả; cho hưởng án treo",
+  ],
+  "tb-16-2021-vc1": [
+    "Bị cáo giấu tiền án, phạm tội trong thời gian thử thách án treo",
+    "Xác minh lý lịch, trích lục tiền án khi kiểm sát điều tra",
+  ],
+  "tb-15-2021-vc1": [
+    "Bị cáo chỉ hạn chế khả năng nhận thức, điều khiển hành vi: có được tạm đình chỉ vụ án, bắt buộc chữa bệnh (Điều 21, 49 BLHS, Điều 451 BLTTHS)",
+    "Sử dụng kết luận giám định pháp y tâm thần",
+  ],
+  "tb-18-2021-vc1": [
+    "Đánh bạc nhiều lần: “phạm tội 02 lần trở lên”",
+    "Cấp phúc thẩm cho hưởng án treo khi không có tình tiết giảm nhẹ mới",
+  ],
+  "tb-14-2021-vc1": [
+    "Dùng súng gây thương tích: bỏ lọt tội “Tàng trữ trái phép vũ khí quân dụng”",
+    "Không truy tìm vật chứng, nhân chứng; xác định sai tội danh",
+  ],
+  "tb-3-2020-tbrkn": [
+    "Thuê làm giả rồi dùng giấy tờ giả để lừa đảo: xử hai tội hay ba tội",
+    "Nguyên tắc quyết định hình phạt khi phạm nhiều tội",
+  ],
+  "tb-2-2020-vc1": [
+    "Giao cấu với trẻ em, làm nạn nhân có thai: điều kiện án treo",
+    "Khi nào được áp dụng tình tiết “tự thú”",
+  ],
+  "tb-1-2020-vc1": [
+    "Lừa đảo có tiền Việt Nam và ngoại tệ: tính số tiền từng người phải trả cho bị hại",
+    "Trách nhiệm của người nhận tiền hộ rồi giữ lại một phần",
+  ],
+  "tb-79-2020-vc1": [
+    "Bị can chống đối, không nhận quyết định tố tụng, cáo trạng: cách giao theo BLTTHS (Điều 133, 240)",
+    "Xét xử vắng mặt bị cáo (Điều 290 BLTTHS)",
+  ],
+  "tb-77-2020-vc1": [
+    "Cho vay lãi nặng: xử lý tiền gốc, tiền lãi trong và vượt mức 20%/năm",
+    "Áp dụng Điều 47 BLHS, Công văn 212/TANDTC-PC",
+  ],
+  "tb-76-2020-vc1": [
+    "Tự quy đổi Methamphetamine ra Heroin để định khung",
+    "Áp dụng thêm tình tiết định khung không đúng ở khoản 4 Điều 251 BLHS",
+  ],
+  "tb-75-2020-vc1": [
+    "Lừa đảo nhiều người: mức hình phạt khi đã trả lại phần lớn số tiền",
+    "Còn thời hạn kháng nghị phúc thẩm: Viện kiểm sát cùng cấp kháng nghị hay báo cáo cấp trên (Điều 337 BLTTHS)",
+  ],
+  "tb-74-2020-vc1": [
+    "Mua bán cả ngà voi và sừng tê giác: quy đổi khối lượng để xác định khung hình phạt (Điều 244 BLHS)",
+    "Không truy tố, xét xử một bị cáo theo nhiều khoản của một điều luật",
+  ],
+  "tb-71-2020-tbrkn": [
+    "Mua bán nhiều loại ma túy: cân nhắc hình phạt tử hình theo tổng khối lượng quy đổi",
+  ],
+  "tb-67-2020-vc1": [
+    "Tổ chức đánh bạc: bỏ sót điểm c khoản 1 Điều 322 BLHS",
+    "Mức phạt tiền đối với người từ đủ 16 đến dưới 18 tuổi (Điều 99 BLHS)",
+  ],
+  "tb-66-2020-vc1": [
+    "Lừa đảo “xin việc” có đồng phạm: mỗi người chịu trách nhiệm về số tiền nào",
+    "Khi nào không cần thiết kháng nghị giám đốc thẩm",
+  ],
+  "tb-64-2020-vc1": [
+    "Phân biệt “phạm tội nhưng chưa gây thiệt hại” với “bồi thường, khắc phục hậu quả” (Điều 51 BLHS)",
+  ],
+  "tb-61-2020-vc2": [
+    "Dùng cây gỗ đánh mạnh vào đầu từ phía sau: “Cố ý gây thương tích” hay “Giết người”",
+  ],
+  "tb-62-2020-vc1": [
+    "Cố ý gây thương tích: cấp phúc thẩm cho hưởng án treo",
+  ],
+  "tb-59-2020-vc1": [
+    "Mua bán trái phép hóa đơn: tính thiếu số hóa đơn, áp dụng sai khoản",
+    "Dấu hiệu bỏ lọt người phạm tội",
+  ],
+  "tb-58-2020-vc1": [
+    "Hiếp dâm: áp dụng sai tình tiết “phạm tội lần đầu và thuộc trường hợp ít nghiêm trọng”",
+    "Giảm án và cho hưởng án treo ở cấp phúc thẩm",
+  ],
+  "tb-52-2020-vc1": [
+    "Giết người bằng cách siết cổ, lỗi cố ý trực tiếp: mức hình phạt",
+  ],
+  "tb-53-2020-vc1": [
+    "Cố ý gây thương tích có đồng phạm: hình phạt đối với người khởi xướng, có nhân thân xấu",
+    "Quyết định hình phạt dưới mức thấp nhất của khung",
+  ],
+  "tb-50-2020-vc1": [
+    "Mua bán ma túy khối lượng đặc biệt lớn: bị cáo là giáo viên, gia đình có công",
+    "Chủ động kháng nghị phúc thẩm của Viện kiểm sát địa phương",
+  ],
+  "tb-51-2020-vc1": [
+    "Xe ô tô đang thế chấp ngân hàng bị dùng để phạm tội: tịch thu hay bảo vệ quyền của ngân hàng",
+  ],
+  "tb-49-2020-vc1": [
+    "Tổng hợp hình phạt của nhiều bản án: bỏ sót bản án đã tổng hợp trước đó",
+    "Trách nhiệm kiểm sát bản án",
+  ],
+  "tb-44-2020-tbrkn": [
+    "Đã được rút ngắn thời gian thử thách án treo: khi nào là phạm tội trong thời gian thử thách",
+    "Tổng hợp hình phạt không đúng",
+  ],
+  "tb-32-2020-vc2": [
+    "Lừa đảo có đồng phạm: đánh giá vai trò chủ mưu",
+    "Bỏ sót tình tiết “phạm tội 02 lần trở lên”",
+  ],
+  "tb-23-2020-vc1": [
+    "Xăng giả là vật chứng: bán sung công quỹ hay tiêu hủy (Điều 106 BLTTHS)",
+  ],
+  "tb-21-2020-vc1": [
+    "Từ chối dẫn độ người đang chấp hành án phạt tù tại Việt Nam: căn cứ theo Luật Tương trợ tư pháp",
+  ],
+  "tb-22-2020-tbrkn": [
+    "Nghị án không thảo luận, biểu quyết từng vấn đề (Điều 259, 326 BLTTHS)",
+    "Kiểm sát biên bản nghị án",
+  ],
+  "tb-29-2020-vc2": [
+    "Cung cấp ma túy, đặt phòng khách sạn để cùng sử dụng: “Tàng trữ” hay “Tổ chức sử dụng”",
+    "Trường hợp người nghiện cho người nghiện khác ma túy để cùng sử dụng (TTLT 17/2007)",
+  ],
+  "tb-16-2020-vc1": [
+    "Vụ án đánh bạc kèm cố ý gây thương tích: dùng kết luận giám định bổ sung để định khung",
+    "Có tính chất côn đồ thì không cho hưởng án treo (Nghị quyết 02/2018/NQ-HĐTP)",
+  ],
+  "tb-12-2020-vc1": [
+    "Tòa án trưng cầu giám định hàm lượng ma túy không thuộc trường hợp phải giám định",
+    "Giám định lại do chính giám định viên cũ thực hiện",
+  ],
+  "tb-13-2020-vc1": [
+    "Làm giả tài liệu kèm dấu hiệu lừa đảo: Tòa án phải trả hồ sơ hay chỉ kiến nghị",
+  ],
+  "tb-14-2020-vc1": [
+    "Giao cấu nhiều lần, làm nạn nhân có thai: cho hưởng án treo",
+  ],
+  "tb-15-2020-vc1": [
+    "Tổng hợp hình phạt của nhiều bản án có hiệu lực pháp luật đối với một người",
+  ],
+  "tb-21-2020-vc2": [
+    "Xác định số tiền dùng để đánh bạc: tiền mang theo, tiền thắng, tiền thu giữ trên người",
+    "Áp dụng sai khung hình phạt tội đánh bạc",
+  ],
+  "tb-11-2020-tbrkn": [
+    "Lừa đảo bán đất của người khác: giá trị chiếm đoạt là tiền bị hại đã giao hay tiền bị cáo được hưởng",
+    "Xem xét vai trò người đứng ra giao dịch",
+  ],
+  "tb-16-2020-vc2": [
+    "Làm giả con dấu, tài liệu để chiếm đoạt tài sản: xem xét thêm tội độc lập (Điều 341 BLHS)",
+    "Bỏ lọt tội phạm, người phạm tội",
+  ],
+  "tb-15-2020-vc2": [
+    "Cố ý gây thương tích “có tính chất côn đồ”: áp dụng sai khung hình phạt",
+    "Tách hành vi gây thương tích cho người thứ hai",
+  ],
+  "tb-13-2020-vc2": [
+    "Làm giả giấy tờ của chồng, đồng nghiệp để thế chấp vay tiền: bỏ lọt tội làm giả tài liệu",
+    "Áp dụng thiếu tình tiết tăng nặng, giảm nhẹ",
+  ],
+  "tb-4-2019-vc1": [
+    "Hai bên xô xát: khi nào vượt quá giới hạn phòng vệ chính đáng, khi nào là giết người",
+  ],
+  "tb-3-2019-tbrkn": [
+    "Mua bán ma túy: khi nào phải giám định hàm lượng (nghi pha trộn chất khác)",
+    "Kháng nghị phúc thẩm để bảo vệ quan điểm truy tố của Viện kiểm sát",
+  ],
+  "tb-5-2019-vc2": [
+    "Dùng dao rựa chém vào đầu vì mâu thuẫn nhỏ: “Cố ý gây thương tích” hay “Giết người”",
+    "Trách nhiệm của Kiểm sát viên khi án bị hủy",
+  ],
+  "tb-3-2019-vc2": [
+    "Hiếp dâm: khi nào được coi là phạm tội chưa đạt (Điều 15, khoản 3 Điều 57 BLHS)",
+  ],
+  "tb-4-2019-vc2": [
+    "Bị cáo dùng tên, lý lịch của người khác: xác định sai chủ thể của tội phạm",
+    "Giám định để xác định nhân thân người phạm tội",
+  ],
+  "tb-2-2019-vc1": [
+    "Tòa án căn cứ hàm lượng tinh chất ma túy để chuyển khung hình phạt (Điều 251 BLHS)",
+  ],
+  "tb-2-2019-vc2": [
+    "Làm giả giấy chứng nhận quyền sử dụng đất để lừa đảo: bỏ lọt tội làm giả tài liệu",
+  ],
+  "tb-56-2019-vc1": [
+    "Tổng hợp lỗi qua kiểm sát hồ sơ, bản án hình sự: vật chứng là điện thoại, giấy tờ giả",
+    "Bỏ sót “phạm tội có tính chất chuyên nghiệp”",
+    "Khi nào được áp dụng tình tiết “người phạm tội tự thú”",
+  ],
+  "tb-51-2019-vc1": [
+    "Vận chuyển ma túy khối lượng rất lớn, mang theo súng đạn: mức hình phạt theo khoản 4 Điều 250 BLHS",
+  ],
+  "tb-50-2019-vc1": [
+    "Tàng trữ nhiều loại ma túy: quy đổi khối lượng để quyết định hình phạt (Nghị quyết 01/2001/NQ-HĐTP)",
+    "Áp dụng BLHS 1999 cho hành vi trước 01/01/2018",
+  ],
+  "tb-46-2019-vc1": [
+    "Gây tai nạn rồi tiếp tục cho xe cán qua nạn nhân: xác định khung hình phạt tội giết người",
+    "Kháng nghị tăng hình phạt",
+  ],
+  "tb-92-2019-vc2": [
+    "Dùng dao chém vào vùng trọng yếu: “Cố ý gây thương tích” hay “Giết người”",
+  ],
+  "tb-89-2019-vc2": [
+    "Phân biệt “Cố ý gây thương tích” với “Giết người”; hậu quả của việc định sai tội danh",
+  ],
+  "tb-35-2019-vc1": [
+    "Cách tính thời hạn tạm giữ, tạm giam để trừ vào hình phạt",
+    "Trách nhiệm phát hiện vi phạm ở cấp phúc thẩm",
+  ],
+  "tb-30-2019-vc1": [
+    "Tổng hợp hình phạt của nhiều bản án: tổng hợp lại bản án đã được tổng hợp",
+    "Trách nhiệm kiểm sát bản án của cấp huyện, cấp tỉnh",
+  ],
+  "tb-31-2019-vc1": [
+    "Đánh bạc: cấp phúc thẩm chuyển từ phạt tù sang cải tạo không giam giữ",
+  ],
+  "tb-33-2019-vc1": [
+    "Cố ý gây thương tích “có tính chất côn đồ”, tỷ lệ 42%: áp dụng khoản 2 hay khoản 3 Điều 134 BLHS",
+    "Cho hưởng án treo",
+  ],
+  "tb-32-2019-vc1": [
+    "Mua bán ma túy: trường hợp không phải giám định hàm lượng",
+    "Kháng nghị phúc thẩm về khung hình phạt",
+  ],
+  "tb-74-2019-vc2": [
+    "Nhận hối lộ trong vụ án khai thác rừng trái phép: làm rõ thiệt hại để áp dụng tình tiết định khung",
+    "Đồng phạm đưa hối lộ chưa được xem xét; hủy án để điều tra lại",
+  ],
+  "tb-72-2019-vc2": [
+    "Đâm, chém nhiều nhát vào vùng trọng yếu, bị hại không chết: “Giết người” hay “Cố ý gây thương tích”",
+    "Bỏ lọt người phạm tội",
+  ],
+  "tb-73-2019-vc2": [
+    "Đâm thấu ổ bụng, gãy cán dao: “Giết người” hay “Cố ý gây thương tích”",
+  ],
+  "tb-27-2019-vc1": [
+    "Giết nhiều người: bỏ sót hành vi giết người đối với một bị hại",
+    "Xác định tuổi bị hại để áp dụng tình tiết “giết người dưới 16 tuổi”",
+  ],
+  "tb-26-2019-vc1": [
+    "Mua bán trẻ em: tách vụ án khi đồng phạm bỏ trốn, sau đó bị bắt",
+    "Dấu hiệu bỏ lọt người phạm tội",
+  ],
+  "tb-23-2019-vc1": [
+    "Dùng điện thoại nhận số đề: “Đánh bạc” hay “Tổ chức đánh bạc”",
+    "Thế nào là “quy mô lớn” (Nghị quyết 01/2010/NQ-HĐTP)",
+  ],
+  "tb-22-2019-vc1": [
+    "Phạm tội mới khi bản án trước chưa có hiệu lực: có phải tái phạm",
+    "Căn cứ xác định tái phạm, tái phạm nguy hiểm",
+  ],
+  "tb-20-2019-vc1": [
+    "Vợ lừa đảo, chồng ký giấy biên nhận tiền: có phải đồng phạm",
+    "Bỏ lọt tội phạm, hủy án để điều tra lại",
+  ],
+  "tb-17-2019-vc1": [
+    "Vi phạm quy định về cho vay: xác định tội danh, số tiền thiệt hại",
+    "Trách nhiệm của cán bộ ngân hàng khi duyệt vay vượt thẩm quyền, không thẩm định tài sản",
+  ],
+  "tb-44-2019-vc2": [
+    "Thuê xe rồi chiếm đoạt: mức hình phạt, quyết định hình phạt dưới khung",
+  ],
+  "tb-42-2019-vc2": [
+    "Phân biệt “Cưỡng đoạt tài sản” với “Cướp tài sản”",
+    "Bỏ lọt hành vi phạm tội",
+  ],
+  "tb-43-2019-vc2": [
+    "Tai nạn giao thông làm chết người, lỗi hoàn toàn thuộc bị cáo: mức hình phạt ở cấp phúc thẩm",
+  ],
+  "tb-45-2019-vc2": [
+    "Áp dụng Điều 47 BLHS 1999 để xử dưới khung không đúng",
+    "Đánh giá nhân thân, vai trò trong án cướp, trộm cắp tài sản",
+  ],
+  "tb-12-2019-vc1": [
+    "Hiếp dâm người dưới 16 tuổi nhiều lần: quyết định hình phạt dưới khung",
+  ],
+  "tb-41-2019-vc2": [
+    "Trộm cắp tài sản có chuẩn bị công cụ, phân công vai trò: tình tiết “có tổ chức”",
+    "Áp dụng sai khung hình phạt",
+  ],
+  "tb-38-2019-vc2": [
+    "Đánh bạc, tổ chức đánh bạc: cho hưởng án treo không đủ điều kiện",
+  ],
+  "tb-37-2019-vc2": [
+    "Cố ý gây thương tích có tính chất băng nhóm: phân hóa vai trò, hình phạt dưới khung",
+    "Miễn trách nhiệm hình sự không đúng",
+  ],
+  "tb-36-2019-vc2": [
+    "Cố ý gây thương tích: cho người khởi xướng, bỏ trốn bị truy nã hưởng án treo",
+    "Áp dụng Điều 60 BLHS 1999",
+  ],
+  "tb-26-2019-vc2": [
+    "Phân biệt “Cố ý gây thương tích” với “Giết người”",
+    "Trách nhiệm kháng nghị của Viện kiểm sát cấp tỉnh",
+  ],
+  "tb-6-2019-vc1": [
+    "Xử “Cố ý gây thương tích” đối với hành vi có dấu hiệu giết người",
+    "Kháng nghị giám đốc thẩm qua kiểm sát bản án",
+  ],
+  "tb-6-2019-vc3": [
+    "Tổng hợp hình phạt đối với người dưới 18 tuổi phạm nhiều tội, có nhiều bản án (Điều 103, 104 BLHS)",
+    "Trách nhiệm phát hiện vi phạm của Viện kiểm sát các cấp",
+  ],
+  "tb-5-2019-vc3": [
+    "Xe mô tô đi đến sòng bạc, gửi ở ngoài: có được tịch thu (Điều 47 BLHS)",
+  ],
+  "tb-4-2019-vc3": [
+    "Cấp phúc thẩm chuyển tội danh từ “Cướp tài sản” sang “Trộm cắp tài sản”",
+  ],
+  "tb-13-2019-vc2": [
+    "Giết người có tính chất côn đồ: mức hình phạt khi cho rằng bị hại cũng có lỗi",
+    "Phân biệt “tự thú” với “đầu thú”",
+  ],
+  "tb-5-2019-vc1": [
+    "Gây thương tích rất nặng ở vùng đầu: “Cố ý gây thương tích” hay “Giết người”",
+    "Kháng nghị giám đốc thẩm về tội danh",
+  ],
+  "tb-3-2019-tbrkn-2": [
+    "Tàng trữ ma túy: miễn trách nhiệm hình sự không đúng quy định",
+    "Khi nào phải giám định hàm lượng ma túy",
+  ],
+  "tb-1-2018-vc3": [
+    "Không chấp hành hiệu lệnh giao thông: chống người thi hành công vụ hay vi phạm quy định giao thông",
+  ],
+  "tb-1-2018-vc2": [
+    "Nộp tiền phạt bổ sung có phải tình tiết mới để giảm hình phạt ở cấp phúc thẩm",
+    "Đề nghị mức án của Kiểm sát viên",
+  ],
+  "tb-59-2018-vc1": [
+    "Gây rối trật tự công cộng: cấp phúc thẩm cho hưởng án treo khi bị cáo đều có tiền án",
+    "Nộp tiền bồi thường của vụ án cũ khi chờ xét xử; đánh giá nhân thân",
+  ],
+  "tb-54-2018-vc1": [
+    "Giết người khi bị hại có hành vi trái pháp luật trước: khoản 1 hay khoản 2 Điều 93 BLHS 1999",
+    "Chất lượng kháng nghị phúc thẩm",
+  ],
+  "tb-52-2018-vc1": [
+    "Thờ cúng liệt sĩ có là tình tiết giảm nhẹ",
+    "Cách xác minh, thu thập tài liệu về người thờ cúng liệt sĩ",
+  ],
+  "tb-50-2018-vc1": [
+    "Bị cáo khai bị đánh, ép nhận tội: thiếu sót khi thu thập chứng cứ",
+    "Khám xét có ghi hình nhưng biên bản không ghi",
+  ],
+  "tb-49-2018-vc1": [
+    "Đánh bạc: áp dụng “phạm tội lần đầu, ít nghiêm trọng” cho người từng bị kết án",
+    "Quyết định hình phạt đối với người chủ mưu, cầm đầu",
+  ],
+  "tb-48-2018-vc1": [
+    "Phân biệt “Tham ô tài sản” với “Cố ý làm trái quy định về quản lý kinh tế” ở quỹ tín dụng",
+  ],
+  "tb-47-2018-vc1": [
+    "Giết người trong trạng thái tinh thần bị kích động mạnh: những tình tiết phải làm rõ",
+    "Xác định hiện trường, khoảng cách, diễn biến rượt đuổi",
+  ],
+  "tb-59-2018-vc2": [
+    "Đánh, chặn giữ bị hại khi đồng bọn đang đâm: đồng phạm giết người hay cố ý gây thương tích",
+  ],
+  "tb-42-2018-vc1": [
+    "Áp dụng đồng thời tình tiết giảm nhẹ của BLHS 1999 và BLHS 2015",
+    "Mua bán ma túy: mức hình phạt theo vai trò",
+  ],
+  "tb-47-2018-vc2": [
+    "Giết người: lời khai nhận tội mâu thuẫn với kết luận giám định, hiện trường",
+    "Những thiếu sót cấp phúc thẩm không bổ sung được",
+  ],
+  "tb-45-2018-vc2": [
+    "Lừa đảo kèm làm giả con dấu, tài liệu: bỏ lọt tội phạm",
+  ],
+  "tb-36-2018-vc2": [
+    "Đánh vào vùng xung yếu làm chết người: “Cố ý gây thương tích” hay “Giết người”",
+  ],
+  "tb-39-2018-vc1": [
+    "Quy đổi khối lượng ma túy để truy tố",
+    "Áp dụng quy định có lợi khi BLHS 2015 thay BLHS 1999",
+  ],
+  "tb-23-2018-vc3": [
+    "Mua bán người có tổ chức: người môi giới, làm giả giấy tờ cho nạn nhân bị bỏ lọt",
+    "Phân tích vai trò từng người ở giai đoạn kiểm sát điều tra",
+  ],
+  "tb-27-2018-vc1": [
+    "Lừa đảo hứa xin chuyển công tác: cho hưởng án treo không đúng (Điều 60 BLHS 1999, Nghị quyết 01/2013/NQ-HĐTP)",
+  ],
+  "tb-25-2018-vc1": [
+    "Án ma túy có đồng phạm: xác định vai trò, mức hình phạt",
+    "Trách nhiệm kháng nghị phúc thẩm",
+  ],
+  "tb-17-2018-vc1": [
+    "Chém nhiều nhát vào mặt, đầu người đang ngủ: xác định tội danh",
+    "Các tình tiết chưa được điều tra làm rõ",
+  ],
+  "tb-3-2018-vc3": [
+    "Xác định tiền, hiện vật dùng để đánh bạc",
+    "Bỏ lọt người tham gia đánh bạc",
+  ],
+  "tb-7-2018-vc3": [
+    "Vi phạm giao thông đường bộ: áp dụng sai khoản của Điều 202 BLHS 1999",
+    "Cho hưởng án treo",
+  ],
+  "tb-7-2018-vc2": [
+    "Bỏ lọt tội danh; tình tiết “lợi dụng chức vụ, quyền hạn để phạm tội”",
+    "Xử dưới khung khi chỉ có một tình tiết giảm nhẹ (Điều 47 BLHS 1999)",
+  ],
+  "tb-1-2018-vc3-2": [
+    "Mua bán ma túy: không xác minh lai lịch người mua, người bán theo lời khai",
+    "Dấu hiệu bỏ lọt người phạm tội",
+  ],
+  "tb-3-2017-vc1": [
+    "Nhựa thuốc phiện thể rắn: có quy đổi theo hàm lượng Morphine",
+    "Kháng nghị phúc thẩm án ma túy",
+  ],
+  "tb-2-2017-vc1": [
+    "Bản án không tuyên nội dung đã biểu quyết trong biên bản nghị án",
+    "Hình phạt bổ sung là phạt tiền trong án ma túy",
+  ],
+  "tb-57-2017-vc1": [
+    "Các dạng vi phạm dẫn đến tái thẩm: xác định sai lai lịch bị can, bị cáo",
+    "Hồ sơ xác minh thi hành án dân sự sai sự thật khi xét giảm nghĩa vụ",
+  ],
+  "tb-51-2017-vc1": [
+    "Gây thiệt hại tài sản và vô ý làm chết người: quyết định hình phạt khi phạm hai tội",
+  ],
+  "tb-43-2017-kn": [
+    "Bán ma túy nhiều lần trong thời gian dài: ba tình tiết định khung ở khoản 2 Điều 194 BLHS 1999",
+    "Đánh giá mức hình phạt",
+  ],
+  "tb-44-2017-kn": [
+    "Bị cáo đang chấp hành án tù chung thân phạm tội khác: thẩm quyền xét xử, tổng hợp hình phạt (Nghị quyết 02/2010/NQ-HĐTP)",
+    "Đính chính bản án: những sai sót nào được đính chính",
+  ],
+  "tb-45-2017-hs": [
+    "Phân biệt “Giao cấu với trẻ em” với “Dâm ô với trẻ em”",
+    "Rút bớt tài liệu trong hồ sơ",
+    "Quyền được bảo vệ của bị hại chưa thành niên",
+  ],
+  "tb-46-2017-vc2": [
+    "Đánh bạc: “tái phạm nguy hiểm” là tình tiết định khung hay tăng nặng (Điều 248 BLHS 1999)",
+  ],
+  "tb-47-2017-vc2": [
+    "Áp dụng sai “phạm tội lần đầu thuộc trường hợp ít nghiêm trọng”",
+    "Xử dưới khung khi chỉ có một tình tiết giảm nhẹ (Điều 47 BLHS 1999)",
+  ],
+  "tb-37-2017-vc2": [
+    "Cướp tài sản: bỏ sót tình tiết định khung",
+    "Xử dưới khung khi chỉ có một tình tiết giảm nhẹ",
+  ],
+  "tb-31-2017-vc3": [
+    "Giết người: không đối chất, thực nghiệm điều tra theo yêu cầu điều tra bổ sung",
+    "Làm rõ bị hại có lỗi hay không để định khung",
+  ],
+  "tb-25-2017-vc1": [
+    "Giết người: bỏ sót bị hại không được đưa vào tham gia tố tụng",
+    "Áp dụng tình tiết “giết nhiều người”",
+  ],
+  "tb-18-2017-vc1": [
+    "Mua bán phụ nữ: tình tiết “để đưa ra nước ngoài” (Điều 119 BLHS 1999)",
+    "Nơi cư trú không rõ ràng và điều kiện án treo",
+  ],
+  "tb-21-2017-vc1": [
+    "Lừa đảo: không truy tố, miễn trách nhiệm hình sự với hành vi đã bị ngăn chặn",
+    "Tịch thu tiêu hủy vật chứng là kim loại có giá trị",
+  ],
+  "tb-17-2017-vc3": [
+    "Bị cáo kháng cáo xin tăng hình phạt cho chính mình: cấp phúc thẩm có được tăng",
+  ],
+  "tb-16-2017-vc3": [
+    "Cố ý làm hư hỏng tài sản: mức thiệt hại là dấu hiệu bắt buộc",
+    "Không lập biên bản, thu giữ vật chứng để định giá",
+  ],
+  "tb-10-2017-vc3": [
+    "Truy tố, xét xử hành vi chưa được khởi tố",
+    "Kinh doanh trái phép: áp dụng quy định có lợi khi điều luật xóa bỏ tội phạm",
+  ],
+  "tb-8-2017-vc1": [
+    "Làm giả 02 tài liệu giống nhau cùng một lúc: có phải “phạm tội nhiều lần” (Điều 267 BLHS 1999)",
+    "Nội dung kháng nghị thiếu đề nghị về hình phạt",
+  ],
+  "tb-4-2017-vc1": [
+    "Dùng kiếm đuổi đánh người nghi trộm chó: “Cố ý gây thương tích” hay “Giết người”",
+  ],
+  "tb-5-2017-vc1": [
+    "Trộm cắp tài sản, bị cáo kêu oan: mâu thuẫn trong lời khai, đối chất chưa được làm rõ",
+  ],
+  "tb-2-2017-vc1-2": [
+    "Đánh bạc dưới 5.000.000 đồng khi BLHS 2015 nâng mức định tội: có được đình chỉ vụ án",
+  ],
+  "tb-154-2016-vc3": [
+    "Mua bán heroin nhiều lần nhưng không giám định được hàm lượng: áp dụng khoản nào của Điều 194 BLHS 1999",
+    "Bỏ lọt hành vi phạm tội",
+  ],
+  "tb-155-2016-vc3": [
+    "Mua xe do phạm tội mà có, xe đã trả bị hại: có buộc nộp tiền thu lợi bất chính",
+  ],
+  "tb-10-2015-vkscc": [
+    "Lừa đảo qua chơi hụi: chưa làm rõ cách thức, số tiền chiếm đoạt từng kỳ",
+    "Giao cấu với trẻ em: bỏ lọt người phạm tội",
+    "Vi phạm thủ tục tố tụng dẫn đến hủy án",
+  ],
+  "tb-608-2026-vkstc": [
+    "Nhận thức, áp dụng Điều 324 BLHS và Nghị quyết 03/2019/NQ-HĐTP về tội rửa tiền",
+    "Đình chỉ án rửa tiền và việc thẩm định án đình chỉ",
+  ],
+  "tb-50-2026-vkstc": [
+    "Đã xử phạt hành chính hành vi sử dụng ma túy, sau đó xử lý hình sự về tổ chức sử dụng",
+    "Nguyên tắc một hành vi chỉ bị xử lý một lần",
+  ],
+  "tb-397-2026-vkstc": [
+    "Bắt buộc chữa bệnh: trường hợp chỉ hạn chế khả năng nhận thức, điều khiển hành vi",
+    "Chậm đưa người vào cơ sở điều trị; chậm trưng cầu giám định sau điều trị",
+  ],
+  "tb-190-2024-vkstc": [
+    "Quyết định bắt buộc chữa bệnh không đúng quy định, chỉ định sai cơ sở điều trị",
+    "Chậm đưa người bệnh đi điều trị; hủy bỏ quyết định",
+  ],
+  "tb-121-2024-vkstc": [
+    "Người bị tạm giam phạm tội mới trong cơ sở giam giữ: trách nhiệm kiểm sát",
+    "Chế độ thông tin, báo cáo",
+  ],
+  "tb-20-2024-vkstc": [
+    "Kết quả trực tiếp kiểm sát Nhà tạm giữ Công an cấp huyện năm 2023",
+    "Xác định vi phạm chưa chính xác, kiến nghị không được chấp nhận",
+  ],
+  "tb-250-2023-vkstc": [
+    "Miễn chấp hành án phạt tù do bệnh hiểm nghèo: điều kiện, căn cứ “không còn nguy hiểm cho xã hội”",
+    "Bị án tự ý rời nơi cư trú",
+  ],
+  "tb-235-2023-vkstc": [
+    "Kiểm sát việc đề nghị, xét giảm thời hạn chấp hành án phạt tù: các thiếu sót thường gặp",
+    "Thực hiện quyền yêu cầu, kiến nghị, kháng nghị",
+  ],
+  "tb-227-2023-vkstc": [
+    "Bắt buộc chữa bệnh: dùng công văn thay quyết định trưng cầu giám định",
+    "Rà soát, hủy bỏ các trường hợp áp dụng không đúng",
+  ],
+  "tb-875-2019-vkstc": [
+    "Trực tiếp kiểm sát việc tạm giữ, tạm giam: lỗi trong quyết định, lệnh",
+    "Kết luận, kiến nghị viện dẫn văn bản đã hết hiệu lực",
+  ],
+  "tb-711-2019-vkstc": [
+    "Tòa án chậm gửi bản án, chưa ra quyết định thi hành án: trách nhiệm kiểm sát",
+    "Phối hợp giữa các phòng, mở sổ theo dõi bản án có hiệu lực",
+  ],
+  "tb-381-2017-vkstc": [
+    "Trực tiếp kiểm sát trại tạm giam: bố cục, chất lượng kết luận kiểm sát",
+    "Không phát hiện được vi phạm, kháng nghị, kiến nghị",
+  ],
+  "tb-24-2024-vc1": [
+    "Làm giả giấy khen, tài liệu để được giảm nhẹ, hoãn, miễn, giảm án",
+    "Kiểm tra tính xác thực của tài liệu",
+  ],
+  "tb-3-2024-vc1": [
+    "Xếp loại chấp hành án không đúng khi đề nghị giảm thời hạn (Thông tư 103/2021/TT-BCA)",
+    "Trách nhiệm kiểm sát việc xét giảm",
+  ],
+  "tb-1-2018-vc1": [
+    "Thời hạn, cách tính thời hạn kháng nghị quyết định giảm thời hạn chấp hành án phạt tù",
+  ],
 };
