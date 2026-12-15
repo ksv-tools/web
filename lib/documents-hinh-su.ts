@@ -7,6 +7,13 @@ import type { DocTypeId, Effect, FieldId, GroupId, IssuerId, LegalDoc } from "./
 
 /** Văn bản đã có file toàn văn và nguồn của file. */
 const FILES: Record<string, string> = {
+  "so-tay-xnc-iuu-vu-khi-2026-vkstc": "Trang nghiệp vụ nvks.vksndtc.gov.vn",
+  "qd-359-2020-vkstc": "Trang nghiệp vụ nvks.vksndtc.gov.vn",
+  "qd-358-2025-vkstc": "Trang nghiệp vụ nvks.vksndtc.gov.vn",
+  "qd-46-2017-vkstc": "Trang nghiệp vụ nvks.vksndtc.gov.vn",
+  "ct-3-2017-vkstc": "Trang nghiệp vụ nvks.vksndtc.gov.vn",
+  "ct-5-2026-vkstc": "Trang nghiệp vụ nvks.vksndtc.gov.vn",
+  "hd-27-2026-vkstc": "Trang nghiệp vụ nvks.vksndtc.gov.vn",
   "tl-giai-dap-thqct-ksxx-2020-vkstc": "Tài liệu do người quản trị cung cấp",
   "gd-ma-tuy-2019-2020-vkstc": "Bản chữ nhận dạng từ văn bản gốc, đã viết tắt họ tên",
   "tb-99-2019-p8-ninh-binh": "Bản chữ nhận dạng từ văn bản gốc, đã viết tắt họ tên",
@@ -1590,6 +1597,10 @@ const ROWS: Row[] = [
   ["tb-2-2020-p2-ninh-binh", "quy-che", "Rút kinh nghiệm kiểm sát việc áp dụng, thay đổi, hủy bỏ biện pháp ngăn chặn: không dùng tạm giam thay thế tạm giữ (02/TB-P2, Ninh Bình 2020)", "02/TB-P2", "Rút kinh nghiệm trong công tác kiểm sát việc áp dụng, thay đổi, hủy bỏ các biện pháp ngăn chặn", "2020-10-15", "dia-phuong", "khac", undefined, "Bản chữ nhận dạng, họ tên người trong vụ án đã được viết tắt.", "Phòng 2 – VKSND tỉnh Ninh Bình"],
   ["gd-ma-tuy-2019-2020-vkstc", "huong-dan", "Giải đáp vướng mắc về pháp luật và giải quyết các vụ án về tội phạm ma túy năm 2019–2020 (VKSND tối cao)", "", "GIẢI ĐÁP VƯỚNG MẮC VỀ PHÁP LUẬT VÀ GIẢI QUYẾT CÁC VỤ ÁN VỀ TỘI PHẠM MA TÚY NĂM 2019-2020", "2020", "vksndtc", "giai-dap", undefined, "Bản chữ nhận dạng, họ tên người trong vụ án đã được viết tắt.", "Văn phòng và Vụ Pháp chế và Quản lý khoa học – VKSND tối cao"],
   ["tl-giai-dap-thqct-ksxx-2020-vkstc", "huong-dan", "Tài liệu giải đáp khó khăn, vướng mắc trong thực hành quyền công tố, kiểm sát xét xử các vụ án hình sự (Hội nghị tập huấn VKSND tối cao 2020)", "", "Tài liệu giải đáp về những khó khăn, vướng mắc – Hội nghị tập huấn công tác thực hành quyền công tố và kiểm sát xét xử các vụ án hình sự (Vụ 7, Vụ 14)", "2020", "vksndtc", "giai-dap", undefined, "", "Vụ 7, Vụ 14 – VKSND tối cao"],
+  ["ct-5-2026-vkstc", "khac", "Chỉ thị tăng cường công tác kiến nghị trong ngành Kiểm sát (05/CT-VKSTC, 2026)", "05/CT-VKSTC", "Tăng cường công tác kiến nghị trong ngành Kiểm sát nhân dân", "2026-05-19", "vksndtc", "khac", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["ct-3-2017-vkstc", "khac", "Chỉ thị tăng cường thỉnh thị, trả lời thỉnh thị, giải đáp vướng mắc, thông báo rút kinh nghiệm (03/CT-VKSTC, 2017)", "03/CT-VKSTC", "Tăng cường việc thỉnh thị, trả lời thỉnh thị, hướng dẫn, giải đáp vướng mắc, thông báo rút kinh nghiệm trong công tác thực hành quyền công tố, kiểm sát hoạt động tư pháp", "2017-12-28", "vksndtc", "khac", undefined, "Trình tự thỉnh thị hiện thực hiện theo Quy định kèm Quyết định 69 năm 2026.", "Viện kiểm sát nhân dân tối cao"],
+  ["qd-46-2017-vkstc", "khac", "Quy tắc ứng xử của Kiểm sát viên tại phiên tòa, phiên họp của Tòa án (46/QĐ-VKSTC, 2017)", "46/QĐ-VKSTC", "Ban hành Quy tắc ứng xử của Kiểm sát viên khi thực hành quyền công tố, kiểm sát hoạt động tư pháp tại phiên tòa, phiên họp của Tòa án", "2017-02-20", "vksndtc", "quy-che", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["so-tay-xnc-iuu-vu-khi-2026-vkstc", "huong-dan", "Sổ tay kỹ năng giải quyết án xuất nhập cảnh, khai thác thủy sản bất hợp pháp (IUU), vũ khí quân dụng, vật liệu nổ (Vụ 1 VKSND tối cao, 2026)", "", "Sổ tay Kỹ năng, kinh nghiệm THQCT và KS việc giải quyết các vụ án, vụ việc liên quan đến hoạt động xuất nhập cảnh; khai thác thủy sản bất hợp pháp, không báo cáo, không theo quy định (IUU) và vũ khí quân dụng, vật liệu nổ", "2026-12-09", "vksndtc", "huong-dan", undefined, "Tài liệu lưu hành nội bộ. Bản chữ dựng lại, họ tên người trong vụ án đã được viết tắt.", "Viện kiểm sát nhân dân tối cao"],
 ];
 
 /** Lĩnh vực Thi hành án hình sự: thi hành án, tạm giữ, tạm giam, tha tù, đặc xá... */
@@ -1694,6 +1705,7 @@ const ROWS_THA: Row[] = [
   ["tb-294-2020-vkstc", "quy-che", "Rút kinh nghiệm phát hiện, xử lý vi phạm trong quyết định, tổng hợp hình phạt (294/TB-VKSTC, 2020)", "294/TB-VKSTC", "Rút kinh nghiệm về việc phát hiện, xử lý vi phạm trong quyết định, tổng hợp hình phạt", "2020-04-29", "vksndtc", "khac", undefined, "Bản chữ nhận dạng, họ tên người trong vụ án đã được viết tắt.", "Viện kiểm sát nhân dân tối cao"],
   ["cv-2993-2020-vkstc", "huong-dan", "Trả lời thỉnh thị: trừ thời hạn chấp hành án đối với trường hợp bị hủy quyết định bắt buộc chữa bệnh, bỏ trốn (2993/VKSTC-V8, 2020)", "2993/VKSTC-V8", "V/v trả lời thỉnh thị việc trừ thời hạn chấp hành án phạt tù đối với các trường hợp bị hủy quyết định bắt buộc chữa bệnh, bỏ trốn", "2020-07-15", "vksndtc", "giai-dap", undefined, "Bản chữ nhận dạng, họ tên người trong vụ án đã được viết tắt.", "Viện kiểm sát nhân dân tối cao"],
   ["tb-99-2019-p8-ninh-binh", "quy-che", "Rút kinh nghiệm tồn tại trong công tác kiểm sát thi hành án hình sự năm 2019 (99/TB-P8, Ninh Bình)", "99/TB-P8", "Rút kinh nghiệm tồn tại trong công tác kiểm sát việc thi hành án hình sự năm 2019", "2019-11-18", "dia-phuong", "khac", undefined, "Bản chữ nhận dạng, họ tên người trong vụ án đã được viết tắt.", "Phòng 8 – VKSND tỉnh Ninh Bình"],
+  ["hd-27-2026-vkstc", "huong-dan", "Hướng dẫn kiểm sát giam giữ, thi hành án hình sự khi áp dụng BLHS, BLTTHS 2026 (27/HD-VKSTC, 2026)", "27/HD-VKSTC", "Triển khai thực hiện quy định của BLHS, BLTTHS năm 2026 trong công tác kiểm sát giam giữ và thi hành án hình sự", "2026-12-15", "vksndtc", "huong-dan", undefined, "", "Viện kiểm sát nhân dân tối cao"],
 ];
 
 /** Văn bản không thuộc lĩnh vực hình sự (mục "Văn bản khác"). */
@@ -1702,6 +1714,8 @@ const ROWS_KHAC: Row[] = [
   ["tt-14-2026-vkstc", "thong-tu", "Thông tư quy định thời hạn lưu trữ hồ sơ, tài liệu trong Viện kiểm sát nhân dân (14/2026/TT-VKSTC)", "14/2026/TT-VKSTC", "Quy định thời hạn lưu trữ hồ sơ, tài liệu trong Viện kiểm sát nhân dân", "2026-09-18", "vksndtc", "thong-tu", undefined, "", "Viện kiểm sát nhân dân tối cao"],
   ["tb-102-2026-vkstc", "khac", "Kết luận của Viện trưởng VKSNDTC tại Hội nghị sơ kết 6 tháng đầu năm 2026 (102/TB-VKSTC)", "102/TB-VKSTC", "Ý kiến chỉ đạo của Viện trưởng VKSND tối cao tại Hội nghị sơ kết công tác 6 tháng đầu năm 2026 ngành Kiểm sát nhân dân", "2026-04-24", "vksndtc", "khac", undefined, "", "Viện kiểm sát nhân dân tối cao"],
   ["qd-337-2025-vkstc", "khac", "Quy định tạm thời phân công giải quyết đơn đề nghị giám đốc thẩm, tái thẩm tại VKSNDTC (337/QĐ-VKSTC)", "337/QĐ-VKSTC", "Ban hành Quy định tạm thời về việc phân công giải quyết đơn đề nghị, văn bản yêu cầu, kiến nghị, thông báo đối với bản án, quyết định của Tòa án đã có hiệu lực pháp luật theo thủ tục giám đốc thẩm, tái thẩm tại Viện kiểm sát nhân dân tối cao", "2025-09-04", "vksndtc", "khac", undefined, "", "Viện kiểm sát nhân dân tối cao"],
+  ["qd-358-2025-vkstc", "khac", "Quyết định ban hành Hệ thống chỉ tiêu thống kê nghiệp vụ, chế độ báo cáo thống kê ngành Kiểm sát (358/QĐ-VKSTC, 2025)", "358/QĐ-VKSTC", "Ban hành Hệ thống chỉ tiêu thống kê đánh giá nghiệp vụ và quy định về Chế độ báo cáo thống kê nghiệp vụ trong ngành Kiểm sát nhân dân", "2025-09-23", "vksndtc", "khac", undefined, "Thay Quyết định 140/QĐ-VKSTC ngày 01/4/2025. File chỉ có quyết định, không kèm hệ thống chỉ tiêu, biểu mẫu.", "Viện kiểm sát nhân dân tối cao"],
+  ["qd-359-2020-vkstc", "khac", "Hệ thống mẫu sổ nghiệp vụ trong ngành Kiểm sát (359/QĐ-VKSTC, 2020)", "359/QĐ-VKSTC", "Ban hành Hệ thống mẫu sổ nghiệp vụ trong ngành Kiểm sát nhân dân", "2020-10-07", "vksndtc", "khac", undefined, "File gồm quyết định và danh mục 66 mẫu sổ, không kèm từng mẫu.", "Viện kiểm sát nhân dân tối cao"],
 ];
 
 const toDocs = (field: FieldId, rows: Row[]): LegalDoc[] =>
