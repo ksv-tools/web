@@ -102,7 +102,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 0. **2026-12-15 — Nhập 7 văn bản từ `vb mới`, viết "Nội dung chính" cho 555 văn bản còn thiếu** (commit fc06916, 8aac29b).
    Mọi văn bản hình sự nay đều có "Nội dung chính". 6 công khai (HD 27/2026, CT 05/2026, CT 03/2017, QĐ 46/2017, 358/2025,
-   359/2020); 1 nội bộ `so-tay-xnc-iuu-vu-khi-2026-vkstc`: **file chưa tải lên Sheet** (cần đăng nhập `/quan-tri`).
+   359/2020); 1 nội bộ `so-tay-xnc-iuu-vu-khi-2026-vkstc`: đã tải lên Sheet, đã mở thử trên trang thật.
    - "Nội dung chính" viết từ trích đoạn và phần "vấn đề cần rút kinh nghiệm", không đọc toàn văn từng văn bản; đã dò máy với
      toàn văn, đọc lại gần 100 văn bản khớp thấp, sửa 17. Vẫn có thể còn ý lệch: gặp thì sửa ở `lib/doc-points.ts`.
    - "Nội dung chính" của văn bản nội bộ (306) cũng hiện công khai, chỉ ở dạng tiêu đề, không nêu kết luận, không tên người.
