@@ -2,6 +2,12 @@
 
 Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất ở trên). Chi tiết từng thay đổi: `git log`.
 
+## 2026-12-11
+
+- **2026-12-11 — Lượt xem công cụ, lượt truy cập web: XONG, Apps Script phiên bản 18** (commit 39e2cb9). Thẻ công cụ hiện
+   "N lượt xem", chân trang hiện "Lượt truy cập: N" (`components/Views.tsx`, action `luot-xem`, số lưu ở Thuộc tính tập lệnh
+   `VIEW_COUNT`, đếm từ 0 ngày 11/12/2026). Mỗi phiên trình duyệt tính 1 lượt truy cập và 1 lượt xem mỗi công cụ. Đã thử thật trên ksvtools.io.vn.
+
 ## 2026-12-09
 
 - **2026-12-09 — Góp ý về công cụ: XONG, Apps Script phiên bản 17** (web commit 20afbef). Nút "Góp ý" ở `/cong-cu` và cuối
