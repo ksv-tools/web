@@ -107,7 +107,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
      toàn văn, đọc lại gần 100 văn bản khớp thấp, sửa 17. Vẫn có thể còn ý lệch: gặp thì sửa ở `lib/doc-points.ts`.
    - "Nội dung chính" của văn bản nội bộ (306) cũng hiện công khai, chỉ ở dạng tiêu đề, không nêu kết luận, không tên người.
    - Không đăng: TTLT 03/2023, QĐ 139/2020, QĐ 140/2025, KH 122/2020 (đã bị thay). QĐ 405/2026 (khung kiến trúc số): bản đầy đủ
-     ghi "Lưu hành nội bộ ngành", có chi tiết mạng, an ninh; **chờ người dùng quyết**.
+     ghi "Lưu hành nội bộ ngành", có chi tiết mạng, an ninh; người dùng quyết **bỏ hẳn** (15/12/2026).
 1. **2026-12-14 — Đăng 22 văn bản từ thư mục `D:\MINH\06. LINH TINH\Thông báo rút kinh nghiệm - Giải đáp`: XONG**
    (commit 23f151a + commit Nội dung chính). 15 công khai (TBRKN VKSTC 2020: 767, 849, 892–895, 897, 902; THAHS 294, 373,
    CV 2993/V8; CV 989/V1, 2396/V3; HDLN 218/2024; tài liệu giải đáp V7-V14 2020 bản PDF), 7 nội bộ (VC1 04/2020, 05, 06,
