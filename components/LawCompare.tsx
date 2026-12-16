@@ -224,6 +224,7 @@ export function LawCompare() {
   const [data, setData] = useState<Data | null>(null);
   const [loi, setLoi] = useState(false);
   const [text, setText] = useState("");
+  const [chinhXac, setChinhXac] = useState(false);
   const [law, setLaw] = useState<LawId | "">("");
   const [chuong, setChuong] = useState("");
   const [kind, setKind] = useState<Kind | "">("");
@@ -266,7 +267,7 @@ export function LawCompare() {
   }, []);
 
   const tim = useDeferredValue(text);
-  const q = useMemo(() => parseQuery(tim), [tim]);
+  const q = useMemo(() => parseQuery(tim, chinhXac), [tim, chinhXac]);
   const laws = useMemo<LawId[]>(() => (law ? [law] : LAW_IDS), [law]);
 
   /** Kết quả trước khi lọc theo chương, để đếm số mục từng chương. */
@@ -353,6 +354,17 @@ export function LawCompare() {
             }}
             placeholder="Số điều (174, Điều 237), tên tội hoặc từ khóa; gõ không dấu cũng được"
           />
+        </label>
+        <label className="sl-exact">
+          <input
+            type="checkbox"
+            checked={chinhXac}
+            onChange={(e) => {
+              boMuc();
+              setChinhXac(e.target.checked);
+            }}
+          />{" "}
+          <span>Tìm cụm từ chính xác (đúng nguyên cụm, đúng dấu)</span>
         </label>
         <div className="sl-row">
           <div className="sl-seg" role="group" aria-label="Chọn bộ luật">
@@ -492,7 +504,8 @@ export function LawCompare() {
             <div data-no-tr>
               {law === "bltths" && !muc && (
                 <p className="sl-warn">
-                  {`Phần Tố tụng hình sự chưa đầy đủ: mới so sánh ${new Set(data.items.filter((i) => i.law === "bltths").map((i) => i.aNew)).size}/${Object.keys(data.laws.bltths.dieu.new).length} điều. Gõ số điều để biết điều đó giữ nguyên hay cần đọc toàn văn.`}
+                  Mục gắn nhãn “Ghép tự động” do máy đặt cả điều cũ và điều mới cạnh nhau, chưa biên tập; chữ luật 2026 lấy từ bản
+                  quét nên có thể sai. Đối chiếu toàn văn trước khi viện dẫn. Điều giữ nguyên lời văn: gõ số điều để xem.
                 </p>
               )}
               {ngoai.length > 0 && (
@@ -515,7 +528,9 @@ export function LawCompare() {
               ))}
             </div>
             {!kq.length && !ngoai.length && (
-              <p className="sl-empty">Không tìm thấy mục nào phù hợp. Thử bỏ bớt bộ lọc, gõ ít từ hơn hoặc tìm theo số điều.</p>
+              <p className="sl-empty">
+                {q.re ? "Không có chỗ nào đúng nguyên cụm này. Kiểm tra dấu, hoặc bỏ tích “Tìm cụm từ chính xác”." : "Không tìm thấy mục nào phù hợp. Thử bỏ bớt bộ lọc, gõ ít từ hơn hoặc tìm theo số điều."}
+              </p>
             )}
             <div ref={cuoi} />
           </div>

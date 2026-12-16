@@ -48,6 +48,7 @@ export const FLAG: Record<string, string> = {
   "khong-hoi-to": "Không hồi tố",
   "can-doi-chieu": "Cần đối chiếu",
   "moc-2028": "Hiệu lực 01/01/2028",
+  "ghep-tu-dong": "Ghép tự động",
 };
 
 /** Bỏ dấu, chữ thường, giữ nguyên độ dài chuỗi để tô sáng đúng vị trí. */
@@ -61,12 +62,20 @@ export function norm(s: string): string {
   return o;
 }
 
-export type Query = { raw: string; art: string; terms: string[] };
+/** `re`: chỉ có khi tìm cụm từ chính xác (đúng dấu, nguyên từ, không phân biệt hoa thường). */
+export type Query = { raw: string; art: string; terms: string[]; re?: RegExp };
 
-export function parseQuery(q: string): Query {
+const thuong = (s: string) => s.normalize("NFC").toLowerCase();
+
+export function parseQuery(q: string, chinhXac = false): Query {
   const raw = norm(q.normalize("NFC").trim()).replace(/\s+/g, " ");
   const m = raw.match(/^(?:dieu\s*)?(\d+[a-z]?)$/);
-  return { raw, art: m ? m[1] : "", terms: raw.split(" ").filter(Boolean) };
+  const tu = thuong(q).trim().split(/\s+/).filter(Boolean);
+  const re =
+    chinhXac && !m && tu.length
+      ? new RegExp(`(?<![\\p{L}\\p{N}])${tu.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+")}(?![\\p{L}\\p{N}])`, "gu")
+      : undefined;
+  return { raw, art: m ? m[1] : "", terms: raw.split(" ").filter(Boolean), re };
 }
 
 const cache = new WeakMap<Item, string>();
@@ -79,11 +88,16 @@ export function textOf(it: Item): string {
   return t;
 }
 
+/** Chữ có chứa đúng cụm đang tìm không (chỉ dùng khi có `q.re`). */
+const dung = (s: string, re: RegExp) => thuong(s).search(re) >= 0;
+const cacChu = (it: Item) => [it.arts, it.name, it.old, it.new, it.chg, it.tr];
+
 export const coDieu = (it: Item, n: string, ben: Ben) => (ben === "new" ? it.aNew === n : it.aOld === n || it.aOld2 === n);
 
 export function matchQuery(it: Item, q: Query): boolean {
   if (!q.raw) return true;
   if (q.art) return coDieu(it, q.art, "new") || coDieu(it, q.art, "old");
+  if (q.re) return cacChu(it).some((s) => dung(s, q.re!));
   const t = textOf(it);
   return t.includes(q.raw) || q.terms.every((w) => t.includes(w));
 }
@@ -92,6 +106,7 @@ export function matchQuery(it: Item, q: Query): boolean {
 export function rank(it: Item, q: Query): number {
   if (!q.raw) return 0;
   if (q.art) return coDieu(it, q.art, "new") ? 0 : 1;
+  if (q.re) return dung(it.name, q.re) ? 0 : 1;
   return norm(it.name).includes(q.raw) ? 0 : textOf(it).includes(q.raw) ? 1 : 2;
 }
 
@@ -113,7 +128,7 @@ export function ngoaiBang(d: Data, q: Query, laws: LawId[]): Ngoai[] {
     const cu = new Set(items.flatMap((i) => [i.aOld, i.aOld2 ?? ""]));
     const giong = new Set(L.giong);
     const cuSangMoi = new Map(Object.entries(L.cungTen).map(([m, c]) => [c, m]));
-    const khop = (so: string, ten: string) => (q.art ? so === q.art : norm(ten).includes(q.raw));
+    const khop = (so: string, ten: string) => (q.art ? so === q.art : q.re ? dung(ten, q.re) : norm(ten).includes(q.raw));
     for (const [so, [ten]] of Object.entries(L.dieu.new))
       if (!moi.has(so) && khop(so, ten)) out.push({ law: l, ben: "new", so, ten, giong: giong.has(so), doi: L.cungTen[so] });
     for (const [so, [ten]] of Object.entries(L.dieu.old)) {
@@ -144,7 +159,7 @@ export function diff(a: string, b: string): { a: Seg[]; b: Seg[] } | null {
   const wb = pick(B);
   const n = wa.length;
   const m = wb.length;
-  if (n * m > 2_500_000) return null;
+  if (n * m > 16_000_000) return null;
   const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
   for (let i = n - 1; i >= 0; i--)
     for (let j = m - 1; j >= 0; j--)
@@ -179,10 +194,15 @@ export const laGhiChu = (s: string) => /^(\[Chưa ghép|Không có (đoạn|quy 
 /** Vị trí cần tô vàng trong `text`. */
 export function hits(text: string, q: Query): [number, number][] {
   if (!q.raw || q.art) return [];
-  const t = norm(text);
-  const words = t.includes(q.raw) ? [q.raw] : q.terms.filter((w) => w.length >= 3);
   const r: [number, number][] = [];
-  for (const w of words) for (let i = t.indexOf(w); i >= 0; i = t.indexOf(w, i + w.length)) r.push([i, i + w.length]);
+  if (q.re) {
+    // Dữ liệu đã ở dạng NFC nên vị trí trùng với chữ gốc.
+    for (const x of text.toLowerCase().matchAll(q.re)) r.push([x.index, x.index + x[0].length]);
+  } else {
+    const t = norm(text);
+    const words = t.includes(q.raw) ? [q.raw] : q.terms.filter((w) => w.length >= 3);
+    for (const w of words) for (let i = t.indexOf(w); i >= 0; i = t.indexOf(w, i + w.length)) r.push([i, i + w.length]);
+  }
   r.sort((x, y) => x[0] - y[0]);
   const out: [number, number][] = [];
   for (const x of r) {

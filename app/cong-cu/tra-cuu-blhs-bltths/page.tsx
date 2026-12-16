@@ -44,7 +44,7 @@ export default function LawComparePage() {
               <ul>
                 <li>
                   Gõ <strong>số điều</strong> (174, Điều 237) để tìm theo cả luật mới và luật cũ; gõ từ khóa để tìm trong toàn bộ nội
-                  dung, có dấu hay không dấu đều được.
+                  dung, có dấu hay không dấu đều được. Tích <strong>Tìm cụm từ chính xác</strong> để chỉ lấy đúng nguyên cụm, đúng dấu.
                 </li>
                 <li>
                   <strong>Tô khác biệt</strong> là so sánh tự động theo từ: phần bỏ gạch ngang, phần thêm gạch chân. Chỉ để đọc nhanh;
@@ -55,8 +55,8 @@ export default function LawComparePage() {
                   <strong>03/12/2026</strong>. Nhãn trên từng mục gắn tự động theo nội dung phần Thi hành và chuyển tiếp.
                 </li>
                 <li>
-                  Phần Tố tụng hình sự <strong>chưa đầy đủ</strong>. Điều không có trong bảng thì trang báo rõ là giữ nguyên lời văn hay
-                  cần đọc toàn văn.
+                  Phần Tố tụng hình sự: mục gắn nhãn <strong>Ghép tự động</strong> do máy đặt cả điều cũ và điều mới cạnh nhau, chưa
+                  biên tập nội dung sửa đổi. Điều giữ nguyên lời văn thì trang báo riêng.
                 </li>
                 <li>Tài liệu tham khảo, không phải văn bản quy phạm. Đối chiếu văn bản gốc trước khi viện dẫn.</li>
               </ul>
