@@ -376,11 +376,11 @@ export const EN: Record<string, string> = {
   "Nhận trang đầu của từng văn bản trong tập scan và cắt thành file riêng, giữ nguyên trang gốc.":
     "Detects the first page of each document in the scan and cuts it into a separate file, keeping the original pages.",
   "Đặt tên theo tiêu đề": "Named by title",
-  "Tên file theo tiêu đề và ngày trên văn bản; lời khai có thêm họ tên người khai.":
-    "File names follow the title and date on the document; statements also include the person's name.",
+  "Tên file theo tiêu đề và ngày trên văn bản; lời khai có họ tên người khai, quyết định, lệnh tố tụng có họ tên bị can.":
+    "File names follow the title and date on the document; statements include the person's name, and procedural decisions and orders include the accused's name.",
   "Xếp theo thời gian": "Sorted by date",
-  "Đánh số thứ tự theo ngày; cùng tiêu đề, cùng ngày thì thêm (1), (2), (3).":
-    "Numbered by date; documents with the same title and date get (1), (2), (3).",
+  "Tên file bắt đầu bằng chữ để dễ tìm; thứ tự theo ngày ghi ở mục lục. Trùng tên trong cùng ngày thì thêm (1), (2), (3).":
+    "File names start with a letter so they are easy to find; the date order is in the table of contents. Same-name documents on one date get (1), (2), (3).",
   "Lập mục lục": "Table of contents",
   "Xuất kèm file mục lục Excel và file nén toàn bộ kết quả.": "Exports an Excel table of contents and a zip of all results.",
   "Xử lý bản scan khó": "Handles difficult scans",

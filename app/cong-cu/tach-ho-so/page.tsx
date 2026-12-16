@@ -44,11 +44,11 @@ export default async function TachHoSoPage() {
               </li>
               <li>
                 <b>Đặt tên theo tiêu đề</b>
-                <span>Tên file theo tiêu đề và ngày trên văn bản; lời khai có thêm họ tên người khai.</span>
+                <span>Tên file theo tiêu đề và ngày trên văn bản; lời khai có họ tên người khai, quyết định, lệnh tố tụng có họ tên bị can.</span>
               </li>
               <li>
                 <b>Xếp theo thời gian</b>
-                <span>Đánh số thứ tự theo ngày; cùng tiêu đề, cùng ngày thì thêm (1), (2), (3).</span>
+                <span>Tên file bắt đầu bằng chữ để dễ tìm; thứ tự theo ngày ghi ở mục lục. Trùng tên trong cùng ngày thì thêm (1), (2), (3).</span>
               </li>
               <li>
                 <b>Lập mục lục</b>

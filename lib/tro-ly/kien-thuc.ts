@@ -365,7 +365,7 @@ export const ENTRIES: Entry[] = [
     q: "Tách hồ sơ scan làm được gì?",
     keys: ["tach ho so", "tach pdf", "chia pdf", "cat pdf", "tach file", "muc luc", "ho so scan", "dat ten file"],
     a:
-      "App Windows chia file PDF scan nhiều tài liệu thành **từng văn bản**: đặt tên theo tiêu đề và ngày (lời khai có tên người khai), xếp theo thời gian, lập **mục lục Excel**, bỏ trang trắng, xoay trang ngược, chia bản A3. Kéo thả nhiều file một lúc.\n" +
+      "App Windows chia file PDF scan nhiều tài liệu thành **từng văn bản**: đặt tên theo tiêu đề và ngày (lời khai có tên người khai, quyết định và lệnh tố tụng có tên bị can), xếp theo thời gian, lập **mục lục Excel**, bỏ trang trắng, xoay trang ngược, chia bản A3. Kéo thả nhiều file một lúc.\n" +
       "Xử lý ngay trên máy, không gửi hồ sơ đi đâu.",
     links: [L.tach],
     pages: ["/cong-cu/tach-ho-so"],
