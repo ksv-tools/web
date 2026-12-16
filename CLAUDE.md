@@ -107,8 +107,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
      toàn văn, đọc lại gần 100 văn bản khớp thấp, sửa 17. Vẫn có thể còn ý lệch: gặp thì sửa ở `lib/doc-points.ts`.
    - "Nội dung chính" của văn bản nội bộ (306) cũng hiện công khai, chỉ ở dạng tiêu đề, không nêu kết luận, không tên người.
    - 16/12/2026 thêm nội bộ `cv-csdt-hai-phong-nq54-nq60-2026` (công văn 15/CSĐT-PC01(Đ2) ngày 10/12/2026 của Cơ quan CSĐT
-     Công an TP Hải Phòng về NQ 54, NQ 60; file gốc không kèm Phụ lục). **Việc dở:** file `.html` ở `danh-sach-van-ban/van-ban-noi-bo/`
-     chưa tải lên Sheet → vào `/quan-tri`, "Tải nhiều file một lần", rồi mở thử trên trang thật.
+     Công an TP Hải Phòng về NQ 54, NQ 60; file gốc không kèm Phụ lục). Đã tải lên Sheet, đã mở thử trên trang thật.
    - Đọc PDF bằng lớp chữ thì phải **xem cả ảnh trang đầu, trang cuối**: số, ngày, dấu, chữ ký thường là hình vẽ, không có trong chữ.
    - Không đăng: TTLT 03/2023, QĐ 139/2020, QĐ 140/2025, KH 122/2020 (đã bị thay). QĐ 405/2026 (khung kiến trúc số): bản đầy đủ
      ghi "Lưu hành nội bộ ngành", có chi tiết mạng, an ninh; người dùng quyết **bỏ hẳn** (15/12/2026).
