@@ -147,7 +147,7 @@ export default function Home() {
         <div className="wrap">
           <div className="home-cw-top">
             <div>
-              <span className="eyebrow-line">Trợ lý soạn thảo tố tụng hình sự · Đã có giai đoạn Tin báo</span>
+              <span className="eyebrow-line">Trợ lý soạn thảo tố tụng hình sự · Đủ bốn giai đoạn</span>
               <h2>CaseWriter</h2>
               <p className="home-cw-sub">Soạn văn bản tố tụng hình sự từ hồ sơ vụ án, đúng mẫu chính thức</p>
               <ul className="home-checks">

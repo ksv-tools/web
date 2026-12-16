@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 };
 
 const STAGES = [
-  { name: "Tin báo", note: "Tiếp nhận, giải quyết nguồn tin; bắt, tạm giữ, gia hạn tạm giữ", ready: true },
-  { name: "Điều tra", note: "Phê chuẩn, biện pháp ngăn chặn, văn bản giai đoạn điều tra", ready: false },
-  { name: "Truy tố", note: "Văn bản giai đoạn truy tố", ready: false },
-  { name: "Xét xử", note: "Văn bản giai đoạn xét xử", ready: false },
+  { name: "Tin báo", note: "Tiếp nhận, giải quyết nguồn tin; bắt, tạm giữ, gia hạn tạm giữ" },
+  { name: "Điều tra", note: "Phê chuẩn, biện pháp ngăn chặn, văn bản giai đoạn điều tra; gia hạn, yêu cầu điều tra" },
+  { name: "Truy tố", note: "Kết luận điều tra, cáo trạng, gia hạn truy tố, trả hồ sơ, đình chỉ" },
+  { name: "Xét xử", note: "Luận tội, đề cương xét hỏi, tranh luận, kiểm sát bản án, kháng nghị" },
 ];
 
 export default async function CaseWriterPage() {
@@ -33,7 +33,7 @@ export default async function CaseWriterPage() {
         <div className="tool-meta" style={{ marginTop: 24 }}>
           <span className="tag tag-ready">Tải về máy</span>
           <span className="tag">Hình sự</span>
-          <span className="tag">Giai đoạn Tin báo</span>
+          <span className="tag">Đủ 4 giai đoạn</span>
         </div>
       </PageHead>
 
@@ -54,11 +54,11 @@ export default async function CaseWriterPage() {
               </li>
               <li>
                 <b>Nhập một lần, dùng cho mọi văn bản</b>
-                <span>Thông tin đơn vị, danh sách cán bộ, tin báo, người bị giữ nhập một lần; tên tin báo, câu đề xuất, mốc thời hạn tạm giữ, thời hạn gia hạn tự điền.</span>
+                <span>Thông tin đơn vị, cán bộ, vụ án, bị can nhập một lần; câu đề xuất, nhận xét, mốc thời hạn tạm giữ, tạm giam, gia hạn tự điền.</span>
               </li>
               <li>
                 <b>Nhập thông tin từ văn bản</b>
-                <span>Đọc Thông báo tiếp nhận, QĐ phân công, Lệnh bắt khẩn cấp, QĐ tạm giữ, QĐ gia hạn, văn bản đề nghị phê chuẩn (PDF scan, ảnh, Word) ngay trên máy để điền sẵn.</span>
+                <span>Đọc văn bản của cơ quan điều tra, kết luận điều tra, bản án, lệnh và quyết định đã ký (PDF scan, ảnh, Word) ngay trên máy để điền sẵn.</span>
               </li>
               <li>
                 <b>Báo thiếu trước khi xuất</b>
@@ -74,9 +74,7 @@ export default async function CaseWriterPage() {
             <ul className="feature-list">
               {STAGES.map((s) => (
                 <li key={s.name}>
-                  <b>
-                    {s.ready ? s.name : `${s.name} · đang làm`}
-                  </b>
+                  <b>{s.name}</b>
                   <span>{s.note}</span>
                 </li>
               ))}
@@ -91,7 +89,7 @@ export default async function CaseWriterPage() {
                 <li>Lần đầu mở app, đăng nhập bằng tài khoản KSV Tools đã được duyệt.</li>
                 <li>Điền Thông tin đơn vị (tên Viện kiểm sát, địa danh, lãnh đạo, Kiểm sát viên, Kiểm tra viên).</li>
                 <li>
-                  Tạo vụ án, nhập thông tin tin báo (gõ tay hoặc bấm <strong>Nhập thông tin từ văn bản</strong>), rồi chọn mẫu và bấm{" "}
+                  Tạo vụ án, nhập thông tin theo giai đoạn (gõ tay hoặc bấm <strong>Nhập thông tin từ văn bản</strong>), rồi chọn mẫu và bấm{" "}
                   <strong>Xuất Word</strong>.
                 </li>
               </ol>

@@ -546,8 +546,8 @@ export const ENTRIES: Entry[] = [
     keys: ["casewriter", "case writer", "soan van ban", "soan thao"],
     a:
       "CaseWriter là app cài trên máy giúp **soạn văn bản tố tụng hình sự** theo mẫu Thông tư 03/2026/TT-VKSTC, Quy chế 06: " +
-      "nhập thông tin vụ án một lần, chọn mẫu, bấm **Xuất Word**. Hiện đã có **giai đoạn Tin báo** (tiếp nhận, giải quyết nguồn tin, " +
-      "bắt, tạm giữ, gia hạn tạm giữ); Điều tra, Truy tố, Xét xử đang làm. Hồ sơ chỉ lưu trên máy; cần tài khoản đã duyệt, tối đa 2 máy.",
+      "nhập thông tin vụ án một lần, chọn mẫu, bấm **Xuất Word**. Đủ bốn giai đoạn **Tin báo, Điều tra, Truy tố, Xét xử**. " +
+      "Hồ sơ chỉ lưu trên máy; cần tài khoản đã duyệt, tối đa 2 máy.",
     links: [L.caseWriter],
     pages: ["/casewriter"],
   },
@@ -556,11 +556,10 @@ export const ENTRIES: Entry[] = [
     q: "CaseWriter nhập thông tin từ văn bản thế nào?",
     keys: ["nhap tu van ban", "nhap thong tin", "doc van ban", "casewriter nhap", "quet", "scan"],
     a:
-      "- Ở mục Thông tin tin báo hoặc từng người bị giữ, bấm **Nhập thông tin từ văn bản**, chọn loại văn bản rồi chọn file " +
+      "- Ở từng mục nhập (vụ án, người bị giữ, bị can, tạm giam, gia hạn) bấm nút **Nhập từ văn bản**, chọn loại văn bản rồi chọn file " +
       "(PDF scan, ảnh, Word; chọn được nhiều file một lần).\n" +
       "- App đọc chữ ngay trên máy, hiện bảng các ô đọc được; chỗ không chắc (chữ viết tay, mờ) được đánh dấu để bạn xem lại trước khi điền.\n" +
-      "- Đọc được: Thông báo tiếp nhận, QĐ phân công, Đề nghị gia hạn giải quyết nguồn tin, Lệnh bắt khẩn cấp, QĐ tạm giữ, QĐ gia hạn, " +
-      "văn bản đề nghị phê chuẩn. Biên bản vụ việc chưa đọc được.",
+      "- Đọc được: văn bản của cơ quan điều tra, kết luận điều tra, bản án, lệnh và quyết định đã ký. Biên bản vụ việc chưa đọc được.",
     links: [L.caseWriter],
     pages: ["/casewriter"],
   },
@@ -572,7 +571,7 @@ export const ENTRIES: Entry[] = [
       "- Tải app ở trang **CaseWriter**, giải nén cả thư mục rồi bấm đúp **CaseWriter.exe**; giữ thư mục *screen_ai* cạnh file exe.\n" +
       "- Lần đầu mở, đăng nhập bằng tài khoản KSV Tools **đã được duyệt** (tối đa 2 máy).\n" +
       "- Điền **Thông tin đơn vị** (tên Viện kiểm sát, địa danh, lãnh đạo, Kiểm sát viên, Kiểm tra viên).\n" +
-      "- Tạo vụ án, nhập thông tin tin báo (gõ tay hoặc **Nhập thông tin từ văn bản**), chọn mẫu, bấm **Xuất Word**. Thiếu ô bắt buộc thì app báo đỏ đúng ô cần điền.\n" +
+      "- Tạo vụ án, nhập thông tin theo giai đoạn (gõ tay hoặc **Nhập thông tin từ văn bản**), chọn mẫu, bấm **Xuất Word**. Thiếu ô bắt buộc thì app báo đỏ đúng ô cần điền.\n" +
       "Hồ sơ lưu trên máy (không để trong OneDrive). Luôn đối chiếu hồ sơ trước khi ký.",
     links: [L.caseWriter],
     pages: ["/casewriter"],
