@@ -5264,3 +5264,90 @@ a.tool-card:hover .tool-name {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- So sánh BLHS, BLTTHS 2015 và 2026 (components/LawCompare.tsx) ---------- */
+.sl { color: var(--ink); }
+.sl-bar { display: grid; gap: 12px; }
+.sl-bar .doc-search { grid-area: auto; }
+.sl-by { margin: 24px 0 0; text-align: right; color: var(--ink-2); font-size: 14px; }
+.sl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sl-seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; }
+.sl-seg button { padding: 8px 14px; border: 0; background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; }
+.sl-seg button + button { border-left: 1px solid var(--line-2); }
+.sl-seg button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); font-weight: 600; }
+.sl-filters { display: contents; }
+.sl-chip, .sl-filters select, .sl-chsel { padding: 8px 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.sl-chip:hover { border-color: var(--brand); }
+.sl-chip[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); font-weight: 600; }
+.sl-more, .sl-chsel { display: none; }
+.sl-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 28px; align-items: start; margin-top: 20px; scroll-margin-top: calc(var(--header) + 16px); }
+.sl-toc { position: sticky; top: calc(var(--header) + 16px); max-height: calc(100vh - var(--header) - 32px); overflow: auto; display: grid; gap: 20px; padding-right: 6px; }
+.sl-toc .facet-item { padding: 6px 8px; font-size: 13.5px; line-height: 1.4; }
+.sl-main { min-width: 0; }
+.sl-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-bottom: 12px; font-size: 14.5px; }
+.sl-status > span { flex: 1; min-width: 200px; font-weight: 600; }
+.sl-status label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.sl-link { padding: 0; border: 0; background: none; color: var(--brand); font: inherit; font-size: 14px; cursor: pointer; }
+.sl-link:hover { text-decoration: underline; }
+.sl-empty { padding: 40px 16px; text-align: center; color: var(--ink-2); }
+.sl-warn { margin: 0 0 14px; padding: 10px 14px; border-radius: var(--radius); background: var(--warn-soft); color: var(--warn); font-size: 15px; }
+.sl-card { margin-bottom: 18px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg); }
+.sl-head { padding: 14px 18px 12px; }
+.sl-meta { display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 0; font-size: 13px; color: var(--ink-2); }
+.sl-meta span + span::before { content: "/"; margin-right: 8px; color: var(--ink-3); }
+.sl-head h3 { margin: 4px 0 8px; font-size: 17px; line-height: 1.4; }
+.sl-arts { color: var(--brand); }
+.sl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.sl-tag { padding: 1px 8px; border-radius: 3px; background: var(--bg-3); color: var(--ink); font-size: 12.5px; font-weight: 600; }
+.sl-tag.k-bo-sung, .sl-tag.f-tu-hinh { background: var(--ok-soft); color: var(--ok); }
+.sl-tag.k-bai-bo, .sl-tag.f-khong-hoi-to { background: var(--err-soft); color: var(--err); }
+.sl-tag.f-ap-dung-ngay { background: var(--brand); color: var(--brand-ink); }
+.sl-tag.f-can-doi-chieu, .sl-tag.f-moc-2028 { background: var(--warn-soft); color: var(--warn); }
+.sl-cols { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sl-col { min-width: 0; padding: 12px 18px 16px; }
+.sl-col + .sl-col { border-left: 1px solid var(--line); }
+.sl-lab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 0 0 8px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.sl-lab a { font-weight: 400; }
+.sl-lab a, .sl-src a { color: var(--brand); }
+.sl-lab a:hover, .sl-src a:hover { text-decoration: underline; }
+.sl-law { font-family: "Times New Roman", Times, serif; font-size: 17px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sl-law.is-empty { font-family: inherit; font-size: 14.5px; color: var(--ink-2); }
+.sl-law del { background: var(--err-soft); color: var(--err); text-decoration-thickness: 1px; }
+.sl-law ins { background: var(--ok-soft); color: var(--ok); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.sl mark { background: #ffe58a; color: #1c2027; border-radius: 2px; }
+.sl-foot { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); font-size: 15px; }
+.sl-foot > div { padding: 12px 18px; }
+.sl-foot > div + div { border-left: 1px solid var(--line); }
+.sl-foot b { font-size: 13.5px; }
+.sl-foot p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sl-src { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+.sl-foot .sl-src { margin-top: 6px; white-space: normal; }
+.sl-actions { display: flex; gap: 18px; padding: 0 18px 12px; }
+.sl-outs { margin-bottom: 18px; padding: 14px 18px; border-radius: var(--radius); background: var(--bg-2); }
+.sl-outs h2 { margin: 0 0 8px; font-size: 15px; }
+.sl-outs ul { list-style: none; margin: 0; padding: 0; }
+.sl-out { padding: 10px 0; border-top: 1px solid var(--line-2); }
+.sl-out p { margin: 0 0 2px; font-size: 15px; color: var(--ink); }
+.sl-out .sl-out-title { font-size: 16px; }
+.sl-out.is-same p:nth-child(2) { color: var(--ok); }
+
+@media (max-width: 1000px) {
+  .sl-layout { grid-template-columns: minmax(0, 1fr); }
+  .sl-toc { display: none; }
+  .sl-chsel { display: block; width: 100%; margin-bottom: 12px; }
+}
+@media (max-width: 760px) {
+  .sl-more { display: inline-block; }
+  .sl-filters { display: none; }
+  .sl-filters.is-open { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+  .sl-seg button { padding: 8px 10px; }
+  .sl-cols { grid-template-columns: minmax(0, 1fr); }
+  .sl-foot { grid-auto-flow: row; }
+  .sl-col + .sl-col, .sl-foot > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .sl-head, .sl-col, .sl-foot > div { padding-left: 14px; padding-right: 14px; }
+  .sl-actions { padding-left: 14px; }
+}
+@media print {
+  .sl-bar, .sl-toc, .sl-chsel, .sl-status, .sl-actions { display: none; }
+  .sl-layout { display: block; }
+}

@@ -83,6 +83,16 @@ export const TOOLS: Tool[] = [
     icon: "file",
   },
   {
+    slug: "tra-cuu-blhs-bltths",
+    name: "So sánh BLHS, BLTTHS 2015 và 2026",
+    short: "Gõ số điều hoặc tên tội: nguyên văn cũ, mới đặt cạnh nhau, tô chỗ khác, kèm nội dung sửa đổi và quy định chuyển tiếp.",
+    brief: "Điều luật cũ, mới cạnh nhau, kèm quy định chuyển tiếp.",
+    areas: ["hinh-su", "thi-hanh-an"],
+    status: "ready",
+    kind: "web",
+    icon: "book",
+  },
+  {
     slug: "thoi-han-tam-giam",
     name: "Tính thời hạn, tính tuổi",
     short: "Tính ngày kết thúc, số ngày tạm giam, trừ ngày tạm giữ; tính tuổi bị can; ra sẵn câu ghi vào lệnh.",

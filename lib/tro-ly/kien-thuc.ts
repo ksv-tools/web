@@ -40,6 +40,7 @@ const L = {
   chinhTa: { href: "/cong-cu/canh-sat-chinh-ta", label: "Cảnh sát chính tả" },
   anDanh: { href: "/cong-cu/an-danh-van-ban", label: "Ẩn danh văn bản" },
   thoiHan: { href: "/cong-cu/thoi-han-tam-giam", label: "Tính thời hạn, tính tuổi" },
+  soSanhLuat: { href: "/cong-cu/tra-cuu-blhs-bltths", label: "So sánh BLHS, BLTTHS 2015 và 2026" },
   anPhi: { href: "/cong-cu/an-phi", label: "Tính án phí, lệ phí" },
   caseWriter: { href: "/casewriter", label: "CaseWriter" },
 };
@@ -505,6 +506,16 @@ export const ENTRIES: Entry[] = [
     pages: ["/cong-cu/thoi-han-tam-giam"],
   },
   {
+    id: "so-sanh-luat",
+    q: "So sánh điều luật BLHS, BLTTHS cũ và mới ở đâu?",
+    keys: ["so sanh luat", "so sanh blhs", "so sanh bltths", "blhs 2026", "bltths 2026", "dieu luat moi", "luat cu luat moi", "chuyen tiep"],
+    a:
+      "Dùng công cụ **So sánh BLHS, BLTTHS 2015 và 2026** ngay trên web: gõ số điều hoặc tên tội để xem nguyên văn cũ, mới đặt cạnh nhau, nội dung sửa đổi và quy định chuyển tiếp.\n" +
+      "Điều không có trong bảng thì trang báo giữ nguyên lời văn hay cần đọc toàn văn. Phần Tố tụng hình sự chưa đầy đủ; đối chiếu văn bản gốc trước khi viện dẫn.",
+    links: [L.soSanhLuat],
+    pages: ["/cong-cu/tra-cuu-blhs-bltths"],
+  },
+  {
     id: "an-phi",
     q: "Tính án phí thế nào?",
     keys: ["an phi", "le phi", "tinh an phi", "gia ngach", "khong co gia ngach", "an phi dan su", "an phi hinh su", "an phi so tham", "an phi phuc tham", "nghi quyet 326", "326"],
@@ -628,6 +639,7 @@ export const PAGE_TIPS: { prefix: string; ids: string[] }[] = [
   { prefix: "/cong-cu/canh-sat-chinh-ta", ids: ["chinh-ta-cach-dung", "kich-hoat", "smartscreen", "cap-nhat"] },
   { prefix: "/cong-cu/an-danh-van-ban", ids: ["an-danh-cach-dung", "kich-hoat", "smartscreen", "cap-nhat"] },
   { prefix: "/cong-cu/thoi-han-tam-giam", ids: ["thoi-han", "tinh-tuoi", "theo-doi-bi-can"] },
+  { prefix: "/cong-cu/tra-cuu-blhs-bltths", ids: ["so-sanh-luat", "tim-van-ban"] },
   { prefix: "/cong-cu/an-phi", ids: ["an-phi", "an-phi-tam-ung"] },
   { prefix: "/cong-cu", ids: ["co-nhung-cong-cu", "tai-app", "kich-hoat", "gop-y"] },
   { prefix: "/van-ban", ids: ["tim-van-ban", "luu-van-ban", "van-ban-noi-bo", "de-xuat-van-ban"] },
