@@ -365,6 +365,13 @@ export const POINTS: Record<string, string[]> = {
     "Chiếm đoạt cá thể, bộ phận cơ thể, sản phẩm",
     "Thu giữ nhiều loài động vật; xử lý vật chứng",
   ],
+  "cv-csdt-hai-phong-nq54-nq60-2026": [
+    "Rà soát nguồn tin, vụ án về hành vi không còn là tội phạm theo BLHS 2026; ranh giới áp dụng trước và sau 01/3/2027",
+    "Phối hợp rà soát 5 tội danh đã bỏ hình phạt tử hình",
+    "Xử lý sớm vật chứng, tài sản theo BLTTHS 2026: biện pháp, thẩm quyền, chuyển tiếp từ Nghị quyết 164/2024/QH15",
+    "Chuyển tiếp từ 01/3/2027: 28 điều luật đặc thù, tạm giam về tội ít nghiêm trọng, thủ tục rút gọn bắt buộc, án do Hải quan, Kiểm lâm, Kiểm ngư khởi tố",
+    "Chế định mới tác động đến Cơ quan điều tra: Điều tra viên Công an cấp xã, khởi tố theo yêu cầu bị hại, tự nguyện nhận tội",
+  ],
   "cv-732-2026-tandtc": [
     "Từ 03/12/2026 không áp dụng tử hình với 5 tội: bạo loạn, hiếp dâm người dưới 16 tuổi, mua bán trái phép chất ma túy, chống loài người, phạm tội chiến tranh",
     "Án tử hình đã tuyên về 5 tội này mà chưa thi hành thì không thi hành, Chánh án TANDTC xét chuyển thành tù chung thân",
