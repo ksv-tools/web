@@ -319,7 +319,7 @@ export function PdfToWordOnline() {
                 setModels(null);
                 setKeyMsg(null);
               }}
-              placeholder="Dán khóa bắt đầu bằng AIza…"
+              placeholder="Dán khóa bắt đầu bằng AIza hoặc AQ.…"
               autoComplete="off"
               spellCheck={false}
             />

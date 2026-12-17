@@ -307,7 +307,7 @@ export const ENTRIES: Entry[] = [
     a:
       "Chức năng AI **tắt sẵn**; không có khóa công cụ vẫn chạy bình thường. Muốn dùng:\n" +
       "- Mở **aistudio.google.com/apikey**, đăng nhập Google, đồng ý điều khoản.\n" +
-      "- Bấm **Create API key**, chép khóa (bắt đầu bằng *AIza*).\n" +
+      "- Bấm **Create API key**, chép khóa (bắt đầu bằng *AIza* hoặc *AQ.*).\n" +
       "- Mở công cụ → **Cài đặt**, dán khóa và lưu.\n" +
       "Khóa Gemini có gói miễn phí, giới hạn lượt mỗi ngày.",
     links: [L.khoaApi],
@@ -411,7 +411,7 @@ export const ENTRIES: Entry[] = [
       "Có 2 cách:\n" +
       "- **App tải về** (Windows): đọc chữ in **ngay trên máy**, không gửi đi đâu — dùng được với hồ sơ mật; chữ viết tay thì đọc bằng AI (khóa Gemini).\n" +
       "- **Trên web**: không cần cài, đọc bằng AI Gemini bằng khóa của anh/chị — **không dùng với tài liệu mật**.\n" +
-      "Chữ chưa chắc được tô vàng để đối chiếu; xuất ra Word.",
+      "Chữ chưa chắc được tô vàng để đối chiếu; xuất ra Word. App tải về còn giữ bảng kẻ khung, hai cột, căn lề gần như bản gốc.",
     links: [L.pdf, L.pdfWeb],
     pages: ["/cong-cu/chuyen-pdf-sang-word"],
   },

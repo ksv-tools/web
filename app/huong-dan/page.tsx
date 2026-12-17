@@ -61,7 +61,7 @@ export default function GuidePage() {
                   Google tạo dự án mới.
                 </li>
                 <li>
-                  Khóa hiện ra, thường bắt đầu bằng <code>AIza</code>. Bấm biểu tượng sao chép.
+                  Khóa hiện ra, bắt đầu bằng <code>AIza</code> hoặc <code>AQ.</code> (kiểu mới). Bấm biểu tượng sao chép.
                 </li>
                 <li>
                   Mở công cụ, vào <strong>Cài đặt</strong>, dán khóa vào ô khóa Gemini và lưu.
