@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { buildDocx, buildTxt, countMarks, type Section } from "@/lib/pdf-word/docx";
-import { GeminiError, listModels, readImage } from "@/lib/pdf-word/gemini";
+import { GeminiError, listModels, readImage, recheckMarks } from "@/lib/pdf-word/gemini";
 import { openFiles, toJpegBase64, type Part } from "@/lib/pdf-word/pages";
 import { Icon } from "./Icon";
 
@@ -269,6 +269,45 @@ export function PdfToWordOnline() {
     setRunning(false);
   }
 
+  /** Soát lại: AI nhìn lại ảnh, chỉ đổi chữ ở các chỗ tô vàng (chữ đổi vẫn tô vàng để người dùng đối chiếu). */
+  async function recheckAll() {
+    const todo = items.map((it, i) => (it.status === "xong" && /\[\[/.test(it.text) ? i : -1)).filter((i) => i >= 0);
+    if (running || !todo.length) return;
+    const list = models ?? (await checkKey());
+    if (!list) return;
+    stopRef.current = false;
+    setRunning(true);
+    setNotice("");
+    const queue = [...todo];
+    const k = key.trim();
+    let changed = 0;
+    const work = async () => {
+      while (queue.length && !stopRef.current) {
+        const i = queue.shift()!;
+        const it = itemsRef.current[i];
+        update(i, { status: "dang_doc" });
+        try {
+          const canvas = await it.part.render(AI_SIDE);
+          const r = await recheckMarks(k, list, await toJpegBase64(canvas), it.text);
+          const now = itemsRef.current[i];
+          // người dùng sửa tay trong lúc chờ thì bỏ kết quả của trang đó
+          update(i, now.text === it.text ? { status: "xong", text: r.text, error: "" } : { status: "xong" });
+          if (now.text === it.text) changed += r.changed;
+        } catch (e) {
+          const err = e as GeminiError;
+          update(i, { status: "xong", error: err.message });
+          if (err.fatal) {
+            stopRef.current = true;
+            setNotice(err.message);
+          }
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: WORKERS }, work));
+    setRunning(false);
+    setNotice((n) => n || `AI đã soát lại ${todo.length} trang, đổi ${changed} chỗ tô vàng (chữ mới vẫn tô vàng, đối chiếu với ảnh).`);
+  }
+
   function readAllClick() {
     const todo = items.map((it, i) => (!it.part.blank && it.status !== "xong" && !it.edited ? i : -1)).filter((i) => i >= 0);
     if (todo.length) return readAll(todo);
@@ -411,9 +450,20 @@ export function PdfToWordOnline() {
                 Dừng đọc
               </button>
             ) : (
-              <button type="button" className="btn btn-primary" onClick={readAllClick} disabled={!canRead} title={canRead ? "" : "Cần khóa AI và xác nhận ở bước 1, 3"}>
-                Đọc tất cả bằng AI
-              </button>
+              <>
+                <button type="button" className="btn btn-primary" onClick={readAllClick} disabled={!canRead} title={canRead ? "" : "Cần khóa AI và xác nhận ở bước 1, 3"}>
+                  Đọc tất cả bằng AI
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={recheckAll}
+                  disabled={!canRead || marks === 0}
+                  title="AI nhìn lại ảnh, chỉ chọn chữ đúng cho các chỗ đang tô vàng; phần còn lại giữ nguyên"
+                >
+                  Soát chỗ tô vàng bằng AI
+                </button>
+              </>
             )}
             <button type="button" className="btn btn-outline" onClick={() => exportFile("docx")} disabled={!done}>
               <Icon name="download" size={16} /> Tải Word

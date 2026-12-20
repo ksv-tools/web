@@ -93,9 +93,24 @@ export function cleanText(text: string): string {
  * model hết lượt trong ngày thì bỏ khỏi danh sách `models` (dùng chung cho các trang sau).
  */
 export async function readImage(key: string, models: string[], jpegBase64: string): Promise<{ text: string; model: string }> {
+  const { value, model } = await askImage<string>(key, models, jpegBase64, PROMPT, SCHEMA, (o) =>
+    typeof o.van_ban === "string" ? cleanText(o.van_ban) : undefined,
+  );
+  return { text: value, model };
+}
+
+/** Gửi ảnh kèm lệnh và khuôn JSON; `pick` rút kết quả từ JSON trả về (undefined = trả lời hỏng, thử model khác). */
+export async function askImage<T>(
+  key: string,
+  models: string[],
+  jpegBase64: string,
+  prompt: string,
+  schema: unknown,
+  pick: (obj: Record<string, unknown>) => T | undefined,
+): Promise<{ value: T; model: string }> {
   const payload = {
-    contents: [{ parts: [{ text: PROMPT }, { inline_data: { mime_type: "image/jpeg", data: jpegBase64 } }] }],
-    generationConfig: { temperature: 0, responseMimeType: "application/json", responseSchema: SCHEMA, maxOutputTokens: 32768 },
+    contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "image/jpeg", data: jpegBase64 } }] }],
+    generationConfig: { temperature: 0, responseMimeType: "application/json", responseSchema: schema, maxOutputTokens: 32768 },
   };
   let reason = "không có model nào dùng được";
   for (let round = 0; round < 3; round++) {
@@ -130,8 +145,8 @@ export async function readImage(key: string, models: string[], jpegBase64: strin
       try {
         const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
         const raw = (data.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? "").join("");
-        const obj = JSON.parse(raw) as { van_ban?: unknown };
-        if (typeof obj.van_ban === "string") return { text: cleanText(obj.van_ban), model };
+        const value = pick(JSON.parse(raw) as Record<string, unknown>);
+        if (value !== undefined) return { value, model };
       } catch {
         /* trả lời bị cắt cụt hoặc không đúng JSON: thử model khác */
       }
@@ -141,4 +156,60 @@ export async function readImage(key: string, models: string[], jpegBase64: strin
     await new Promise((r) => setTimeout(r, 20_000)); // mọi model đều bận: nghỉ một lúc rồi thử lại
   }
   throw new GeminiError(`AI chưa đọc được: ${reason}. Hãy thử lại sau.`);
+}
+
+// ---------------------------------------------------------------- soát lại chỗ tô vàng (giống core/ai.py: soat_jpeg)
+
+const SOAT_PROMPT = `Đây là ảnh scan một trang hồ sơ vụ án hình sự ở Việt Nam, kèm bản chữ đã đọc. Những chữ nghi sai được đánh số dạng [[số: chữ]].
+
+Với MỖI chỗ đánh số, hãy nhìn đúng chỗ đó trên ảnh và cho biết chữ ĐÚNG như viết trên giấy (kèm dấu câu liền chữ nếu có, giống bản đã đọc). Quy tắc:
+1. Chỉ trả lời các chỗ đã đánh số, không đụng phần còn lại của bản chữ.
+2. Chữ trên ảnh vốn đã giống bản đã đọc thì trả lại đúng chữ đó.
+3. Không đoán tên người, địa danh, số, ngày tháng từ ngữ cảnh: chỉ chép đúng nét chữ ở chỗ đó. Không đọc được thì trả lại nguyên chữ đã đọc.
+4. Mỗi chỗ trả đúng một mục, đúng số thứ tự.
+
+Bản chữ đã đọc:
+`;
+
+const SOAT_SCHEMA = {
+  type: "object",
+  properties: {
+    cho: {
+      type: "array",
+      items: { type: "object", properties: { so: { type: "integer" }, dung: { type: "string" } }, required: ["so", "dung"] },
+    },
+  },
+  required: ["cho"],
+};
+
+/** AI nhìn lại ảnh, chỉ chọn chữ đúng cho các chỗ đang tô vàng; phần ngoài [[ ]] không bao giờ bị đụng tới. */
+export async function recheckMarks(
+  key: string,
+  models: string[],
+  jpegBase64: string,
+  text: string,
+): Promise<{ text: string; changed: number }> {
+  const flag = /\[\[(.*?)\]\]/g;
+  if (!text.match(flag)) return { text, changed: 0 };
+  let n = 0;
+  const prompt = SOAT_PROMPT + text.replace(flag, (_m, w: string) => `[[${++n}: ${w}]]`);
+  const { value } = await askImage<Map<number, string>>(key, models, jpegBase64, prompt, SOAT_SCHEMA, (o) => {
+    if (!Array.isArray(o.cho)) return undefined;
+    const m = new Map<number, string>();
+    for (const it of o.cho as { so?: unknown; dung?: unknown }[]) {
+      if (typeof it?.so === "number" && typeof it?.dung === "string") m.set(it.so, it.dung.replace(/\[\[|\]\]/g, "").trim());
+    }
+    return m;
+  });
+  let seq = 0;
+  let changed = 0;
+  const out = text.replace(flag, (m0, w: string) => {
+    const nw = value.get(++seq);
+    if (nw && nw !== w && !nw.includes("\n") && nw.length <= 3 * w.length + 10) {
+      changed++;
+      return `[[${nw}]]`;
+    }
+    return m0;
+  });
+  return { text: out, changed };
 }
