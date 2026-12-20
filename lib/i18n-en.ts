@@ -1039,7 +1039,7 @@ export const EN: Record<string, string> = {
   "Báo thiếu trước khi xuất": "Flags missing fields before export",
   "Thiếu ô bắt buộc thì app không xuất, báo đỏ và khoanh đúng ô cần điền.": "If a required field is empty, the app does not export and outlines the field in red.",
   "Hồ sơ không rời máy": "Case files stay on your computer",
-  "Hồ sơ và văn bản lưu trên máy (không để trong OneDrive). Đọc lại bằng AI là tùy chọn, chỉ gửi dòng số/ngày cắt ra khi bấm.": "Case files and documents are stored locally (not in OneDrive). AI re-reading is optional and only sends cropped number/date lines when you click.",
+  "Hồ sơ và văn bản lưu trên máy (không để trong OneDrive). Không dùng AI, không gửi dữ liệu ra ngoài.": "Case files and documents are stored locally (not in OneDrive). No AI is used and no data is sent out.",
   "Các giai đoạn": "Stages",
   "Tiếp nhận, giải quyết nguồn tin; bắt, tạm giữ, gia hạn tạm giữ": "Intake and handling of crime reports; arrest, custody, custody extension",
   "Văn bản giai đoạn truy tố": "Prosecution-stage documents",

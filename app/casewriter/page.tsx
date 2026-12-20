@@ -66,7 +66,7 @@ export default async function CaseWriterPage() {
               </li>
               <li>
                 <b>Hồ sơ không rời máy</b>
-                <span>Hồ sơ và văn bản lưu trên máy (không để trong OneDrive). Đọc lại bằng AI là tùy chọn, chỉ gửi dòng số/ngày cắt ra khi bấm.</span>
+                <span>Hồ sơ và văn bản lưu trên máy (không để trong OneDrive). Không dùng AI, không gửi dữ liệu ra ngoài.</span>
               </li>
             </ul>
 
