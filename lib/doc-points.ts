@@ -160,6 +160,12 @@ export const POINTS: Record<string, string[]> = {
     "Thủ tục tố tụng thân thiện; tạm giữ, tạm giam, thời hạn với người chưa thành niên",
     "Biện pháp giáo dục tại trường giáo dưỡng; thi hành án, tái hòa nhập",
   ],
+  "phap-lenh-xlhc-toa-an-hop-nhat": [
+    "Toàn văn Pháp lệnh 03/2022 đã gộp sửa đổi theo Pháp lệnh 08/2025",
+    "Thủ tục Tòa án xem xét đưa vào trường giáo dưỡng, cơ sở giáo dục bắt buộc, cai nghiện bắt buộc",
+    "Hoãn, miễn, giảm thời hạn, tạm đình chỉ; khiếu nại, kiến nghị, kháng nghị",
+    "Chưa gồm sửa đổi theo Pháp lệnh 02/2026, hiệu lực 01/7/2026",
+  ],
   "phap-lenh-02-2026": [
     "Thủ tục đưa vào trường giáo dưỡng, cơ sở giáo dục bắt buộc, cai nghiện bắt buộc; hiệu lực 01/7/2026",
     "Thời hạn xem xét 10 ngày, vụ phức tạp không quá 20 ngày",

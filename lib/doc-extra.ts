@@ -5,6 +5,7 @@
 
 /** Người ký, theo id văn bản. */
 export const SIGNERS: Record<string, string[]> = {
+  "phap-lenh-xlhc-toa-an-hop-nhat": ["Lê Quang Tùng"],
   "phap-lenh-02-2026": ["Trần Thanh Mẫn"],
   "luat-pcmt-2025": ["Trần Thanh Mẫn"],
   "cv-csdt-hai-phong-nq54-nq60-2026": ["Bùi Trung Thành"],
@@ -676,7 +677,7 @@ export const RELATED_CLUSTERS: { topic: string; ids: string[] }[] = [
   { topic: "Tiếp nhận, giải quyết nguồn tin về tội phạm", ids: ["ttlt-01-2017-nguon-tin", "ttlt-01-2021-nguon-tin", "tt-28-2020-bca", "hd-14-2022-lua-dao-mang", "ttlt-14-2026-dat-dai", "hd-218-2024-vkstc-bca"] },
   { topic: "Bộ luật Hình sự và hướng dẫn thi hành", ids: ["blhs-hop-nhat", "blhs-2026-36-qh16", "nq-54-2026-qh16", "cv-732-2026-tandtc", "nq-41-2017-qh14", "nq-08-2021-ubtvqh15", "kh-221-2026-vkstc", "cv-csdt-hai-phong-nq54-nq60-2026"] },
   { topic: "Dao có tính sát thương cao, vũ khí", ids: ["luat-vu-khi-hop-nhat", "tt-75-2024-bca", "bb-ln-ninh-binh-06-02-2026", "cv-01-2026-tandtc", "cv-250-2026-tandtc", "nq-03-2022-hdtp", "kl-ln-ninh-binh-q3-2026", "tb-01-2026-ln-ninh-binh", "cv-989-2021-vkstc", "so-tay-xnc-iuu-vu-khi-2026-vkstc"] },
-  { topic: "Tội phạm ma túy", ids: ["luat-pcmt-2025", "phap-lenh-02-2026", "nd-19-2018-ma-tuy", "nd-28-2026-ma-tuy", "cv-3933-2025-vkstc", "cv-2667-2025-vkstc", "cv-89-2020-tandtc", "cv-02-2021-tandtc", "gd-ma-tuy-2019-2020-vkstc", "tb-892-2020-vkstc", "tb-5-2021-vc1"] },
+  { topic: "Tội phạm ma túy", ids: ["luat-pcmt-2025", "phap-lenh-02-2026", "phap-lenh-xlhc-toa-an-hop-nhat", "nd-19-2018-ma-tuy", "nd-28-2026-ma-tuy", "cv-3933-2025-vkstc", "cv-2667-2025-vkstc", "cv-89-2020-tandtc", "cv-02-2021-tandtc", "gd-ma-tuy-2019-2020-vkstc", "tb-892-2020-vkstc", "tb-5-2021-vc1"] },
   { topic: "Giám định tư pháp trong tố tụng hình sự", ids: ["ttlt-01-2025-giam-dinh", "ttlt-02-2026-giam-dinh", "ttlt-13-2026-thong-ke-giam-dinh", "ttlt-01-2017-giam-dinh-tham-nhung"] },
   { topic: "Quy chế, biểu mẫu công tố và kiểm sát điều tra", ids: ["qd-06-vkstc-quy-che", "qd-457-2025-vkstc-quy-che", "tt-03-2026-vkstc-bieu-mau", "tt-02-2025-vkstc", "ttlt-01-2026-cqdt-vks"] },
   { topic: "Giải đáp vướng mắc, thỉnh thị", ids: ["qd-69-2026-vkstc-thinh-thi", "cv-1179-2024-vkstc", "cv-2667-2025-vkstc", "cv-4962-2023-vkstc", "cv-2160-2023-vkstc", "cv-5442-2020-vkstc", "cv-5887-2019-vkstc", "cv-5024-2018-vkstc", "tl-giai-dap-thqct-ksxx-2020-vkstc", "gd-ma-tuy-2019-2020-vkstc", "hd-218-2024-vkstc-bca", "cv-989-2021-vkstc", "cv-2993-2020-vkstc", "ct-3-2017-vkstc"] },
@@ -694,7 +695,7 @@ export const RELATED_CLUSTERS: { topic: string; ids: string[] }[] = [
   { topic: "Giao thông đường bộ", ids: ["luat-ttatgtdb-hop-nhat", "nd-151-2024-giao-thong", "kl-ln-ninh-binh-q4-2025"] },
   { topic: "Liên ngành Ninh Bình", ids: ["kl-ln-ninh-binh-q4-2025", "kl-ln-ninh-binh-q3-2026", "tb-01-2026-ln-ninh-binh", "tb-149-2025-rkn-ninh-binh", "ct-ln-ninh-binh-2026", "kl-ln-ninh-binh-q2-2026", "bb-ln-ninh-binh-06-02-2026"] },
   { topic: "Thông báo rút kinh nghiệm", ids: ["tb-149-2025-rkn-ninh-binh", "tb-26-2026-vkstc-hang-gia-thuoc", "tb-60-2026-vkstc-huy-hoai", "tb-01-2025-vpt1-tien-tam-giu", "tb-2699-2026-p2-cao-trang", "tb-512-2026-p2-gay-roi", "tb-116-2025-p3-hoa-don"] },
-  { topic: "Xử phạt vi phạm hành chính", ids: ["luat-xlvphc-hop-nhat", "phap-lenh-02-2026", "nd-282-2025-xlvphc-an-ninh"] },
+  { topic: "Xử phạt vi phạm hành chính", ids: ["luat-xlvphc-hop-nhat", "phap-lenh-02-2026", "phap-lenh-xlhc-toa-an-hop-nhat", "nd-282-2025-xlvphc-an-ninh"] },
   { topic: "Phiên tòa hình sự", ids: ["hd-21-2026-vkstc-trinh-chieu", "ttlt-05-2025-vang-mat", "ttlt-03-2025-tham-quyen"] },
   { topic: "Tố tụng hình sự", ids: ["bltths-hop-nhat", "bltths-2026-50-qh16", "nq-60-2026-qh16", "cv-732-2026-tandtc", "ttlt-04-2026-chi-tiet-bltths", "ttlt-02-2017-tra-ho-so", "ttlt-03-2018-ghi-am", "tb-902-2020-vkstc", "tb-6-2021-vc1", "kh-221-2026-vkstc", "cv-csdt-hai-phong-nq54-nq60-2026"] },
   { topic: "Tổng hợp hình phạt", ids: ["tb-294-2020-vkstc", "tb-4-2020-vc1", "cv-2993-2020-vkstc"] },
