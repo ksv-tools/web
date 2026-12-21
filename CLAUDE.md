@@ -109,6 +109,8 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    - 16/12/2026 thêm nội bộ `cv-csdt-hai-phong-nq54-nq60-2026` (công văn 15/CSĐT-PC01(Đ2) ngày 10/12/2026 của Cơ quan CSĐT
      Công an TP Hải Phòng về NQ 54, NQ 60; file gốc không kèm Phụ lục). Đã tải lên Sheet, đã mở thử trên trang thật.
    - Đọc PDF bằng lớp chữ thì phải **xem cả ảnh trang đầu, trang cuối**: số, ngày, dấu, chữ ký thường là hình vẽ, không có trong chữ.
+   - 21/12/2026: thay Luật PCMT 2021 (117/VBHN) bằng Luật 120/2025/QH15 (`luat-pcmt-2025`, hiệu lực 01/7/2026, bản scan;
+     chữ để tìm kiếm ở `data/noi-dung-bo-sung/`). Ô tìm văn bản có "Tìm chính xác cụm từ" (`?chinh-xac=1`).
    - Không đăng: TTLT 03/2023, QĐ 139/2020, QĐ 140/2025, KH 122/2020 (đã bị thay). QĐ 405/2026 (khung kiến trúc số): bản đầy đủ
      ghi "Lưu hành nội bộ ngành", có chi tiết mạng, an ninh; người dùng quyết **bỏ hẳn** (15/12/2026).
 1. **2026-12-14 — Đăng 22 văn bản từ thư mục `D:\MINH\06. LINH TINH\Thông báo rút kinh nghiệm - Giải đáp`: XONG**

@@ -55,7 +55,7 @@ function metaText(d: LegalDoc): string {
 
 const META = new Map(DOCUMENTS.map((d) => [d.id, metaText(d)]));
 
-type Body = { raw: string; folded: string };
+type Body = { raw: string; folded: string; lower?: string };
 let bodies: Map<string, Body> | null = null;
 let loading: Promise<Map<string, Body>> | null = null;
 
@@ -136,7 +136,12 @@ function cut(raw: string, at: number, len: number): Hit["snippet"] {
  * Mọi từ phải có mặt (theo trọn tiếng). Văn bản có đúng cụm từ hoặc các từ đứng gần nhau được giữ lại và xếp trước;
  * chỉ khi không có văn bản nào như vậy mới hiện các văn bản có từ rải rác. Khớp ở tên, số hiệu xếp trước nữa.
  */
-export function search(q: string, body: Map<string, Body> | null): Hit[] {
+export function search(
+  q: string,
+  body: Map<string, Body> | null,
+  exactOnly = false,
+): Hit[] {
+  if (exactOnly) return searchExact(q, body);
   const ws = words(q);
   if (!ws.length) return [];
   const phrase = ws.join(" ");
@@ -177,4 +182,73 @@ export function search(q: string, body: Map<string, Body> | null): Hit[] {
   return (good.length ? good : hits).sort(
     (a, b) => b.score - a.score || b.d.date.localeCompare(a.d.date),
   );
+}
+
+/* ---------------- Tìm chính xác cụm từ ---------------- */
+
+/** "tuý" và "túy", "hoà" và "hòa"… là một (chỉ khác chỗ đặt dấu); đổi 2 ký tự thành 2 ký tự nên giữ độ dài. */
+const TONE: Record<string, string> = Object.fromEntries(
+  "òa:oà óa:oá ỏa:oả õa:oã ọa:oạ òe:oè óe:oé ỏe:oẻ õe:oẽ ọe:oẹ ùy:uỳ úy:uý ủy:uỷ ũy:uỹ ụy:uỵ"
+    .split(" ")
+    .map((p) => p.split(":") as [string, string]),
+);
+const TONE_RE = new RegExp(Object.keys(TONE).join("|"), "g");
+const lowerNfc = (s: string) =>
+  s.normalize("NFC").toLowerCase().replace(TONE_RE, (m) => TONE[m]!);
+const META_LOWER = new Map<string, string>();
+
+/**
+ * Cụm từ phải có đúng như đã gõ: các tiếng liền nhau, đúng thứ tự, trọn tiếng (không khớp giữa tiếng).
+ * Gõ có dấu thì phân biệt dấu ("ma túy" không khớp "mã tuý"... trừ khác hoa/thường); gõ không dấu thì bỏ qua dấu.
+ */
+function exactPattern(q: string): { re: RegExp; accent: boolean } | null {
+  const toks = lowerNfc(q)
+    .split(/\s+/)
+    .map((t) => t.replace(/^["“”]+|["“”]+$/g, ""))
+    .filter(Boolean);
+  if (!toks.length) return null;
+  const accent = toks.some((t) => fold(t) !== t);
+  const esc = toks.map((t) =>
+    (accent ? t : fold(t)).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+  );
+  const body = esc.join("\\s+");
+  return {
+    re: new RegExp(`(?<![\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}])`, "u"),
+    accent,
+  };
+}
+
+function searchExact(q: string, body: Map<string, Body> | null): Hit[] {
+  const pat = exactPattern(q);
+  if (!pat) return [];
+  const { re, accent } = pat;
+  const text = (s: string | undefined) =>
+    s ? (accent ? lowerNfc(s) : fold(s)) : "";
+  const hits: Hit[] = [];
+  for (const d of DOCUMENTS) {
+    let meta: string;
+    if (accent) {
+      meta = META_LOWER.get(d.id) ?? "";
+      if (!meta) {
+        meta = lowerNfc(
+          [d.name, d.number, d.title, d.note, d.issuerDetail ?? issuerName(d.issuer),
+            d.signers?.join(" "), d.points?.join(" ")].filter(Boolean).join(" "),
+        );
+        META_LOWER.set(d.id, meta);
+      }
+    } else meta = META.get(d.id)!;
+    const b = body?.get(d.id);
+    let snippet: Hit["snippet"];
+    if (b) {
+      const t = accent ? (b.lower ??= lowerNfc(b.raw)) : b.folded;
+      const m = re.exec(t);
+      if (m) snippet = cut(b.raw, m.index, m[0].length);
+    }
+    const inMeta = re.test(meta);
+    if (!inMeta && !snippet) continue;
+    let score = (inMeta ? 40 : 0) + (snippet ? 20 : 0);
+    if (re.test(text(d.name)) || re.test(text(d.number))) score += 60;
+    hits.push({ d, score, close: true, exact: true, snippet });
+  }
+  return hits.sort((a, b) => b.score - a.score || b.d.date.localeCompare(a.d.date));
 }

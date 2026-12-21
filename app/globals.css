@@ -3189,6 +3189,39 @@ a.tool-card:hover .tool-name {
   min-height: 50px;
 }
 
+.vb-search .vb-exact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-size: 14px;
+  color: var(--ink-2);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.vb-search .vb-exact input {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--sky-strong);
+  box-shadow: none;
+}
+
+.vb-exact-tag {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sky-strong) 14%, transparent);
+  color: var(--sky-strong);
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
 /* Ba cột */
 .vb-layout {
   display: grid;

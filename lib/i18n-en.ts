@@ -609,6 +609,8 @@ export const EN: Record<string, string> = {
   "Danh mục do người quản trị tổng hợp để tham khảo và đang được bổ sung dần. Trước khi áp dụng, hãy đối chiếu bản gốc và tình trạng hiệu lực trên cổng thông tin của cơ quan ban hành.":
     "This list is compiled by the administrator for reference and is being expanded. Before applying a document, check the original and its legal status on the issuing agency's portal.",
   "Tìm kiếm": "Search",
+  "Tìm chính xác cụm từ": "Exact phrase",
+  "chính xác cụm từ": "exact phrase",
   "Tìm văn bản": "Search documents",
   "Nhập số hiệu, tên văn bản, người ký hoặc nội dung cần tìm (gõ không dấu cũng được)…":
     "Enter a number, title, signer or any text to find (Vietnamese without accents works too)…",

@@ -160,10 +160,12 @@ export const POINTS: Record<string, string[]> = {
     "Thủ tục tố tụng thân thiện; tạm giữ, tạm giam, thời hạn với người chưa thành niên",
     "Biện pháp giáo dục tại trường giáo dưỡng; thi hành án, tái hòa nhập",
   ],
-  "luat-pcmt-hop-nhat": [
-    "Quản lý người sử dụng trái phép chất ma túy",
-    "Cai nghiện tự nguyện, bắt buộc; người nghiện từ đủ 12 đến dưới 18 tuổi",
-    "Trách nhiệm phòng, chống ma túy của cơ quan, tổ chức",
+  "luat-pcmt-2025": [
+    "Quản lý người sử dụng trái phép chất ma túy; xét nghiệm, lập danh sách",
+    "Cai nghiện tự nguyện, bắt buộc: lần đầu 24 tháng, từ lần thứ hai 36 tháng",
+    "Cai nghiện bắt buộc với người từ đủ 12 đến dưới 18 tuổi; cai nghiện cho người bị tạm giam, phạm nhân",
+    "Giám sát điện tử người cai nghiện tại gia đình, điều trị thay thế, quản lý sau cai",
+    "Hiệu lực từ 01/7/2026, thay thế Luật số 73/2021/QH14; có điều khoản chuyển tiếp",
   ],
   "luat-vu-khi-hop-nhat": [
     "Khái niệm vũ khí, vũ khí quân dụng, vũ khí thô sơ, vật liệu nổ, công cụ hỗ trợ",

@@ -51,14 +51,17 @@ export function DocsBrowser() {
       ? SAVED
       : (GROUPS.find((g) => g.id === nhom)?.id ?? DEFAULT_GROUP);
   const urlQ = sp.get("q") ?? "";
+  const exact = sp.get("chinh-xac") === "1";
 
   const [q, setQ] = useState(urlQ);
   useEffect(() => setQ(urlQ), [urlQ]);
 
-  const submit = (value: string) => {
+  const submit = (value: string, ex = exact) => {
     const p = new URLSearchParams(sp.toString());
     if (value.trim()) p.set("q", value.trim());
     else p.delete("q");
+    if (ex) p.set("chinh-xac", "1");
+    else p.delete("chinh-xac");
     router.replace(`/van-ban?${p.toString()}`, { scroll: false });
   };
 
@@ -100,6 +103,17 @@ export function DocsBrowser() {
             placeholder="Nhập số hiệu, tên văn bản, người ký hoặc nội dung cần tìm (gõ không dấu cũng được)…"
             aria-label="Tìm văn bản"
           />
+          <label
+            className="vb-exact"
+            title="Chỉ hiện văn bản có đúng cụm từ đã gõ (các tiếng liền nhau, đúng thứ tự; gõ có dấu thì phân biệt dấu)"
+          >
+            <input
+              type="checkbox"
+              checked={exact}
+              onChange={(e) => submit(q, e.target.checked)}
+            />
+            Tìm chính xác cụm từ
+          </label>
           <button type="submit" className="btn btn-primary">
             Tìm kiếm
           </button>
@@ -108,7 +122,7 @@ export function DocsBrowser() {
 
       <div className="wrap vb-layout">
         {urlQ ? (
-          <SearchResults q={urlQ} />
+          <SearchResults q={urlQ} exact={exact} />
         ) : field.ready ? (
           <FieldDocs key={`${field.id}-${view}`} field={field.id} view={view} />
         ) : (
@@ -262,7 +276,7 @@ function FieldDocs({ field, view }: { field: FieldId; view: View }) {
 
 /* ---------------- Kết quả tìm kiếm (mọi lĩnh vực) ---------------- */
 
-function SearchResults({ q }: { q: string }) {
+function SearchResults({ q, exact }: { q: string; exact: boolean }) {
   const [body, setBody] = useState<Awaited<
     ReturnType<typeof loadBodies>
   > | null>(null);
@@ -274,9 +288,9 @@ function SearchResults({ q }: { q: string }) {
       live = false;
     };
   }, []);
-  useEffect(() => setScope({}), [q]);
+  useEffect(() => setScope({}), [q, exact]);
 
-  const hits = useMemo(() => search(q, body), [q, body]);
+  const hits = useMemo(() => search(q, body, exact), [q, body, exact]);
   const shown = hits.filter(
     (h) =>
       (!scope.field || h.d.field === scope.field) &&
@@ -342,7 +356,10 @@ function SearchResults({ q }: { q: string }) {
 
       <section className="vb-main vb-card">
         <header className="vb-main-head">
-          <h2>Kết quả tìm “{q}”</h2>
+          <h2>
+            Kết quả tìm “{q}”
+            {exact && <small className="vb-exact-tag">chính xác cụm từ</small>}
+          </h2>
           <span>
             {shown.length} văn bản
             {!body && " · đang tải nội dung toàn văn…"}
