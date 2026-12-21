@@ -610,6 +610,7 @@ export const EN: Record<string, string> = {
     "This list is compiled by the administrator for reference and is being expanded. Before applying a document, check the original and its legal status on the issuing agency's portal.",
   "Tìm kiếm": "Search",
   "Tìm chính xác cụm từ": "Exact phrase",
+  "Pháp lệnh": "Ordinance",
   "chính xác cụm từ": "exact phrase",
   "Tìm văn bản": "Search documents",
   "Nhập số hiệu, tên văn bản, người ký hoặc nội dung cần tìm (gõ không dấu cũng được)…":

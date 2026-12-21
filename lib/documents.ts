@@ -55,7 +55,7 @@ export const ISSUERS: { id: IssuerId; name: string }[] = [
 export type DocTypeId =
   | "bo-luat"
   | "luat"
-  | "nq-qh"
+  | "phap-lenh" | "nq-qh"
   | "nghi-dinh"
   | "ttlt"
   | "thong-tu"
@@ -69,6 +69,7 @@ export type DocTypeId =
 export const DOC_TYPES: { id: DocTypeId; name: string }[] = [
   { id: "bo-luat", name: "Bộ luật" },
   { id: "luat", name: "Luật" },
+  { id: "phap-lenh", name: "Pháp lệnh" },
   { id: "nq-qh", name: "Nghị quyết Quốc hội, UBTVQH" },
   { id: "nghi-dinh", name: "Nghị định" },
   { id: "ttlt", name: "Thông tư liên tịch" },

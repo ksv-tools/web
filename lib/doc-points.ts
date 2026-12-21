@@ -160,6 +160,13 @@ export const POINTS: Record<string, string[]> = {
     "Thủ tục tố tụng thân thiện; tạm giữ, tạm giam, thời hạn với người chưa thành niên",
     "Biện pháp giáo dục tại trường giáo dưỡng; thi hành án, tái hòa nhập",
   ],
+  "phap-lenh-02-2026": [
+    "Thủ tục đưa vào trường giáo dưỡng, cơ sở giáo dục bắt buộc, cai nghiện bắt buộc; hiệu lực 01/7/2026",
+    "Thời hạn xem xét 10 ngày, vụ phức tạp không quá 20 ngày",
+    "Viện kiểm sát nghiên cứu, sao chụp hồ sơ, nhận hồ sơ điện tử; Kiểm sát viên phát biểu tại phiên họp",
+    "Khiếu nại, kiến nghị, kháng nghị: 03 ngày làm việc",
+    "Bổ sung Điều 28a: tạm đình chỉ, miễn thời gian cai nghiện bắt buộc còn lại",
+  ],
   "luat-pcmt-2025": [
     "Quản lý người sử dụng trái phép chất ma túy; xét nghiệm, lập danh sách",
     "Cai nghiện tự nguyện, bắt buộc: lần đầu 24 tháng, từ lần thứ hai 36 tháng",
