@@ -100,7 +100,13 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
 
 ## Trạng thái (5 mục gần nhất)
 
-0. **2026-12-15 — Nhập 7 văn bản từ `vb mới`, viết "Nội dung chính" cho 555 văn bản còn thiếu** (commit fc06916, 8aac29b).
+1. **2026-12-23 — Biểu mẫu Thi hành án hình sự (89 mẫu, QĐ 14/QĐ-VKSTC ngày 15/7/2026): đã đẩy lên `main`.** Người dùng gửi
+   `bieu_mau_THAHS_2026.rar` (RAR5: giải nén bằng `bsdtar`, 7z của Debian không đọc được). File .doc đổi sang .docx bằng
+   LibreOffice, xóa tên tác giả trong thuộc tính; `public/bieu-mau/qd14-NN.docx`. Dữ liệu ở `lib/bieu-mau-thahs.ts` (danh sách,
+   7 nhóm, căn cứ + chú thích lấy từ footnote), gộp vào `FORMS`/`FORM_GROUPS`/`FORM_DETAILS`. Nguồn có `field` (`hinh-su` /
+   `tha-hinh-su`); `FormsBrowser` lọc theo lĩnh vực, chặng/loại chỉ hiện cái có. Mẫu QĐ14 không có nút CaseWriter.
+   Mẫu 78 không ghi ký hiệu (để "78"), 84 mất tiêu đề đầu trang khi đọc (đặt 84/HC theo nhóm).
+2. **2026-12-15 — Nhập 7 văn bản từ `vb mới`, viết "Nội dung chính" cho 555 văn bản còn thiếu** (commit fc06916, 8aac29b).
    Mọi văn bản hình sự nay đều có "Nội dung chính". 6 công khai (HD 27/2026, CT 05/2026, CT 03/2017, QĐ 46/2017, 358/2025,
    359/2020); 1 nội bộ `so-tay-xnc-iuu-vu-khi-2026-vkstc`: đã tải lên Sheet, đã mở thử trên trang thật.
    - "Nội dung chính" viết từ trích đoạn và phần "vấn đề cần rút kinh nghiệm", không đọc toàn văn từng văn bản; đã dò máy với
@@ -113,7 +119,7 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
      chữ để tìm kiếm ở `data/noi-dung-bo-sung/`). Ô tìm văn bản có "Tìm chính xác cụm từ" (`?chinh-xac=1`).
    - Không đăng: TTLT 03/2023, QĐ 139/2020, QĐ 140/2025, KH 122/2020 (đã bị thay). QĐ 405/2026 (khung kiến trúc số): bản đầy đủ
      ghi "Lưu hành nội bộ ngành", có chi tiết mạng, an ninh; người dùng quyết **bỏ hẳn** (15/12/2026).
-1. **2026-12-14 — Đăng 22 văn bản từ thư mục `D:\MINH\06. LINH TINH\Thông báo rút kinh nghiệm - Giải đáp`: XONG**
+3. **2026-12-14 — Đăng 22 văn bản từ thư mục `D:\MINH\06. LINH TINH\Thông báo rút kinh nghiệm - Giải đáp`: XONG**
    (commit 23f151a + commit Nội dung chính). 15 công khai (TBRKN VKSTC 2020: 767, 849, 892–895, 897, 902; THAHS 294, 373,
    CV 2993/V8; CV 989/V1, 2396/V3; HDLN 218/2024; tài liệu giải đáp V7-V14 2020 bản PDF), 7 nội bộ (VC1 04/2020, 05, 06,
    09/2021; P2, P8 Ninh Bình; sách giải đáp ma túy 2019–2020), đã tải lên Sheet, đã thử mở trên trang thật. Có "Nội dung
@@ -123,30 +129,16 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
      Chrome), bỏ dòng dấu "công văn đến", rồi `che_ten.paragraphs` → `mask` → khôi phục địa danh bị viết tắt nhầm
      (ví dụ "Vĩnh P" ← tên phạm nhân "Phúc") → `to_html`. File `.doc` cũ đọc bằng olefile (piece table), không dùng Word COM.
    - 09/TB-VC1-HS ghi ngày 02/3/2020 nhưng VKS tỉnh nhận 9/3/2021 → xếp năm 2021, có ghi chú.
-2. **2026-12-11 — Công cụ Ẩn danh văn bản (`/cong-cu/an-danh-van-ban`, app v1.0.0): đã đăng.** Bản cài ở kho công khai
+4. **2026-12-11 — Công cụ Ẩn danh văn bản (`/cong-cu/an-danh-van-ban`, app v1.0.0): đã đăng.** Bản cài ở kho công khai
    `ksv-tools/an-danh-van-ban-ban-cai` (`AnDanhVanBan.zip` để tải, `AnDanhVanBan.exe` cho nút cập nhật). App bắt kích hoạt
    (tên app `an-danh-van-ban`, máy chủ không cần đăng ký thêm). Có dịch tiếng Anh, 2 mục Trợ lý (`an-danh`, `an-danh-cach-dung`).
    Ảnh công cụ `public/anh/cong-cu/an-danh-van-ban.jpg` **tạm chép từ mau-van-ban.jpg**, chờ ảnh riêng.
-3. **2026-12-11 — Công cụ Tính án phí, lệ phí (`/cong-cu/an-phi`): đã deploy.** Theo Nghị quyết 326/2016/UBTVQH14 (đối chiếu
+5. **2026-12-11 — Công cụ Tính án phí, lệ phí (`/cong-cu/an-phi`): đã deploy.** Theo Nghị quyết 326/2016/UBTVQH14 (đối chiếu
    toàn văn ở luatminhkhue.vn; trang tham khảo người dùng đưa ghi nhầm hòa giải thành 50% là "Điều 27", đúng là khoản 7
    Điều 26). Phần tính `lib/an-phi/calc.ts` (biểu lũy tiến, tạm ứng Điều 7, phúc thẩm Điều 23/29/34, lệ phí, đọc số tiền
    bằng chữ giống `vnnum.py` của Cảnh sát chính tả), giao diện `components/AnPhiCalc.tsx` dùng lại lớp `.tg-*` + `.ap-*`.
    Có dịch tiếng Anh, 2 mục Trợ lý (`an-phi`, `an-phi-tam-ung`). Người dùng chốt: **không làm bản app Windows** cho công cụ này. Chốt 2026-12-11: tạm ứng án phí KDTM có giá ngạch tối thiểu 3.000.000 đ (mức KDTM không giá ngạch), không hạ về 300.000. Đã đối chiếu toàn văn (caselaw.vn, ketoananpha.vn) Điều 7, 12, 13, 22, 23, 26, 27, 29, 32, 34 + Danh mục: khớp.
-4. **2026-12-07 — Nhập văn bản từ nvks.vksndtc.gov.vn: XONG phần hình sự** (đợt 1–3 công khai: 29 + 122 + 133;
-   đợt 4 nội bộ: 285, đã tải đủ lên Sheet, 298/298 văn bản nội bộ có file). Commit d40a5d0, 578f2cc, bc73c6c, ed88bb0.
-   - **Cách làm lần sau:** dấu trang ở `/quan-tri` (`public/nvks-dau-trang.js`) hoặc Claude tự tải → `Dang-van-ban.bat`
-     (`scripts/dang-van-ban.py`; `public/da-co.json` để đối chiếu). Danh mục nvks ở `/data/catalog.json` của trang đó, mỗi
-     trang văn bản có PDF gốc và bản chữ `.docx`; bảng lọc trên máy `danh-sach-van-ban/nvks-danh-muc.xlsx`.
-   - **Có họ tên người trong vụ án** thì đăng bản `.html` che tên (`scripts/che_ten.py`: `read_docx` → `paragraphs` →
-     `mask` → `to_html`; rà lại bằng `leftovers` và đọc mẫu). Che tự động, có thể sót hoặc viết tắt nhầm chữ.
-   - Người dùng quyết: rút kinh nghiệm của VKSND tối cao đăng công khai; của đơn vị khác, liên ngành vào nội bộ.
-     Nội bộ chỉ dùng `.html` (Sheet không chứa nổi PDF), tải lên bằng "Tải nhiều file một lần" ở `/quan-tri`
-     (nhiều file hoặc gói `.json` {tên file: nội dung}), khoảng 5 giây mỗi file.
-   - **Chờ bản chính thức (kiểm 08/12/2026):** Bộ luật TTHS 50/2026/QH16 đã thay bằng bản scan có chữ ký (người dùng gửi); chưa có toàn văn Luật Tổ chức CQĐTHS (sửa đổi) thông qua 20/11/2026 (web vẫn dùng VBHN 163).
-   - Giữ lại chưa đăng: 321/QĐ, 240/QĐ, 09 và 39/TB-VKSTC, 449/V14. Chưa đăng: văn bản ngoài hình sự (khoảng 660).
-   - **Còn treo:** báo văn bản mới hằng ngày chưa làm; kho văn bản 547 MB
-     (GitHub Pages tối đa 1 GB, gần 800 MB thì tính chuyển Cloudflare R2), chỉ mục tìm kiếm 13 MB.
-Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md) (giai đoạn 3 chưa làm).
+
 Việc treo, chưa quyết: xóa hẳn commit cũ còn chứa 4 PDF nội bộ (lịch sử đã viết lại và force-push, nhưng commit cũ vẫn mở được
 bằng SHA trên GitHub) — cần gửi GitHub Support hoặc tạo lại kho; đã đề xuất, người dùng chưa chọn.
 

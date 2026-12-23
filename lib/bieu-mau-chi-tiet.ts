@@ -1,7 +1,9 @@
 // Tạo tự động bằng script lập danh mục biểu mẫu (phiên CaseWriter 04/12/2026). Sửa tay được.
 export type FormDetail = { art: string; bl: string; rel: string; canCu: string[]; fields: string[]; notes: string[] };
 
-export const FORM_DETAILS: Record<string, FormDetail> = {
+import { THAHS_DETAILS } from "./bieu-mau-thahs";
+
+const HS_DETAILS: Record<string, FormDetail> = {
 "tt03-001": {
 "art": "",
 "bl": "133, 144, 145, 146",
@@ -7871,3 +7873,5 @@ export const FORM_DETAILS: Record<string, FormDetail> = {
 ]
 }
 };
+
+export const FORM_DETAILS: Record<string, FormDetail> = { ...HS_DETAILS, ...THAHS_DETAILS };

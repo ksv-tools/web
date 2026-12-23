@@ -260,13 +260,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. Biểu mẫu tố tụng hình sự */}
+      {/* 5. Biểu mẫu hình sự, thi hành án hình sự */}
       <section className="home-block home-forms" id="bieu-mau">
         <div className="wrap">
           <div className="section-head">
             <div>
               <span className="eyebrow-line">Biểu mẫu</span>
-              <h2 className="h-section">Biểu mẫu tố tụng hình sự</h2>
+              <h2 className="h-section">Biểu mẫu hình sự, thi hành án hình sự</h2>
             </div>
             <Link href="/bieu-mau" className="link">
               Mở kho biểu mẫu <Icon name="arrow" size={18} />
@@ -274,7 +274,7 @@ export default function Home() {
           </div>
           <div className="home-form-grid">
             {FORM_SOURCES.map((s) => (
-              <Link key={s.id} href="/bieu-mau" className="home-form">
+              <Link key={s.id} href={s.field === "hinh-su" ? "/bieu-mau" : `/bieu-mau?linh-vuc=${s.field}`} className="home-form">
                 <b>{FORMS.filter((f) => f.src === s.id).length} mẫu</b>
                 <span className="home-form-name">{s.label}</span>
                 <span className="home-form-full">{s.full}</span>

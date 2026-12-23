@@ -623,8 +623,8 @@ export const ENTRIES: Entry[] = [
   {
     id: "bieu-mau",
     q: "Tìm biểu mẫu nghiệp vụ ở đâu?",
-    keys: ["bieu mau", "mau bieu", "mau to tung", "kho bieu mau", "quyet dinh mau", "mau lenh"],
-    a: "Vào **Biểu mẫu**: thanh trên cùng chia theo lĩnh vực, hiện mới có **Hình sự** (biểu mẫu mới nhất của ngành Kiểm sát, từ tiếp nhận nguồn tin đến giám đốc thẩm, tái thẩm); Dân sự, Hành chính, Thi hành án… sẽ bổ sung. Tìm theo từ khóa, lọc theo giai đoạn, loại (Quyết định, Yêu cầu, Biên bản…), xem và tải về. Muốn điền sẵn thông tin vụ án vào mẫu thì dùng **CaseWriter**.",
+    keys: ["bieu mau", "mau bieu", "mau to tung", "kho bieu mau", "quyet dinh mau", "mau lenh", "mau thi hanh an", "mau tha hinh su", "mau tam giam"],
+    a: "Vào **Biểu mẫu**: thanh trên cùng chia theo lĩnh vực, hiện có **Hình sự** (biểu mẫu mới nhất của ngành Kiểm sát, từ tiếp nhận nguồn tin đến giám đốc thẩm, tái thẩm) và **Thi hành án hình sự** (89 mẫu theo Quyết định 14/QĐ-VKSTC năm 2026: kiểm sát tạm giữ, tạm giam, thi hành án, trực tiếp kiểm sát, kháng nghị, kiến nghị); Dân sự, Hành chính… sẽ bổ sung. Tìm theo từ khóa, lọc theo giai đoạn, loại (Quyết định, Yêu cầu, Biên bản…), xem và tải về. Muốn điền sẵn thông tin vụ án vào mẫu thì dùng **CaseWriter**.",
     links: [L.bieuMau, L.caseWriter],
     pages: ["/bieu-mau"],
   },

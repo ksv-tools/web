@@ -6,7 +6,7 @@ import { PageHead } from "@/components/PageHead";
 export const metadata: Metadata = {
   title: "Biểu mẫu",
   description:
-    "Biểu mẫu nghiệp vụ mới nhất của ngành Kiểm sát nhân dân theo lĩnh vực. Hình sự: Thông tư 03/2026/TT-VKSTC, Quy chế 06 và Quy chế 09 của VKSNDTC. Tải .docx, đối chiếu căn cứ, hướng dẫn điền.",
+    "Biểu mẫu nghiệp vụ mới nhất của ngành Kiểm sát nhân dân theo lĩnh vực. Hình sự: Thông tư 03/2026/TT-VKSTC, Quy chế 06 và Quy chế 09 của VKSNDTC. Thi hành án hình sự: Quyết định 14/QĐ-VKSTC năm 2026. Tải .docx, đối chiếu căn cứ, hướng dẫn điền.",
 };
 
 export default function FormsPage() {

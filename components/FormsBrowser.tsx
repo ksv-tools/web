@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { FORM_GROUPS, FORM_SOURCES, FORM_STAGES, FORMS, type FormRow, type FormSource } from "@/lib/bieu-mau";
+import { FORM_GROUPS, FORM_SOURCES, FORM_STAGES, FORMS, type FormField, type FormRow, type FormSource } from "@/lib/bieu-mau";
 import { withBase } from "@/lib/config";
 import { Icon } from "./Icon";
 
@@ -13,17 +13,17 @@ const fold = (s: string) =>
 
 type Scope = { src?: FormSource; group?: string };
 
-/** Lĩnh vực của trang Biểu mẫu. Hiện mới có biểu mẫu hình sự (mọi mẫu trong FORMS thuộc Hình sự). */
-const FORM_FIELDS: { id: string; name: string; ready: boolean }[] = [
+/** Lĩnh vực của trang Biểu mẫu. Mẫu thuộc lĩnh vực nào là theo nguồn (FORM_SOURCES[].field). */
+const FORM_FIELDS: { id: FormField | string; name: string; ready: boolean }[] = [
   { id: "hinh-su", name: "Hình sự", ready: true },
   { id: "dan-su", name: "Dân sự", ready: false },
   { id: "hanh-chinh", name: "Hành chính", ready: false },
-  { id: "tha-hinh-su", name: "Thi hành án hình sự", ready: false },
+  { id: "tha-hinh-su", name: "Thi hành án hình sự", ready: true },
   { id: "tha-dan-su", name: "Thi hành án dân sự", ready: false },
   { id: "khieu-nai", name: "Khiếu nại, tố cáo", ready: false },
 ];
 
-const KINDS = ["Quyết định", "Yêu cầu", "Thông báo", "Báo cáo", "Biên bản", "Lệnh", "Kiến nghị", "Đề nghị", "Đề cương, bài phát biểu"];
+const KINDS = ["Quyết định", "Yêu cầu", "Thông báo", "Báo cáo", "Biên bản", "Lệnh", "Kiến nghị", "Kháng nghị", "Đề nghị", "Kế hoạch", "Kết luận", "Đề cương, bài phát biểu"];
 const kindOf = (k: string) => (KINDS.includes(k) ? k : "Khác");
 const SEARCH = new Map(FORMS.map((f) => [f.id, fold(`${f.code} ${f.name} ${f.kind} ${f.stage}`)]));
 
@@ -34,10 +34,28 @@ export function FormsBrowser() {
   const [scope, setScope] = useState<Scope>({});
   const [stage, setStage] = useState("");
   const [kind, setKind] = useState("");
+  const sources = FORM_SOURCES.filter((s) => s.field === field.id);
+  const inField = useMemo(() => {
+    const ids = new Set(FORM_SOURCES.filter((s) => s.field === field.id).map((s) => s.id));
+    return FORMS.filter((f) => ids.has(f.src));
+  }, [field.id]);
+  const stages = FORM_STAGES.filter((s) => inField.some((f) => f.stage === s)).concat(
+    [...new Set(inField.map((f) => f.stage))].filter((s) => !FORM_STAGES.includes(s)),
+  );
+  const kinds = KINDS.filter((k) => inField.some((f) => f.kind === k));
+  const hasOther = inField.some((f) => kindOf(f.kind) === "Khác");
+  // Đổi lĩnh vực thì bỏ bộ lọc cũ (nguồn, chặng, loại của lĩnh vực trước).
+  const [lastField, setLastField] = useState(field.id);
+  if (lastField !== field.id) {
+    setLastField(field.id);
+    setScope({});
+    setStage("");
+    setKind("");
+  }
 
   const words = fold(q).split(/\s+/).filter(Boolean);
   const matchQ = (f: FormRow) => words.every((w) => SEARCH.get(f.id)!.includes(w));
-  const base = FORMS.filter(
+  const base = inField.filter(
     (f) => matchQ(f) && (!stage || f.stage === stage) && (!kind || kindOf(f.kind) === kind),
   );
   const list = base.filter((f) => (!scope.src || f.src === scope.src) && (!scope.group || f.group === scope.group));
@@ -93,7 +111,11 @@ export function FormsBrowser() {
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Tìm theo tên hoặc mã mẫu, ví dụ: cáo trạng, tạm giam, TT03-097 (gõ không dấu cũng được)…"
+            placeholder={
+              field.id === "tha-hinh-su"
+                ? "Tìm theo tên hoặc số mẫu, ví dụ: giảm án, đặc xá, trại giam, 23/TH (gõ không dấu cũng được)…"
+                : "Tìm theo tên hoặc mã mẫu, ví dụ: cáo trạng, tạm giam, TT03-097 (gõ không dấu cũng được)…"
+            }
             aria-label="Tìm biểu mẫu"
           />
         </form>
@@ -110,7 +132,7 @@ export function FormsBrowser() {
                   <b>{base.length}</b>
                 </button>
               </li>
-              {FORM_SOURCES.map((s) => (
+              {sources.map((s) => (
                 <li key={s.id}>
                   <button
                     type="button"
@@ -149,14 +171,14 @@ export function FormsBrowser() {
           </header>
           <div className="bm-filters">
             <div className="bm-chips" role="group" aria-label="Chặng công việc">
-              {["", ...FORM_STAGES].map((s) => (
+              {["", ...stages].map((s) => (
                 <button key={s || "all"} type="button" aria-pressed={stage === s} onClick={() => setStage(s)}>
                   {s || "Mọi chặng"}
                 </button>
               ))}
             </div>
             <div className="bm-chips" role="group" aria-label="Loại văn bản">
-              {["", ...KINDS, "Khác"].map((k) => (
+              {["", ...kinds, ...(hasOther ? ["Khác"] : [])].map((k) => (
                 <button key={k || "all"} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
                   {k || "Mọi loại"}
                 </button>
@@ -196,10 +218,10 @@ export function FormsBrowser() {
           <section className="vb-card">
             <h3 className="vb-card-head">Kho biểu mẫu</h3>
             <div className="vb-stats">
-              {FORM_SOURCES.map((s) => (
+              {sources.map((s) => (
                 <div key={s.id}>
                   <b>{FORMS.filter((f) => f.src === s.id).length}</b>
-                  <span>{s.id === "TT03" ? "TT 03/2026" : s.id === "QC06" ? "Quy chế 06" : "Quy chế 09"}</span>
+                  <span>{s.short}</span>
                 </div>
               ))}
             </div>
@@ -207,7 +229,7 @@ export function FormsBrowser() {
           <section className="vb-card">
             <h3 className="vb-card-head">Văn bản ban hành</h3>
             <ul className="bm-sources">
-              {FORM_SOURCES.map((s) => (
+              {sources.map((s) => (
                 <li key={s.id}>
                   {s.docId ? (
                     <Link href={`/van-ban/xem?id=${s.docId}`}>{s.full}</Link>

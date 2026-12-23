@@ -1,16 +1,22 @@
 // Tạo tự động bằng script lập danh mục biểu mẫu (phiên CaseWriter 04/12/2026). Sửa tay được.
-export type FormSource = "TT03" | "QC06" | "QC09";
+// Biểu mẫu Thi hành án hình sự (QĐ 14/2026) ở lib/bieu-mau-thahs.ts, gộp vào FORMS / FORM_GROUPS ở cuối file.
+import { THAHS_FORMS, THAHS_GROUPS } from "./bieu-mau-thahs";
+
+export type FormSource = "TT03" | "QC06" | "QC09" | "QD14";
+/** Lĩnh vực ở thanh trên trang Biểu mẫu. */
+export type FormField = "hinh-su" | "tha-hinh-su";
 export type FormRow = { id: string; code: string; src: FormSource; n: number; name: string; kind: string; group: string; stage: string };
 
-export const FORM_SOURCES: { id: FormSource; label: string; full: string; docId?: string }[] = [
-  { id: "TT03", label: "Thông tư 03/2026", full: "Thông tư 03/2026/TT-VKSTC ngày 09/02/2026 (213 mẫu văn bản tố tụng)", docId: "tt-03-2026-vkstc-bieu-mau" },
-  { id: "QC06", label: "Quy chế 06 (khởi tố, điều tra, truy tố)", full: "Quy chế kèm Quyết định 06/QĐ-VKSTC ngày 23/3/2026 (18 mẫu báo cáo, đề xuất)", docId: "qd-06-vkstc-quy-che" },
-  { id: "QC09", label: "Quy chế 09 (xét xử)", full: "Quy chế kèm Quyết định 09/QĐ-VKSTC ngày 05/5/2026 (46 mẫu)" },
+export const FORM_SOURCES: { id: FormSource; field: FormField; label: string; short: string; full: string; docId?: string }[] = [
+  { id: "TT03", field: "hinh-su", short: "TT 03/2026", label: "Thông tư 03/2026", full: "Thông tư 03/2026/TT-VKSTC ngày 09/02/2026 (213 mẫu văn bản tố tụng)", docId: "tt-03-2026-vkstc-bieu-mau" },
+  { id: "QC06", field: "hinh-su", short: "Quy chế 06", label: "Quy chế 06 (khởi tố, điều tra, truy tố)", full: "Quy chế kèm Quyết định 06/QĐ-VKSTC ngày 23/3/2026 (18 mẫu báo cáo, đề xuất)", docId: "qd-06-vkstc-quy-che" },
+  { id: "QC09", field: "hinh-su", short: "Quy chế 09", label: "Quy chế 09 (xét xử)", full: "Quy chế kèm Quyết định 09/QĐ-VKSTC ngày 05/5/2026 (46 mẫu)" },
+  { id: "QD14", field: "tha-hinh-su", short: "QĐ 14/2026", label: "Quyết định 14/2026 (THAHS)", full: "Quyết định 14/QĐ-VKSTC ngày 15/7/2026 của Viện trưởng VKSND tối cao (89 mẫu kiểm sát tạm giữ, tạm giam, thi hành án hình sự)" },
 ];
 
 export const FORM_STAGES = ["1. Nguồn tin", "2. Khởi tố", "3. Điều tra", "4. Truy tố", "5. Xét xử sơ thẩm", "6. Phúc thẩm, GĐT/TT", "Chung"];
 
-export const FORM_GROUPS: { id: string; label: string; src: FormSource }[] = [
+const HS_GROUPS: { id: string; label: string; src: FormSource }[] = [
  {
   "id": "tt03-0",
   "label": "I – Tiếp nhận, giải quyết nguồn tin; khởi tố vụ án",
@@ -93,7 +99,7 @@ export const FORM_GROUPS: { id: string; label: string; src: FormSource }[] = [
  }
 ];
 
-export const FORMS: FormRow[] = [
+const HS_FORMS: FormRow[] = [
 {"id": "tt03-001", "code": "TT03-001", "src": "TT03", "n": 1, "name": "Biên bản tiếp nhận nguồn tin về tội phạm", "kind": "Biên bản", "group": "tt03-0", "stage": "1. Nguồn tin"},
 {"id": "tt03-002", "code": "TT03-002", "src": "TT03", "n": 2, "name": "Phiếu chuyển nguồn tin về tội phạm", "kind": "Phiếu", "group": "tt03-0", "stage": "1. Nguồn tin"},
 {"id": "tt03-003", "code": "TT03-003", "src": "TT03", "n": 3, "name": "Quyết định phân công thực hành quyền công tố, kiểm sát việc tiếp nhận, giải quyết nguồn tin về tội phạm", "kind": "Quyết định", "group": "tt03-0", "stage": "1. Nguồn tin"},
@@ -372,3 +378,6 @@ export const FORMS: FormRow[] = [
 {"id": "qc09-45", "code": "QC09-45", "src": "QC09", "n": 45, "name": "Tờ trình xét đơn xin ân giảm hình phạt tử hình", "kind": "Báo cáo", "group": "qc09-15", "stage": "6. Phúc thẩm, GĐT/TT"},
 {"id": "qc09-46", "code": "QC09-46", "src": "QC09", "n": 46, "name": "Báo cáo Chủ tịch nước về việc người bị kết án tử hình không có đơn xin ân giảm hoặc xin thi hành án tử hình sớm", "kind": "Báo cáo", "group": "qc09-15", "stage": "6. Phúc thẩm, GĐT/TT"}
 ];
+
+export const FORM_GROUPS: { id: string; label: string; src: FormSource }[] = [...HS_GROUPS, ...THAHS_GROUPS];
+export const FORMS: FormRow[] = [...HS_FORMS, ...THAHS_FORMS];

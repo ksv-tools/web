@@ -2,6 +2,24 @@
 
 Các mục "Trạng thái" cũ chuyển từ CLAUDE.md sang đây (mới nhất ở trên). Chi tiết từng thay đổi: `git log`.
 
+## Chuyển từ CLAUDE.md (2026-12-23)
+
+- **2026-12-07 — Nhập văn bản từ nvks.vksndtc.gov.vn: XONG phần hình sự** (đợt 1–3 công khai: 29 + 122 + 133;
+   đợt 4 nội bộ: 285, đã tải đủ lên Sheet, 298/298 văn bản nội bộ có file). Commit d40a5d0, 578f2cc, bc73c6c, ed88bb0.
+   - **Cách làm lần sau:** dấu trang ở `/quan-tri` (`public/nvks-dau-trang.js`) hoặc Claude tự tải → `Dang-van-ban.bat`
+     (`scripts/dang-van-ban.py`; `public/da-co.json` để đối chiếu). Danh mục nvks ở `/data/catalog.json` của trang đó, mỗi
+     trang văn bản có PDF gốc và bản chữ `.docx`; bảng lọc trên máy `danh-sach-van-ban/nvks-danh-muc.xlsx`.
+   - **Có họ tên người trong vụ án** thì đăng bản `.html` che tên (`scripts/che_ten.py`: `read_docx` → `paragraphs` →
+     `mask` → `to_html`; rà lại bằng `leftovers` và đọc mẫu). Che tự động, có thể sót hoặc viết tắt nhầm chữ.
+   - Người dùng quyết: rút kinh nghiệm của VKSND tối cao đăng công khai; của đơn vị khác, liên ngành vào nội bộ.
+     Nội bộ chỉ dùng `.html` (Sheet không chứa nổi PDF), tải lên bằng "Tải nhiều file một lần" ở `/quan-tri`
+     (nhiều file hoặc gói `.json` {tên file: nội dung}), khoảng 5 giây mỗi file.
+   - **Chờ bản chính thức (kiểm 08/12/2026):** Bộ luật TTHS 50/2026/QH16 đã thay bằng bản scan có chữ ký (người dùng gửi); chưa có toàn văn Luật Tổ chức CQĐTHS (sửa đổi) thông qua 20/11/2026 (web vẫn dùng VBHN 163).
+   - Giữ lại chưa đăng: 321/QĐ, 240/QĐ, 09 và 39/TB-VKSTC, 449/V14. Chưa đăng: văn bản ngoài hình sự (khoảng 660).
+   - **Còn treo:** báo văn bản mới hằng ngày chưa làm; kho văn bản 547 MB
+     (GitHub Pages tối đa 1 GB, gần 800 MB thì tính chuyển Cloudflare R2), chỉ mục tìm kiếm 13 MB.
+Trợ lý KSV: ghi chú riêng ở [lib/tro-ly/CLAUDE.md](lib/tro-ly/CLAUDE.md) (giai đoạn 3 chưa làm).
+
 ## 2026-12-11
 
 - **2026-12-11 — Lượt xem công cụ, lượt truy cập web: XONG, Apps Script phiên bản 18** (commit 39e2cb9). Thẻ công cụ hiện

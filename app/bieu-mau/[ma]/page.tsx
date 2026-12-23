@@ -70,9 +70,11 @@ export default async function FormPage({ params }: Props) {
               <a className="btn btn-primary" href={withBase(`/bieu-mau/${f.id}.docx`)} download>
                 <Icon name="download" size={17} /> Tải mẫu .docx
               </a>
-              <Link className="btn" href="/casewriter">
-                Soạn bằng app CaseWriter
-              </Link>
+              {f.src !== "QD14" && (
+                <Link className="btn" href="/casewriter">
+                  Soạn bằng app CaseWriter
+                </Link>
+              )}
             </div>
 
             {d.canCu.length > 0 && (
