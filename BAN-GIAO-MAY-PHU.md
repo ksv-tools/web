@@ -56,6 +56,15 @@ thêm văn bản công khai.
 
 ## 6. Nhật ký máy phụ (ghi mới nhất lên đầu)
 
+### 2026-12-28 — App "Hỗ trợ Phiếu kiểm sát Thi hành án Hình sự" (`/cong-cu/ks-thahs`): đã đăng thẳng lên `main` theo lệnh người dùng
+- Người dùng bảo đẩy thẳng từ máy phụ, không đăng nhập GitHub trên trình duyệt (tài khoản Chrome máy phụ không thuộc ksv-tools)
+  -> bản cài để NGAY TRÊN WEB: `public/tai/ks-thahs/KS-THAHS.zip` (~63 MB, phải < 100 MB), không qua GitHub Releases.
+- `lib/release.ts`: thêm `LOCAL_RELEASES` (file, version, ngày, dung lượng, `kichHoat`); `downloadUrl`/`latestRelease` ưu tiên mục này.
+  `components/DownloadPanel.tsx`: `kichHoat: false` thì không hiện dòng kích hoạt/mã kích hoạt.
+- App KS-THAHS (mã nguồn: OneDrive `New folder\KS-THAHS\`, đóng gói `KS-THAHS.spec`) CHƯA có `ksv_license` -> máy chính nên thêm
+  kích hoạt, rồi chuyển bản cài sang kho `ksv-tools/ks-thahs-ban-cai` (Releases) và xóa file zip khỏi `public/` cho kho nhẹ.
+- Ảnh thẻ `public/anh/cong-cu/ks-thahs.jpg` tạm chép từ `canh-sat-chinh-ta.jpg`. Chưa thêm dòng dịch tiếng Anh.
+
 ### 2026-11-30 — Công cụ "Tính thời hạn tạm giam" (nhánh `tool/thoi-han-tam-giam`): xong, chờ máy chính gộp
 - Người dùng chọn làm công cụ riêng `thoi-han-tam-giam` (không thay ô "Sắp có" `thoi-han-to-tung`, ô đó vẫn để nguyên).
 - Trang `app/cong-cu/thoi-han-tam-giam/page.tsx`, giao diện `components/DetentionCalc.tsx`, phần tính `lib/thoi-han-tam-giam/calc.ts`.

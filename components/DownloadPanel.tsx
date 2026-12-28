@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { type Release, downloadUrl, formatSize, latestRelease } from "@/lib/release";
+import { LOCAL_RELEASES, type Release, downloadUrl, formatSize, latestRelease } from "@/lib/release";
 import Link from "next/link";
 import { logDownload, useAuth } from "./Auth";
 import { Icon } from "./Icon";
@@ -15,6 +15,7 @@ export function DownloadPanel({ slug, initial }: { slug: string; initial: Releas
   const { user, approved } = useAuth();
   const [release, setRelease] = useState(initial);
   const url = downloadUrl(slug);
+  const kichHoat = LOCAL_RELEASES[slug]?.kichHoat ?? true;
 
   useEffect(() => {
     latestRelease(slug).then((r) => r && setRelease(r));
@@ -29,6 +30,10 @@ export function DownloadPanel({ slug, initial }: { slug: string; initial: Releas
       <a href={url} className="btn btn-primary" onClick={() => user && logDownload(user, slug, release?.version ?? "")}>
         <Icon name="download" size={18} /> Tải về{release ? ` (${formatSize(release.size)})` : ""}
       </a>
+      {!kichHoat ? (
+        <p className="panel-msg">Giải nén cả thư mục rồi mở app, không cần kích hoạt.</p>
+      ) : (
+        <>
       <p className="panel-msg">Mở app lần đầu cần kích hoạt bằng tài khoản đã được duyệt, tối đa 2 máy mỗi tài khoản.</p>
       <p className="panel-msg">
         {!user ? (
@@ -51,6 +56,8 @@ export function DownloadPanel({ slug, initial }: { slug: string; initial: Releas
           </>
         )}
       </p>
+        </>
+      )}
     </>
   );
 

@@ -93,6 +93,16 @@ export const TOOLS: Tool[] = [
     icon: "book",
   },
   {
+    slug: "ks-thahs",
+    name: "Hỗ trợ Phiếu kiểm sát Thi hành án Hình sự",
+    short: "Đọc Quyết định thi hành án hình sự (PDF scan), lập Phiếu kiểm sát Mẫu 77/TH và ghi Sổ thụ lý Excel.",
+    brief: "Từ QĐ thi hành án ra Phiếu kiểm sát Mẫu 77/TH.",
+    areas: ["thi-hanh-an", "hinh-su"],
+    status: "ready",
+    kind: "desktop",
+    icon: "list",
+  },
+  {
     slug: "thoi-han-tam-giam",
     name: "Tính thời hạn, tính tuổi",
     short: "Tính ngày kết thúc, số ngày tạm giam, trừ ngày tạm giữ; tính tuổi bị can; ra sẵn câu ghi vào lệnh.",
