@@ -29,7 +29,7 @@ export type Tool = {
   icon: IconName;
 };
 
-export type IconName = "scissors" | "clock" | "scale" | "coins" | "file" | "book" | "list" | "mindmap";
+export type IconName = "scissors" | "clock" | "scale" | "coins" | "file" | "book" | "list" | "mindmap" | "film";
 
 export const TOOLS: Tool[] = [
   {
@@ -91,6 +91,16 @@ export const TOOLS: Tool[] = [
     status: "ready",
     kind: "web",
     icon: "book",
+  },
+  {
+    slug: "video-bao-cao",
+    name: "Video báo cáo",
+    short: "Làm video báo cáo tổng kết, tin ngắn từ lời viết sẵn, ảnh và clip: tự đọc giọng, dựng nháp, xuất video.",
+    brief: "Từ lời, ảnh và clip ra video báo cáo, tin ngắn.",
+    areas: ["chung"],
+    status: "ready",
+    kind: "desktop",
+    icon: "film",
   },
   {
     slug: "ks-thahs",

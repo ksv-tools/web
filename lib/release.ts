@@ -15,6 +15,7 @@ export const RELEASE_REPOS: Record<string, { repo: string; asset: string }> = {
   "chuyen-pdf-sang-word": { repo: "ksv-tools/chuyen-pdf-sang-word-ban-cai", asset: "ChuyenPDFSangWord.zip" },
   "thoi-han-tam-giam": { repo: "ksv-tools/tinh-thoi-han-ban-cai", asset: "TinhThoiHan.zip" },
   casewriter: { repo: "ksv-tools/casewriter-ban-cai", asset: "CaseWriter.zip" },
+  "video-bao-cao": { repo: "ksv-tools/video-bao-cao-ban-cai", asset: "VideoBaoCao.zip" },
   "bo-cong-cu": { repo: "ksv-tools/ksvtools-ban-cai", asset: "KSVTools.zip" },
 };
 

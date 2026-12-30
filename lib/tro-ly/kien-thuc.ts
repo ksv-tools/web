@@ -39,6 +39,7 @@ const L = {
   pdfWeb: { href: "/cong-cu/chuyen-pdf-sang-word/truc-tuyen", label: "Chuyển trực tuyến" },
   chinhTa: { href: "/cong-cu/canh-sat-chinh-ta", label: "Cảnh sát chính tả" },
   anDanh: { href: "/cong-cu/an-danh-van-ban", label: "Ẩn danh văn bản" },
+  videoBaoCao: { href: "/cong-cu/video-bao-cao", label: "Video báo cáo" },
   thoiHan: { href: "/cong-cu/thoi-han-tam-giam", label: "Tính thời hạn, tính tuổi" },
   soSanhLuat: { href: "/cong-cu/tra-cuu-blhs-bltths", label: "So sánh BLHS, BLTTHS 2015 và 2026" },
   anPhi: { href: "/cong-cu/an-phi", label: "Tính án phí, lệ phí" },
@@ -339,6 +340,7 @@ export const ENTRIES: Entry[] = [
       "- **Chuyển PDF sang Word** — đọc bản scan, cả chữ viết tay.\n" +
       "- **Cảnh sát chính tả** — soát chính tả, thể thức theo Nghị định 30.\n" +
       "- **Ẩn danh văn bản** — ẩn tên người, địa danh, số giấy tờ trong bản án, cáo trạng Word.\n" +
+      "- **Video báo cáo** — làm video tổng kết, tin ngắn từ lời viết sẵn, ảnh và clip.\n" +
       "- **Tính thời hạn, tính tuổi** — tạm giam, tạm giữ, tuổi bị can (dùng ngay trên web).\n" +
       "- **Tính án phí, lệ phí** — án phí hình sự, dân sự, hành chính, phúc thẩm, tạm ứng, lệ phí Tòa án (dùng ngay trên web).\n" +
       "- **CaseWriter** — app soạn văn bản tố tụng hình sự theo mẫu, xuất Word (có trang riêng trên menu).\n" +
@@ -473,6 +475,20 @@ export const ENTRIES: Entry[] = [
       "App có thể sót hoặc nhầm: luôn đọc lại file kết quả trước khi gửi đi.",
     links: [L.anDanh],
     pages: ["/cong-cu/an-danh-van-ban"],
+  },
+  {
+    id: "video-bao-cao-cach-dung",
+    q: "Làm video báo cáo, tin ngắn thế nào?",
+    keys: ["video bao cao", "lam video", "tin ngan", "dung video", "giong doc", "video tong ket", "doc thanh tieng", "xuat video"],
+    a:
+      "App Windows **Video báo cáo** ghép lời viết sẵn với ảnh, clip thành video:\n" +
+      "- **Dự án mới**: chọn *Báo cáo tổng kết* (nhập file Word) hoặc *Tin ngắn* (dán lời).\n" +
+      "- **Thêm thư mục ảnh**: đặt tên tệp theo việc trong hình thì app ghép mới đúng.\n" +
+      "- **Dựng nháp**: app đọc giọng rồi xếp cảnh; xem lại, thay ảnh, bấm **Soát lỗi**.\n" +
+      "- **Xuất video**.\n" +
+      "Ảnh, clip xử lý trên máy, không gửi đi đâu. Nút **Hướng dẫn** trong app (F1) chỉ từng bước.",
+    links: [L.videoBaoCao],
+    pages: ["/cong-cu/video-bao-cao"],
   },
   {
     id: "thoi-han",
@@ -637,6 +653,7 @@ export const PAGE_TIPS: { prefix: string; ids: string[] }[] = [
   { prefix: "/cong-cu/chuyen-pdf-sang-word", ids: ["pdf-gioi-thieu", "pdf-web", "khoa-api", "pdf-loi"] },
   { prefix: "/cong-cu/canh-sat-chinh-ta", ids: ["chinh-ta-cach-dung", "kich-hoat", "smartscreen", "cap-nhat"] },
   { prefix: "/cong-cu/an-danh-van-ban", ids: ["an-danh-cach-dung", "kich-hoat", "smartscreen", "cap-nhat"] },
+  { prefix: "/cong-cu/video-bao-cao", ids: ["video-bao-cao-cach-dung", "kich-hoat", "smartscreen", "cap-nhat"] },
   { prefix: "/cong-cu/thoi-han-tam-giam", ids: ["thoi-han", "tinh-tuoi", "theo-doi-bi-can"] },
   { prefix: "/cong-cu/tra-cuu-blhs-bltths", ids: ["so-sanh-luat", "tim-van-ban"] },
   { prefix: "/cong-cu/an-phi", ids: ["an-phi", "an-phi-tam-ung"] },
