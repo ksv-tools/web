@@ -4,6 +4,14 @@
  * Thêm văn bản mới: thêm một mục theo id; mỗi ý ngắn gọn, viết như tiêu đề.
  */
 export const POINTS: Record<string, string[]> = {
+  "tb-676-2026-vkstc-nctn": [
+    "Số liệu 01/2021 – 6/2026: vụ án có bị cáo là người chưa thành niên tăng nhanh, số bị cáo bình quân mỗi vụ tăng",
+    "Vi phạm thường gặp nhất: vượt mức hình phạt tối đa với người chưa thành niên phạm tội chưa đạt, chuẩn bị phạm tội",
+    "Xác định sai tuổi; coi án tích, tiền sự khi chưa đủ 18 tuổi là tiền án, tái phạm; viện dẫn Điều 90, 91, 101 BLHS đã bãi bỏ",
+    "Thời gian thử thách án treo vượt giới hạn Điều 124 Luật Tư pháp người chưa thành niên; vi phạm thủ tục xét xử kín, thân thiện",
+    "Cách tính mức hình phạt tối đa theo các điều 117–121 Luật Tư pháp người chưa thành niên (có ví dụ)",
+    "9 biện pháp: kiểm sát 100% bản án bằng bảng kiểm, xử lý chuyển hướng, đổi mới xét hỏi, luận tội",
+  ],
   // ---------------- Luật, bộ luật ----------------
   "nd-28-2026-ma-tuy": [
     "Danh mục I–IV: chất ma túy tuyệt đối cấm, chất dùng hạn chế, chất hướng thần, tiền chất",

@@ -106,6 +106,8 @@ Lịch sử đầy đủ: [docs/history.md](docs/history.md).
    7 nhóm, căn cứ + chú thích lấy từ footnote), gộp vào `FORMS`/`FORM_GROUPS`/`FORM_DETAILS`. Nguồn có `field` (`hinh-su` /
    `tha-hinh-su`); `FormsBrowser` lọc theo lĩnh vực, chặng/loại chỉ hiện cái có. Mẫu QĐ14 không có nút CaseWriter.
    Mẫu 78 không ghi ký hiệu (để "78"), 84 mất tiêu đề đầu trang khi đọc (đặt 84/HC theo nhóm).
+   31/12/2026: thêm văn bản nội bộ `tb-676-2026-vkstc-nctn` (TB 676/TB-VKSTC ngày 30/12/2026, rút kinh nghiệm vụ án có bị cáo
+   là người chưa thành niên; bản gốc đã viết tắt tên). **Chờ người dùng tải PDF lên ở `/quan-tri`** (phiên điện thoại không đăng nhập được).
 2. **2026-12-15 — Nhập 7 văn bản từ `vb mới`, viết "Nội dung chính" cho 555 văn bản còn thiếu** (commit fc06916, 8aac29b).
    Mọi văn bản hình sự nay đều có "Nội dung chính". 6 công khai (HD 27/2026, CT 05/2026, CT 03/2017, QĐ 46/2017, 358/2025,
    359/2020); 1 nội bộ `so-tay-xnc-iuu-vu-khi-2026-vkstc`: đã tải lên Sheet, đã mở thử trên trang thật.
